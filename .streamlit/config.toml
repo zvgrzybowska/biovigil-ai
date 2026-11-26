@@ -1,0 +1,26 @@
+# BioVigil AI - "Clinical Precision Workbench" light theme.
+# Public Sans (US federal design-system face) for the interface; Source Serif 4 is
+# loaded in app.py and used only for verbatim FDA label text.
+[theme]
+base = "light"
+primaryColor = "#0E7490"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+showWidgetBorder = true
+baseRadius = "0.375rem"
+font = "Public Sans:https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
+headingFont = "Public Sans:https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
+codeFont = "monospace"
+baseFontSize = 15
+linkColor = "#0E7490"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

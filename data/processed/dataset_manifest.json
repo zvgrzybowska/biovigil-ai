@@ -1,0 +1,1682 @@
+{
+  "project": "BioVigil AI",
+  "package_version": "0.1.0",
+  "built_at": "2026-11-26T17:36:05+00:00",
+  "fetch": {
+    "fetched_at": "2026-11-26T16:59:03+00:00",
+    "openfda_last_updated": "2026-10-28",
+    "n_api_requests": 654,
+    "n_retries": 4,
+    "source_endpoints": [
+      "https://api.fda.gov/drug/event.json",
+      "https://api.fda.gov/drug/label.json"
+    ]
+  },
+  "parameters": {
+    "drugs": [
+      "ADALIMUMAB",
+      "INFLIXIMAB",
+      "ETANERCEPT",
+      "RITUXIMAB",
+      "TOCILIZUMAB",
+      "USTEKINUMAB",
+      "SECUKINUMAB",
+      "DUPILUMAB"
+    ],
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "per_quarter_limit": 200,
+    "blocks_per_slice": 4,
+    "sampling": "deterministic systematic block sampling across each quarter's ascending-date result list",
+    "n_slices": 160,
+    "query_template": "(patient.drug.openfda.generic_name.exact:\"ADALIMUMAB\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-ATTO\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-ADBM\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-ADAZ\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-BWWD\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-FKJP\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-AQVH\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-AATY\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-AACF\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-RYVK\" OR patient.drug.openfda.generic_name.exact:\"ADALIMUMAB-AFZB\") AND receivedate:[YYYYMMDD TO YYYYMMDD]"
+  },
+  "slices": [
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2021,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2021Q1.json.gz",
+      "total_available": 14654,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2021,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2021Q2.json.gz",
+      "total_available": 8489,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2021,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2021Q3.json.gz",
+      "total_available": 8501,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2021,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2021Q4.json.gz",
+      "total_available": 7875,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2022,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2022Q1.json.gz",
+      "total_available": 14178,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2022,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2022Q2.json.gz",
+      "total_available": 7883,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2022,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2022Q3.json.gz",
+      "total_available": 12251,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2022,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2022Q4.json.gz",
+      "total_available": 45223,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2023,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2023Q1.json.gz",
+      "total_available": 17838,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2023,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2023Q2.json.gz",
+      "total_available": 8942,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2023,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2023Q3.json.gz",
+      "total_available": 8575,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2023,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2023Q4.json.gz",
+      "total_available": 8614,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2024,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2024Q1.json.gz",
+      "total_available": 8410,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2024,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2024Q2.json.gz",
+      "total_available": 8089,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2024,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2024Q3.json.gz",
+      "total_available": 7076,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2024,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2024Q4.json.gz",
+      "total_available": 7459,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2025,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2025Q1.json.gz",
+      "total_available": 6801,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2025,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2025Q2.json.gz",
+      "total_available": 6626,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2025,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2025Q3.json.gz",
+      "total_available": 6644,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "year": 2025,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ADALIMUMAB/2025Q4.json.gz",
+      "total_available": 5596,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2021,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2021Q1.json.gz",
+      "total_available": 3680,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2021,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2021Q2.json.gz",
+      "total_available": 4031,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2021,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2021Q3.json.gz",
+      "total_available": 4468,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2021,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2021Q4.json.gz",
+      "total_available": 4408,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2022,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2022Q1.json.gz",
+      "total_available": 5746,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2022,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2022Q2.json.gz",
+      "total_available": 5529,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2022,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2022Q3.json.gz",
+      "total_available": 5682,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2022,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2022Q4.json.gz",
+      "total_available": 6544,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2023,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2023Q1.json.gz",
+      "total_available": 5599,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2023,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2023Q2.json.gz",
+      "total_available": 5122,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2023,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2023Q3.json.gz",
+      "total_available": 4527,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2023,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2023Q4.json.gz",
+      "total_available": 3274,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2024,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2024Q1.json.gz",
+      "total_available": 3933,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2024,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2024Q2.json.gz",
+      "total_available": 4429,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2024,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2024Q3.json.gz",
+      "total_available": 3970,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2024,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2024Q4.json.gz",
+      "total_available": 4224,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2025,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2025Q1.json.gz",
+      "total_available": 3856,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2025,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2025Q2.json.gz",
+      "total_available": 3244,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2025,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2025Q3.json.gz",
+      "total_available": 3634,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "year": 2025,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/INFLIXIMAB/2025Q4.json.gz",
+      "total_available": 3946,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2021,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2021Q1.json.gz",
+      "total_available": 3731,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2021,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2021Q2.json.gz",
+      "total_available": 4743,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2021,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2021Q3.json.gz",
+      "total_available": 4165,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2021,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2021Q4.json.gz",
+      "total_available": 4444,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2022,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2022Q1.json.gz",
+      "total_available": 4116,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2022,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2022Q2.json.gz",
+      "total_available": 4766,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2022,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2022Q3.json.gz",
+      "total_available": 4023,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2022,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2022Q4.json.gz",
+      "total_available": 4227,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2023,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2023Q1.json.gz",
+      "total_available": 3877,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2023,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2023Q2.json.gz",
+      "total_available": 3311,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2023,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2023Q3.json.gz",
+      "total_available": 3198,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2023,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2023Q4.json.gz",
+      "total_available": 3142,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2024,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2024Q1.json.gz",
+      "total_available": 3207,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2024,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2024Q2.json.gz",
+      "total_available": 2940,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2024,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2024Q3.json.gz",
+      "total_available": 3161,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2024,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2024Q4.json.gz",
+      "total_available": 2623,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2025,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2025Q1.json.gz",
+      "total_available": 2206,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2025,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2025Q2.json.gz",
+      "total_available": 2068,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2025,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2025Q3.json.gz",
+      "total_available": 1935,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "ETANERCEPT",
+      "year": 2025,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/ETANERCEPT/2025Q4.json.gz",
+      "total_available": 1648,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2021,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2021Q1.json.gz",
+      "total_available": 5078,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2021,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2021Q2.json.gz",
+      "total_available": 4368,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2021,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2021Q3.json.gz",
+      "total_available": 4676,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2021,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2021Q4.json.gz",
+      "total_available": 5686,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2022,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2022Q1.json.gz",
+      "total_available": 5982,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2022,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2022Q2.json.gz",
+      "total_available": 6062,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2022,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2022Q3.json.gz",
+      "total_available": 5348,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2022,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2022Q4.json.gz",
+      "total_available": 5744,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2023,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2023Q1.json.gz",
+      "total_available": 5568,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2023,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2023Q2.json.gz",
+      "total_available": 5833,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2023,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2023Q3.json.gz",
+      "total_available": 5111,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2023,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2023Q4.json.gz",
+      "total_available": 5595,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2024,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2024Q1.json.gz",
+      "total_available": 4587,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2024,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2024Q2.json.gz",
+      "total_available": 4964,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2024,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2024Q3.json.gz",
+      "total_available": 4954,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2024,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2024Q4.json.gz",
+      "total_available": 11532,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2025,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2025Q1.json.gz",
+      "total_available": 4874,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2025,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2025Q2.json.gz",
+      "total_available": 4772,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2025,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2025Q3.json.gz",
+      "total_available": 5719,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "RITUXIMAB",
+      "year": 2025,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/RITUXIMAB/2025Q4.json.gz",
+      "total_available": 5079,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2021,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2021Q1.json.gz",
+      "total_available": 2516,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2021,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2021Q2.json.gz",
+      "total_available": 4530,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2021,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2021Q3.json.gz",
+      "total_available": 2664,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2021,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2021Q4.json.gz",
+      "total_available": 3032,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2022,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2022Q1.json.gz",
+      "total_available": 2801,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2022,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2022Q2.json.gz",
+      "total_available": 3866,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2022,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2022Q3.json.gz",
+      "total_available": 3471,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2022,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2022Q4.json.gz",
+      "total_available": 1989,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2023,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2023Q1.json.gz",
+      "total_available": 1840,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2023,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2023Q2.json.gz",
+      "total_available": 4373,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2023,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2023Q3.json.gz",
+      "total_available": 1666,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2023,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2023Q4.json.gz",
+      "total_available": 1594,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2024,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2024Q1.json.gz",
+      "total_available": 1728,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2024,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2024Q2.json.gz",
+      "total_available": 4101,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2024,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2024Q3.json.gz",
+      "total_available": 2529,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2024,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2024Q4.json.gz",
+      "total_available": 2836,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2025,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2025Q1.json.gz",
+      "total_available": 2243,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2025,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2025Q2.json.gz",
+      "total_available": 1949,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2025,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2025Q3.json.gz",
+      "total_available": 2124,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "year": 2025,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/TOCILIZUMAB/2025Q4.json.gz",
+      "total_available": 1952,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2021,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2021Q1.json.gz",
+      "total_available": 2077,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2021,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2021Q2.json.gz",
+      "total_available": 2037,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2021,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2021Q3.json.gz",
+      "total_available": 1759,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2021,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2021Q4.json.gz",
+      "total_available": 1870,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2022,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2022Q1.json.gz",
+      "total_available": 2677,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2022,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2022Q2.json.gz",
+      "total_available": 2373,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2022,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2022Q3.json.gz",
+      "total_available": 2291,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2022,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2022Q4.json.gz",
+      "total_available": 2554,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2023,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2023Q1.json.gz",
+      "total_available": 2773,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2023,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2023Q2.json.gz",
+      "total_available": 2483,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2023,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2023Q3.json.gz",
+      "total_available": 2760,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2023,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2023Q4.json.gz",
+      "total_available": 2020,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2024,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2024Q1.json.gz",
+      "total_available": 2137,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2024,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2024Q2.json.gz",
+      "total_available": 2603,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2024,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2024Q3.json.gz",
+      "total_available": 2328,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2024,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2024Q4.json.gz",
+      "total_available": 2179,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2025,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2025Q1.json.gz",
+      "total_available": 1999,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2025,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2025Q2.json.gz",
+      "total_available": 1924,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2025,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2025Q3.json.gz",
+      "total_available": 1851,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "USTEKINUMAB",
+      "year": 2025,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/USTEKINUMAB/2025Q4.json.gz",
+      "total_available": 1720,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2021,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2021Q1.json.gz",
+      "total_available": 4557,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2021,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2021Q2.json.gz",
+      "total_available": 4082,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2021,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2021Q3.json.gz",
+      "total_available": 4503,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2021,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2021Q4.json.gz",
+      "total_available": 3884,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2022,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2022Q1.json.gz",
+      "total_available": 3889,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2022,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2022Q2.json.gz",
+      "total_available": 4453,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2022,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2022Q3.json.gz",
+      "total_available": 4436,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2022,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2022Q4.json.gz",
+      "total_available": 4377,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2023,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2023Q1.json.gz",
+      "total_available": 4695,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2023,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2023Q2.json.gz",
+      "total_available": 4314,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2023,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2023Q3.json.gz",
+      "total_available": 4572,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2023,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2023Q4.json.gz",
+      "total_available": 3683,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2024,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2024Q1.json.gz",
+      "total_available": 2675,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2024,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2024Q2.json.gz",
+      "total_available": 2976,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2024,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2024Q3.json.gz",
+      "total_available": 2661,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2024,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2024Q4.json.gz",
+      "total_available": 2745,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2025,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2025Q1.json.gz",
+      "total_available": 2534,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2025,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2025Q2.json.gz",
+      "total_available": 2308,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2025,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2025Q3.json.gz",
+      "total_available": 2200,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "year": 2025,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/SECUKINUMAB/2025Q4.json.gz",
+      "total_available": 2162,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2021,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2021Q1.json.gz",
+      "total_available": 8362,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2021,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2021Q2.json.gz",
+      "total_available": 9946,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2021,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2021Q3.json.gz",
+      "total_available": 10003,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2021,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2021Q4.json.gz",
+      "total_available": 11997,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2022,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2022Q1.json.gz",
+      "total_available": 13859,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2022,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2022Q2.json.gz",
+      "total_available": 14783,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2022,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2022Q3.json.gz",
+      "total_available": 14722,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2022,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2022Q4.json.gz",
+      "total_available": 15148,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2023,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2023Q1.json.gz",
+      "total_available": 15768,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2023,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2023Q2.json.gz",
+      "total_available": 15041,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2023,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2023Q3.json.gz",
+      "total_available": 17490,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2023,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2023Q4.json.gz",
+      "total_available": 18472,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2024,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2024Q1.json.gz",
+      "total_available": 19820,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2024,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2024Q2.json.gz",
+      "total_available": 19132,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2024,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2024Q3.json.gz",
+      "total_available": 21070,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2024,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2024Q4.json.gz",
+      "total_available": 28388,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2025,
+      "quarter": 1,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2025Q1.json.gz",
+      "total_available": 26974,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2025,
+      "quarter": 2,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2025Q2.json.gz",
+      "total_available": 28788,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2025,
+      "quarter": 3,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2025Q3.json.gz",
+      "total_available": 30190,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    },
+    {
+      "drug": "DUPILUMAB",
+      "year": 2025,
+      "quarter": 4,
+      "path": "/Users/jhgrzybowski/Repositories/biovigil-ai/data/raw/faers/DUPILUMAB/2025Q4.json.gz",
+      "total_available": 28938,
+      "n_fetched": 200,
+      "from_cache": false,
+      "openfda_last_updated": "2026-10-28"
+    }
+  ],
+  "dedup": {
+    "n_raw_records": 32000,
+    "n_unique_reports": 30049,
+    "n_duplicates_removed": 1951,
+    "n_missing_id": 0,
+    "n_dual_biologic_reports": 5374
+  },
+  "row_counts": {
+    "faers_reports": 30049,
+    "faers_reactions": 210921,
+    "drug_labels": 8
+  },
+  "unique_safetyreportid": 30049,
+  "year_counts": {
+    "2021": 6049,
+    "2022": 6049,
+    "2023": 6224,
+    "2024": 5914,
+    "2025": 5813
+  },
+  "split_counts": {
+    "train": 18322,
+    "val": 5914,
+    "test": 5813
+  },
+  "target_biologic_counts": {
+    "DUPILUMAB": 4066,
+    "ADALIMUMAB": 3863,
+    "RITUXIMAB": 3820,
+    "SECUKINUMAB": 3815,
+    "TOCILIZUMAB": 3717,
+    "INFLIXIMAB": 3689,
+    "ETANERCEPT": 3561,
+    "USTEKINUMAB": 3518
+  },
+  "severe_outcome_prevalence": 0.2677,
+  "checksums_sha256": {
+    "faers_reports.parquet": "a5362188043e5622376cef4fe2141d2e35e5ae0468e20baedf6ffb10181d23ca",
+    "faers_reactions.parquet": "29a16e9c8b675b6fd1e38191236cf0074873db5e2391de7e1c7f22c03ae14563",
+    "drug_labels.json": "91c112646f281a4e9db31f0d1649337518ce3b0e93e03c361e5915c53b047889"
+  }
+}

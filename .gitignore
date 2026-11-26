@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Environments
+.venv/
+.env
+
+# Data (raw FAERS dumps stay local; compact processed parquets are committed so the app runs out of the box)
+data/raw/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

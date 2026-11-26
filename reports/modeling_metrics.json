@@ -1,0 +1,1718 @@
+{
+  "protocol": {
+    "train": "2021-2023 (fit)",
+    "val": "2024 (early stopping, LR penalty, calibration, tier thresholds)",
+    "test": "2025 (held-out, reported once)",
+    "target": "severe_outcome",
+    "split_sizes": {
+      "train": 18322,
+      "val": 5914,
+      "test": 5813
+    },
+    "split_prevalence": {
+      "train": 0.24151293526907544,
+      "val": 0.29945891105850525,
+      "test": 0.31808016514708415
+    },
+    "primary_model": "lgbm_clinical_core",
+    "primary_feature_set": "clinical_core"
+  },
+  "feature_sets": {
+    "drug_only": {
+      "description": "Target biologic only (drug-identity baseline).",
+      "columns": [
+        "target_biologic"
+      ]
+    },
+    "clinical_core": {
+      "description": "PRIMARY: patient/regimen features known at pharmacist intake.",
+      "columns": [
+        "target_biologic",
+        "biologic_class",
+        "target_route",
+        "target_drug_role",
+        "indication_group",
+        "sex",
+        "age_years",
+        "weight_kg",
+        "n_concomitant_drugs",
+        "n_target_biologics",
+        "immunosuppression_burden",
+        "age_missing",
+        "weight_missing",
+        "oncology_context",
+        "is_long_history_cluster",
+        "cm_systemic_corticosteroid",
+        "cm_csdmard_immunosuppressant",
+        "cm_jak_inhibitor",
+        "cm_nsaid",
+        "cm_ppi",
+        "cm_anticoagulant_antiplatelet",
+        "cm_other_biologic_targeted",
+        "cm_antineoplastic"
+      ]
+    },
+    "clinical_plus_anti_infective": {
+      "description": "Ablation: clinical_core + concomitant anti-infective (protopathic bias).",
+      "columns": [
+        "target_biologic",
+        "biologic_class",
+        "target_route",
+        "target_drug_role",
+        "indication_group",
+        "sex",
+        "age_years",
+        "weight_kg",
+        "n_concomitant_drugs",
+        "n_target_biologics",
+        "immunosuppression_burden",
+        "age_missing",
+        "weight_missing",
+        "oncology_context",
+        "is_long_history_cluster",
+        "cm_systemic_corticosteroid",
+        "cm_csdmard_immunosuppressant",
+        "cm_jak_inhibitor",
+        "cm_nsaid",
+        "cm_ppi",
+        "cm_anticoagulant_antiplatelet",
+        "cm_other_biologic_targeted",
+        "cm_antineoplastic",
+        "cm_anti_infective"
+      ]
+    },
+    "clinical_plus_reporter_geo": {
+      "description": "Ablation: clinical_core + reporter qualification/country (reporting shortcut).",
+      "columns": [
+        "target_biologic",
+        "biologic_class",
+        "target_route",
+        "target_drug_role",
+        "indication_group",
+        "sex",
+        "reporter_qualification",
+        "reporter_country",
+        "age_years",
+        "weight_kg",
+        "n_concomitant_drugs",
+        "n_target_biologics",
+        "immunosuppression_burden",
+        "age_missing",
+        "weight_missing",
+        "oncology_context",
+        "is_long_history_cluster",
+        "cm_systemic_corticosteroid",
+        "cm_csdmard_immunosuppressant",
+        "cm_jak_inhibitor",
+        "cm_nsaid",
+        "cm_ppi",
+        "cm_anticoagulant_antiplatelet",
+        "cm_other_biologic_targeted",
+        "cm_antineoplastic"
+      ]
+    }
+  },
+  "models": {
+    "lr_drug_only": {
+      "feature_set": "drug_only",
+      "n_features": 10,
+      "fit_info": {
+        "C": 0.01,
+        "val_log_loss_by_C": {
+          "0.01": 0.593001930383244,
+          "0.03": 0.5932485200227507,
+          "0.1": 0.5933501385463398,
+          "0.3": 0.5933808317364242,
+          "1.0": 0.5933917568215095
+        }
+      },
+      "calibration": "isotonic",
+      "train_raw": {
+        "n": 18322,
+        "prevalence": 0.24151293526907544,
+        "mean_predicted": 0.2414520453913518,
+        "auroc": 0.6769402411364644,
+        "auprc": 0.3693490672435115,
+        "brier": 0.16941917129856615,
+        "log_loss": 0.5143871560997888,
+        "ece": 0.002608753324289576
+      },
+      "val_raw": {
+        "n": 5914,
+        "prevalence": 0.29945891105850525,
+        "mean_predicted": 0.24217842772661718,
+        "auroc": 0.6422366790405074,
+        "auprc": 0.39191546090488594,
+        "brier": 0.20299778869529944,
+        "log_loss": 0.593001930383244,
+        "ece": 0.06503573744062743
+      },
+      "test_raw": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.24084707867682414,
+        "auroc": 0.6348903244396976,
+        "auprc": 0.4085770690450481,
+        "brier": 0.2123939435058264,
+        "log_loss": 0.6129502585606981,
+        "ece": 0.0831803638166136
+      },
+      "test_calibrated": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.2984608075301135,
+        "auroc": 0.6371910471692501,
+        "auprc": 0.4082161104673514,
+        "brier": 0.20405397791555158,
+        "log_loss": 0.5896870169671703,
+        "ece": 0.03232776804731853
+      }
+    },
+    "lr_clinical_core": {
+      "feature_set": "clinical_core",
+      "n_features": 58,
+      "fit_info": {
+        "C": 1.0,
+        "val_log_loss_by_C": {
+          "0.01": 0.490517380546357,
+          "0.03": 0.48953121055497195,
+          "0.1": 0.4891841394141441,
+          "0.3": 0.4890883445170109,
+          "1.0": 0.48905532724243533
+        }
+      },
+      "calibration": "isotonic",
+      "train_raw": {
+        "n": 18322,
+        "prevalence": 0.24151293526907544,
+        "mean_predicted": 0.24152292753438784,
+        "auroc": 0.746856204789962,
+        "auprc": 0.5158026089880515,
+        "brier": 0.1540910677987796,
+        "log_loss": 0.47542233709423676,
+        "ece": 0.008263111041824265
+      },
+      "val_raw": {
+        "n": 5914,
+        "prevalence": 0.29945891105850525,
+        "mean_predicted": 0.2797969358828749,
+        "auroc": 0.7831627858545971,
+        "auprc": 0.6590120587869385,
+        "brier": 0.15892727034191828,
+        "log_loss": 0.48905532724243533,
+        "ece": 0.0196619751756303
+      },
+      "test_raw": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.28281011551714497,
+        "auroc": 0.7597002688883566,
+        "auprc": 0.6296027045707135,
+        "brier": 0.175029848220521,
+        "log_loss": 0.5250375660886317,
+        "ece": 0.03795749994424168
+      },
+      "test_calibrated": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.3027600168660164,
+        "auroc": 0.7592977140396614,
+        "auprc": 0.6132195370810497,
+        "brier": 0.17433408139464174,
+        "log_loss": 0.5227392493044843,
+        "ece": 0.030830545082247588
+      }
+    },
+    "hgb_clinical_core": {
+      "feature_set": "clinical_core",
+      "n_features": 58,
+      "fit_info": {
+        "max_iter": 800,
+        "val_log_loss": 0.4616684350775467
+      },
+      "calibration": "isotonic",
+      "train_raw": {
+        "n": 18322,
+        "prevalence": 0.24151293526907544,
+        "mean_predicted": 0.24150507165326793,
+        "auroc": 0.8196032635584886,
+        "auprc": 0.65412060450321,
+        "brier": 0.13221136940159836,
+        "log_loss": 0.417743270778275,
+        "ece": 0.02831179615367558
+      },
+      "val_raw": {
+        "n": 5914,
+        "prevalence": 0.29945891105850525,
+        "mean_predicted": 0.29195964103369987,
+        "auroc": 0.8071259093832528,
+        "auprc": 0.6942188588589306,
+        "brier": 0.15051221931833017,
+        "log_loss": 0.4616684350775467,
+        "ece": 0.019168667451461546
+      },
+      "test_raw": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.2992991487853483,
+        "auroc": 0.7874572477336592,
+        "auprc": 0.6737230741457183,
+        "brier": 0.16486769884123667,
+        "log_loss": 0.4963222108380377,
+        "ece": 0.0324983165953298
+      },
+      "test_calibrated": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.30668630085986764,
+        "auroc": 0.7864597630704463,
+        "auprc": 0.65928596967361,
+        "brier": 0.16466332529800431,
+        "log_loss": 0.49760264886572847,
+        "ece": 0.020528311213321923
+      }
+    },
+    "lgbm_clinical_core": {
+      "feature_set": "clinical_core",
+      "n_features": 58,
+      "fit_info": {
+        "best_iteration": 1072,
+        "params": {
+          "objective": "binary",
+          "n_estimators": 3000,
+          "learning_rate": 0.02,
+          "num_leaves": 15,
+          "max_depth": 5,
+          "min_child_samples": 60,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 5.0,
+          "reg_alpha": 0.5,
+          "random_state": 42
+        }
+      },
+      "calibration": "isotonic",
+      "train_raw": {
+        "n": 18322,
+        "prevalence": 0.24151293526907544,
+        "mean_predicted": 0.24142452437880282,
+        "auroc": 0.8124480957358191,
+        "auprc": 0.6421612459894627,
+        "brier": 0.13427811771331233,
+        "log_loss": 0.4237067577485815,
+        "ece": 0.024043095109218295
+      },
+      "val_raw": {
+        "n": 5914,
+        "prevalence": 0.29945891105850525,
+        "mean_predicted": 0.2920361937513427,
+        "auroc": 0.8069079804117426,
+        "auprc": 0.6948091316349673,
+        "brier": 0.15007047968278314,
+        "log_loss": 0.4614891733695094,
+        "ece": 0.014055245586665842
+      },
+      "test_raw": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.29858454196946527,
+        "auroc": 0.7868850345374461,
+        "auprc": 0.6747027699889272,
+        "brier": 0.16445577740017744,
+        "log_loss": 0.49551190297501446,
+        "ece": 0.029479676154364122
+      },
+      "test_calibrated": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.30575648552377316,
+        "auroc": 0.7865495380544969,
+        "auprc": 0.6561747301474166,
+        "brier": 0.1639653530361509,
+        "log_loss": 0.49578053872607286,
+        "ece": 0.021854323902557527
+      }
+    },
+    "lgbm_clinical_plus_anti_infective": {
+      "feature_set": "clinical_plus_anti_infective",
+      "n_features": 59,
+      "fit_info": {
+        "best_iteration": 1074,
+        "params": {
+          "objective": "binary",
+          "n_estimators": 3000,
+          "learning_rate": 0.02,
+          "num_leaves": 15,
+          "max_depth": 5,
+          "min_child_samples": 60,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 5.0,
+          "reg_alpha": 0.5,
+          "random_state": 42
+        }
+      },
+      "calibration": "sigmoid",
+      "train_raw": {
+        "n": 18322,
+        "prevalence": 0.24151293526907544,
+        "mean_predicted": 0.24140913051628965,
+        "auroc": 0.8126521067628707,
+        "auprc": 0.6437556871881118,
+        "brier": 0.13405640694057458,
+        "log_loss": 0.423114064682455,
+        "ece": 0.02448872745937127
+      },
+      "val_raw": {
+        "n": 5914,
+        "prevalence": 0.29945891105850525,
+        "mean_predicted": 0.29238680529059513,
+        "auroc": 0.8092754877063664,
+        "auprc": 0.700257043632824,
+        "brier": 0.14904444375111328,
+        "log_loss": 0.45858135725123855,
+        "ece": 0.013331510957676087
+      },
+      "test_raw": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.2991990719335715,
+        "auroc": 0.7882289987933586,
+        "auprc": 0.6796265321597428,
+        "brier": 0.163415452397836,
+        "log_loss": 0.49243937704208934,
+        "ece": 0.03266966987615776
+      },
+      "test_calibrated": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.30643722754645053,
+        "auroc": 0.7882289987933586,
+        "auprc": 0.6796265321597428,
+        "brier": 0.16312831490311244,
+        "log_loss": 0.491527261035934,
+        "ece": 0.02595295672466856
+      }
+    },
+    "lgbm_clinical_plus_reporter_geo": {
+      "feature_set": "clinical_plus_reporter_geo",
+      "n_features": 91,
+      "fit_info": {
+        "best_iteration": 1078,
+        "params": {
+          "objective": "binary",
+          "n_estimators": 3000,
+          "learning_rate": 0.02,
+          "num_leaves": 15,
+          "max_depth": 5,
+          "min_child_samples": 60,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 5.0,
+          "reg_alpha": 0.5,
+          "random_state": 42
+        }
+      },
+      "calibration": "none",
+      "train_raw": {
+        "n": 18322,
+        "prevalence": 0.24151293526907544,
+        "mean_predicted": 0.24143009071433869,
+        "auroc": 0.8470236920621408,
+        "auprc": 0.6853509446378659,
+        "brier": 0.12437300491564603,
+        "log_loss": 0.394429217262617,
+        "ece": 0.02511754067742948
+      },
+      "val_raw": {
+        "n": 5914,
+        "prevalence": 0.29945891105850525,
+        "mean_predicted": 0.29530008479099706,
+        "auroc": 0.8354184461132799,
+        "auprc": 0.7237808562361833,
+        "brier": 0.14151917012746337,
+        "log_loss": 0.4370890611729735,
+        "ece": 0.016384129321120086
+      },
+      "test_raw": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.3096734167557479,
+        "auroc": 0.8131346668420326,
+        "auprc": 0.7031274102274508,
+        "brier": 0.15551549456611602,
+        "log_loss": 0.47286663338664786,
+        "ece": 0.014133086258883069
+      },
+      "test_calibrated": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.3096734167557479,
+        "auroc": 0.8131346668420326,
+        "auprc": 0.7031274102274508,
+        "brier": 0.15551549456611602,
+        "log_loss": 0.47286663338664786,
+        "ece": 0.014133086258883069
+      }
+    }
+  },
+  "test_auroc_ci": {
+    "lr_drug_only": {
+      "estimate": 0.6348903244396976,
+      "ci_low": 0.6206765741750034,
+      "ci_high": 0.6493223265314351,
+      "n_boot": 1000
+    },
+    "lr_clinical_core": {
+      "estimate": 0.7597002688883566,
+      "ci_low": 0.7471825802526949,
+      "ci_high": 0.7731231247239303,
+      "n_boot": 1000
+    },
+    "hgb_clinical_core": {
+      "estimate": 0.7874572477336592,
+      "ci_low": 0.7756336134280265,
+      "ci_high": 0.7985946617212115,
+      "n_boot": 1000
+    },
+    "lgbm_clinical_core": {
+      "estimate": 0.7868850345374461,
+      "ci_low": 0.7751355620865327,
+      "ci_high": 0.7980313285164757,
+      "n_boot": 1000
+    },
+    "lgbm_clinical_plus_anti_infective": {
+      "estimate": 0.7882289987933586,
+      "ci_low": 0.7765424178272686,
+      "ci_high": 0.7996007931911265,
+      "n_boot": 1000
+    },
+    "lgbm_clinical_plus_reporter_geo": {
+      "estimate": 0.8131346668420326,
+      "ci_low": 0.8016033734299091,
+      "ci_high": 0.82408638380883,
+      "n_boot": 1000
+    }
+  },
+  "calibration": {
+    "lr_drug_only": {
+      "val_cv": {
+        "none": {
+          "brier": 0.20299778869529944,
+          "ece": 0.06503573744062743,
+          "log_loss": 0.593001930383244
+        },
+        "sigmoid": {
+          "brier": 0.19904637598128616,
+          "ece": 0.025991143600699363,
+          "log_loss": 0.5821765350272842
+        },
+        "isotonic": {
+          "brier": 0.19847015374227986,
+          "ece": 0.006754050239769618,
+          "log_loss": 0.5804636293410058
+        }
+      },
+      "selected": "isotonic",
+      "selection_rule": "lowest 5-fold CV Brier within val (ties -> ECE)",
+      "params": {
+        "n_thresholds": 8
+      },
+      "test": {
+        "none": {
+          "brier": 0.2123939435058264,
+          "ece": 0.0831803638166136,
+          "log_loss": 0.6129502585606981,
+          "mean_predicted": 0.24084707867682414
+        },
+        "sigmoid": {
+          "brier": 0.20588744787419488,
+          "ece": 0.04752405248107398,
+          "log_loss": 0.5959161593604282,
+          "mean_predicted": 0.29821855469634767
+        },
+        "isotonic": {
+          "brier": 0.20405397791555158,
+          "ece": 0.03232776804731853,
+          "log_loss": 0.5896870169671703,
+          "mean_predicted": 0.2984608075301135
+        }
+      }
+    },
+    "lr_clinical_core": {
+      "val_cv": {
+        "none": {
+          "brier": 0.15892727034191828,
+          "ece": 0.0196619751756303,
+          "log_loss": 0.48905532724243533
+        },
+        "sigmoid": {
+          "brier": 0.15840389735502758,
+          "ece": 0.012466901712543272,
+          "log_loss": 0.4875444171470786
+        },
+        "isotonic": {
+          "brier": 0.15838446963215566,
+          "ece": 0.009696852251323117,
+          "log_loss": 0.487632210697582
+        }
+      },
+      "selected": "isotonic",
+      "selection_rule": "lowest 5-fold CV Brier within val (ties -> ECE)",
+      "params": {
+        "n_thresholds": 56
+      },
+      "test": {
+        "none": {
+          "brier": 0.175029848220521,
+          "ece": 0.03795749994424168,
+          "log_loss": 0.5250375660886317,
+          "mean_predicted": 0.28281011551714497
+        },
+        "sigmoid": {
+          "brier": 0.17426871319767664,
+          "ece": 0.027502064198292233,
+          "log_loss": 0.522643665835254,
+          "mean_predicted": 0.30311361421308974
+        },
+        "isotonic": {
+          "brier": 0.17433408139464174,
+          "ece": 0.030830545082247588,
+          "log_loss": 0.5227392493044843,
+          "mean_predicted": 0.3027600168660164
+        }
+      }
+    },
+    "hgb_clinical_core": {
+      "val_cv": {
+        "none": {
+          "brier": 0.15051221931833017,
+          "ece": 0.019168667451461546,
+          "log_loss": 0.4616684350775467
+        },
+        "sigmoid": {
+          "brier": 0.15037949166394776,
+          "ece": 0.017217403283548444,
+          "log_loss": 0.46143308733006766
+        },
+        "isotonic": {
+          "brier": 0.15021800650200587,
+          "ece": 0.007597435840360826,
+          "log_loss": 0.4627857767401029
+        }
+      },
+      "selected": "isotonic",
+      "selection_rule": "lowest 5-fold CV Brier within val (ties -> ECE)",
+      "params": {
+        "n_thresholds": 74
+      },
+      "test": {
+        "none": {
+          "brier": 0.16486769884123667,
+          "ece": 0.0324983165953298,
+          "log_loss": 0.4963222108380377,
+          "mean_predicted": 0.2992991487853483
+        },
+        "sigmoid": {
+          "brier": 0.16435224975612228,
+          "ece": 0.02654266243825323,
+          "log_loss": 0.494722183378839,
+          "mean_predicted": 0.3068377902757645
+        },
+        "isotonic": {
+          "brier": 0.16466332529800431,
+          "ece": 0.020528311213321923,
+          "log_loss": 0.49760264886572847,
+          "mean_predicted": 0.30668630085986764
+        }
+      }
+    },
+    "lgbm_clinical_core": {
+      "val_cv": {
+        "none": {
+          "brier": 0.15007047968278314,
+          "ece": 0.014055245586665842,
+          "log_loss": 0.4614891733695094
+        },
+        "sigmoid": {
+          "brier": 0.1500247560585964,
+          "ece": 0.013067772671752485,
+          "log_loss": 0.4613403684667154
+        },
+        "isotonic": {
+          "brier": 0.1500220607483818,
+          "ece": 0.007857507347699912,
+          "log_loss": 0.46364574287102356
+        }
+      },
+      "selected": "isotonic",
+      "selection_rule": "lowest 5-fold CV Brier within val (ties -> ECE)",
+      "params": {
+        "n_thresholds": 74
+      },
+      "test": {
+        "none": {
+          "brier": 0.16445577740017744,
+          "ece": 0.029479676154364122,
+          "log_loss": 0.49551190297501446,
+          "mean_predicted": 0.29858454196946527
+        },
+        "sigmoid": {
+          "brier": 0.1640701698939773,
+          "ece": 0.025788268840528338,
+          "log_loss": 0.49431194232288994,
+          "mean_predicted": 0.3061293072565388
+        },
+        "isotonic": {
+          "brier": 0.1639653530361509,
+          "ece": 0.021854323902557527,
+          "log_loss": 0.49578053872607286,
+          "mean_predicted": 0.30575648552377316
+        }
+      }
+    },
+    "lgbm_clinical_plus_anti_infective": {
+      "val_cv": {
+        "none": {
+          "brier": 0.14904444375111328,
+          "ece": 0.013331510957676087,
+          "log_loss": 0.45858135725123855
+        },
+        "sigmoid": {
+          "brier": 0.14902920565184619,
+          "ece": 0.010795650583793646,
+          "log_loss": 0.4585050983119107
+        },
+        "isotonic": {
+          "brier": 0.14903825611029253,
+          "ece": 0.010705152414710175,
+          "log_loss": 0.4607701110465698
+        }
+      },
+      "selected": "sigmoid",
+      "selection_rule": "lowest 5-fold CV Brier within val (ties -> ECE)",
+      "params": {
+        "slope": 0.9871914798851463,
+        "intercept": 0.03736860939233086
+      },
+      "test": {
+        "none": {
+          "brier": 0.163415452397836,
+          "ece": 0.03266966987615776,
+          "log_loss": 0.49243937704208934,
+          "mean_predicted": 0.2991990719335715
+        },
+        "sigmoid": {
+          "brier": 0.16312831490311244,
+          "ece": 0.02595295672466856,
+          "log_loss": 0.491527261035934,
+          "mean_predicted": 0.30643722754645053
+        },
+        "isotonic": {
+          "brier": 0.16310353604953345,
+          "ece": 0.025004047716030597,
+          "log_loss": 0.4927659061100803,
+          "mean_predicted": 0.30626947094749635
+        }
+      }
+    },
+    "lgbm_clinical_plus_reporter_geo": {
+      "val_cv": {
+        "none": {
+          "brier": 0.14151917012746337,
+          "ece": 0.016384129321120086,
+          "log_loss": 0.4370890611729735
+        },
+        "sigmoid": {
+          "brier": 0.141564725587436,
+          "ece": 0.012994230178792537,
+          "log_loss": 0.4372805336983821
+        },
+        "isotonic": {
+          "brier": 0.14158568464837812,
+          "ece": 0.004412822084447578,
+          "log_loss": 0.43919990982174034
+        }
+      },
+      "selected": "none",
+      "selection_rule": "lowest 5-fold CV Brier within val (ties -> ECE)",
+      "params": {},
+      "test": {
+        "none": {
+          "brier": 0.15551549456611602,
+          "ece": 0.014133086258883069,
+          "log_loss": 0.47286663338664786,
+          "mean_predicted": 0.3096734167557479
+        },
+        "sigmoid": {
+          "brier": 0.15545268664635137,
+          "ece": 0.012660669717251685,
+          "log_loss": 0.47271411938494967,
+          "mean_predicted": 0.31413840621508404
+        },
+        "isotonic": {
+          "brier": 0.15596601978639424,
+          "ece": 0.01862765328268976,
+          "log_loss": 0.473992027389016,
+          "mean_predicted": 0.3144655499089729
+        }
+      }
+    }
+  },
+  "risk_tiers": {
+    "thresholds": {
+      "low_moderate": 0.224932,
+      "moderate_high": 0.362319,
+      "sensitivity_target": 0.8,
+      "precision_target": 0.6,
+      "notes": []
+    },
+    "val": {
+      "tiers": {
+        "Low": {
+          "n": 2836,
+          "share": 0.47954007439972945,
+          "n_severe": 324,
+          "observed_severe_rate": 0.11424541607898449,
+          "mean_predicted": 0.1142497179125529,
+          "share_of_all_severe": 0.18294748729531338
+        },
+        "Moderate": {
+          "n": 1243,
+          "share": 0.21017923571187014,
+          "n_severe": 346,
+          "observed_severe_rate": 0.27835880933226065,
+          "mean_predicted": 0.27835880933226065,
+          "share_of_all_severe": 0.19536984754376058
+        },
+        "High": {
+          "n": 1835,
+          "share": 0.3102806898884004,
+          "n_severe": 1101,
+          "observed_severe_rate": 0.6,
+          "mean_predicted": 0.5999995640326976,
+          "share_of_all_severe": 0.6216826651609261
+        }
+      },
+      "moderate_or_high": {
+        "threshold": 0.224932,
+        "tp": 1447,
+        "fp": 1631,
+        "fn": 324,
+        "tn": 2512,
+        "sensitivity": 0.8170525127046866,
+        "specificity": 0.6063239198648323,
+        "ppv": 0.4701104613385315,
+        "npv": 0.8857545839210155,
+        "flag_rate": 0.5204599256002705,
+        "net_benefit": 0.16463789467123002,
+        "net_benefit_treat_all": 0.09615531935069602
+      },
+      "high": {
+        "threshold": 0.362319,
+        "tp": 1101,
+        "fp": 734,
+        "fn": 670,
+        "tn": 3409,
+        "sensitivity": 0.6216826651609261,
+        "specificity": 0.8228336953898141,
+        "ppv": 0.6,
+        "npv": 0.8357440549154205,
+        "flag_rate": 0.3102806898884004,
+        "net_benefit": 0.11565002666437432,
+        "net_benefit_treat_all": -0.09857607321136236
+      }
+    },
+    "test": {
+      "tiers": {
+        "Low": {
+          "n": 2648,
+          "share": 0.4555307070359539,
+          "n_severe": 351,
+          "observed_severe_rate": 0.13255287009063443,
+          "mean_predicted": 0.11779260146409652,
+          "share_of_all_severe": 0.18983234180638184
+        },
+        "Moderate": {
+          "n": 1293,
+          "share": 0.22243247892654394,
+          "n_severe": 395,
+          "observed_severe_rate": 0.30549110595514306,
+          "mean_predicted": 0.27907430557991286,
+          "share_of_all_severe": 0.21362898864250945
+        },
+        "High": {
+          "n": 1872,
+          "share": 0.3220368140375022,
+          "n_severe": 1103,
+          "observed_severe_rate": 0.5892094017094017,
+          "mean_predicted": 0.5900665408963346,
+          "share_of_all_severe": 0.5965386695511087
+        }
+      },
+      "moderate_or_high": {
+        "threshold": 0.224932,
+        "tp": 1498,
+        "fp": 1667,
+        "fn": 351,
+        "tn": 2297,
+        "sensitivity": 0.8101676581936181,
+        "specificity": 0.579465186680121,
+        "ppv": 0.4733017377567141,
+        "npv": 0.8674471299093656,
+        "flag_rate": 0.5444692929640461,
+        "net_benefit": 0.17447462094946975,
+        "net_benefit_treat_all": 0.12018063595334105
+      },
+      "high": {
+        "threshold": 0.362319,
+        "tp": 1103,
+        "fp": 769,
+        "fn": 746,
+        "tn": 3195,
+        "sensitivity": 0.5965386695511087,
+        "specificity": 0.8060040363269425,
+        "ppv": 0.5892094017094017,
+        "npv": 0.8107079421466633,
+        "flag_rate": 0.3220368140375022,
+        "net_benefit": 0.11458246694222465,
+        "net_benefit_treat_all": -0.06937455381752927
+      }
+    }
+  },
+  "ablations": {
+    "protopathic_bias_anti_infective": {
+      "comparison": "lgbm_clinical_plus_anti_infective - lgbm_clinical_core",
+      "delta_auroc": {
+        "estimate": 0.0013439642559125442,
+        "ci_low": 6.748755164922848e-05,
+        "ci_high": 0.002653046129125938,
+        "n_boot": 1000
+      },
+      "core": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.30575648552377316,
+        "auroc": 0.7865495380544969,
+        "auprc": 0.6561747301474166,
+        "brier": 0.1639653530361509,
+        "log_loss": 0.49578053872607286,
+        "ece": 0.021854323902557527
+      },
+      "ablation": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.30643722754645053,
+        "auroc": 0.7882289987933586,
+        "auprc": 0.6796265321597428,
+        "brier": 0.16312831490311244,
+        "log_loss": 0.491527261035934,
+        "ece": 0.02595295672466856
+      }
+    },
+    "reporter_geo_shortcut": {
+      "comparison": "lgbm_clinical_plus_reporter_geo - lgbm_clinical_core",
+      "delta_auroc": {
+        "estimate": 0.026249632304586545,
+        "ci_low": 0.01895555612836032,
+        "ci_high": 0.033338737227654625,
+        "n_boot": 1000
+      },
+      "core": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.30575648552377316,
+        "auroc": 0.7865495380544969,
+        "auprc": 0.6561747301474166,
+        "brier": 0.1639653530361509,
+        "log_loss": 0.49578053872607286,
+        "ece": 0.021854323902557527
+      },
+      "ablation": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.3096734167557479,
+        "auroc": 0.8131346668420326,
+        "auprc": 0.7031274102274508,
+        "brier": 0.15551549456611602,
+        "log_loss": 0.47286663338664786,
+        "ece": 0.014133086258883069
+      }
+    },
+    "primary_vs_drug_only": {
+      "comparison": "lgbm_clinical_core - lr_drug_only",
+      "delta_auroc": {
+        "estimate": 0.15199471009774845,
+        "ci_low": 0.13874281370862937,
+        "ci_high": 0.1659559776468689,
+        "n_boot": 1000
+      }
+    },
+    "primary_vs_lr_clinical_core": {
+      "comparison": "lgbm_clinical_core - lr_clinical_core",
+      "delta_auroc": {
+        "estimate": 0.02718476564908945,
+        "ci_low": 0.020211589321846937,
+        "ci_high": 0.03333504054415328,
+        "n_boot": 1000
+      }
+    }
+  },
+  "sensitivity_subsets": {
+    "all_test": {
+      "primary": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.30575648552377316,
+        "auroc": 0.7865495380544969,
+        "auprc": 0.6561747301474166,
+        "brier": 0.1639653530361509,
+        "log_loss": 0.49578053872607286,
+        "ece": 0.021854323902557527
+      },
+      "lr_drug_only": {
+        "n": 5813,
+        "prevalence": 0.31808016514708415,
+        "mean_predicted": 0.2984608075301135,
+        "auroc": 0.6371910471692501,
+        "auprc": 0.4082161104673514,
+        "brier": 0.20405397791555158,
+        "log_loss": 0.5896870169671703,
+        "ece": 0.03232776804731853
+      },
+      "tiers": {
+        "tiers": {
+          "Low": {
+            "n": 2648,
+            "share": 0.4555307070359539,
+            "n_severe": 351,
+            "observed_severe_rate": 0.13255287009063443,
+            "mean_predicted": 0.11779260146409652,
+            "share_of_all_severe": 0.18983234180638184
+          },
+          "Moderate": {
+            "n": 1293,
+            "share": 0.22243247892654394,
+            "n_severe": 395,
+            "observed_severe_rate": 0.30549110595514306,
+            "mean_predicted": 0.27907430557991286,
+            "share_of_all_severe": 0.21362898864250945
+          },
+          "High": {
+            "n": 1872,
+            "share": 0.3220368140375022,
+            "n_severe": 1103,
+            "observed_severe_rate": 0.5892094017094017,
+            "mean_predicted": 0.5900665408963346,
+            "share_of_all_severe": 0.5965386695511087
+          }
+        },
+        "moderate_or_high": {
+          "threshold": 0.224932,
+          "tp": 1498,
+          "fp": 1667,
+          "fn": 351,
+          "tn": 2297,
+          "sensitivity": 0.8101676581936181,
+          "specificity": 0.579465186680121,
+          "ppv": 0.4733017377567141,
+          "npv": 0.8674471299093656,
+          "flag_rate": 0.5444692929640461,
+          "net_benefit": 0.17447462094946975,
+          "net_benefit_treat_all": 0.12018063595334105
+        },
+        "high": {
+          "threshold": 0.362319,
+          "tp": 1103,
+          "fp": 769,
+          "fn": 746,
+          "tn": 3195,
+          "sensitivity": 0.5965386695511087,
+          "specificity": 0.8060040363269425,
+          "ppv": 0.5892094017094017,
+          "npv": 0.8107079421466633,
+          "flag_rate": 0.3220368140375022,
+          "net_benefit": 0.11458246694222465,
+          "net_benefit_treat_all": -0.06937455381752927
+        }
+      }
+    },
+    "autoimmune_only": {
+      "primary": {
+        "n": 5396,
+        "prevalence": 0.30300222386953296,
+        "mean_predicted": 0.28713667933552334,
+        "auroc": 0.7882569945692431,
+        "auprc": 0.6542559013609405,
+        "brier": 0.15811708275813505,
+        "log_loss": 0.4819196154078133,
+        "ece": 0.023939586275494744
+      },
+      "lr_drug_only": {
+        "n": 5396,
+        "prevalence": 0.30300222386953296,
+        "mean_predicted": 0.288993105734333,
+        "auroc": 0.6293506428035357,
+        "auprc": 0.3843865674946556,
+        "brier": 0.19971774472793088,
+        "log_loss": 0.5800660450010403,
+        "ece": 0.0346593804470774
+      },
+      "tiers": {
+        "tiers": {
+          "Low": {
+            "n": 2647,
+            "share": 0.49054855448480356,
+            "n_severe": 351,
+            "observed_severe_rate": 0.1326029467321496,
+            "mean_predicted": 0.11777358031129855,
+            "share_of_all_severe": 0.21467889908256882
+          },
+          "Moderate": {
+            "n": 1274,
+            "share": 0.23610081541882877,
+            "n_severe": 390,
+            "observed_severe_rate": 0.30612244897959184,
+            "mean_predicted": 0.2787998314141767,
+            "share_of_all_severe": 0.23853211009174313
+          },
+          "High": {
+            "n": 1475,
+            "share": 0.2733506300963677,
+            "n_severe": 894,
+            "observed_severe_rate": 0.6061016949152542,
+            "mean_predicted": 0.5982724538229256,
+            "share_of_all_severe": 0.5467889908256881
+          }
+        },
+        "moderate_or_high": {
+          "threshold": 0.224932,
+          "tp": 1284,
+          "fp": 1465,
+          "fn": 351,
+          "tn": 2296,
+          "sensitivity": 0.7853211009174312,
+          "specificity": 0.6104759372507312,
+          "ppv": 0.46707893779556203,
+          "npv": 0.8673970532678504,
+          "flag_rate": 0.5094514455151964,
+          "net_benefit": 0.15916294762140537,
+          "net_benefit_treat_all": 0.10072693475867012
+        },
+        "high": {
+          "threshold": 0.362319,
+          "tp": 894,
+          "fp": 581,
+          "fn": 741,
+          "tn": 3180,
+          "sensitivity": 0.5467889908256881,
+          "specificity": 0.8455198085615527,
+          "ppv": 0.6061016949152542,
+          "npv": 0.811017597551645,
+          "flag_rate": 0.2733506300963677,
+          "net_benefit": 0.10450076646736425,
+          "net_benefit_treat_all": -0.09301951309583806
+        }
+      }
+    },
+    "excluding_long_history": {
+      "primary": {
+        "n": 5188,
+        "prevalence": 0.25424055512721666,
+        "mean_predicted": 0.25379824744982127,
+        "auroc": 0.7334587968241956,
+        "auprc": 0.4584815154266321,
+        "brier": 0.1653138680185534,
+        "log_loss": 0.5005875284121568,
+        "ece": 0.017239488733517938
+      },
+      "lr_drug_only": {
+        "n": 5188,
+        "prevalence": 0.25424055512721666,
+        "mean_predicted": 0.2949027626001291,
+        "auroc": 0.6606990187158635,
+        "auprc": 0.35837066714219024,
+        "brier": 0.1794473546604315,
+        "log_loss": 0.5357651667414703,
+        "ece": 0.04066220747291253
+      },
+      "tiers": {
+        "tiers": {
+          "Low": {
+            "n": 2600,
+            "share": 0.5011565150346955,
+            "n_severe": 330,
+            "observed_severe_rate": 0.12692307692307692,
+            "mean_predicted": 0.11688271253649475,
+            "share_of_all_severe": 0.25018953752843065
+          },
+          "Moderate": {
+            "n": 1237,
+            "share": 0.23843484965304548,
+            "n_severe": 356,
+            "observed_severe_rate": 0.2877930476960388,
+            "mean_predicted": 0.27889141020405883,
+            "share_of_all_severe": 0.2699014404852161
+          },
+          "High": {
+            "n": 1351,
+            "share": 0.26040863531225905,
+            "n_severe": 633,
+            "observed_severe_rate": 0.4685418208734271,
+            "mean_predicted": 0.4943164920446823,
+            "share_of_all_severe": 0.4799090219863533
+          }
+        },
+        "moderate_or_high": {
+          "threshold": 0.224932,
+          "tp": 989,
+          "fp": 1599,
+          "fn": 330,
+          "tn": 2270,
+          "sensitivity": 0.7498104624715694,
+          "specificity": 0.5867149134143189,
+          "ppv": 0.3821483771251932,
+          "npv": 0.8730769230769231,
+          "flag_rate": 0.49884348496530456,
+          "net_benefit": 0.10118643197596981,
+          "net_benefit_treat_all": 0.03781417259803868
+        },
+        "high": {
+          "threshold": 0.362319,
+          "tp": 633,
+          "fp": 718,
+          "fn": 686,
+          "tn": 3151,
+          "sensitivity": 0.4799090219863533,
+          "specificity": 0.8144223313517704,
+          "ppv": 0.4685418208734271,
+          "npv": 0.82121449048736,
+          "flag_rate": 0.26040863531225905,
+          "net_benefit": 0.043378021020961416,
+          "net_benefit_treat_all": -0.1694866945585385
+        }
+      }
+    }
+  },
+  "subgroups": {
+    "target_biologic": {
+      "ADALIMUMAB": {
+        "n": 758,
+        "prevalence": 0.2955145118733509,
+        "mean_predicted": 0.30830173411800055,
+        "auroc": 0.6344928772070626,
+        "auprc": 0.48037230820774246,
+        "brier": 0.19188307675109467,
+        "ece": 0.04981132958643542
+      },
+      "DUPILUMAB": {
+        "n": 820,
+        "prevalence": 0.05121951219512195,
+        "mean_predicted": 0.07585497436148726,
+        "auroc": 0.6594442404211043,
+        "auprc": 0.09669778334155607,
+        "brier": 0.05025163200714989,
+        "ece": 0.027448578337394128
+      },
+      "ETANERCEPT": {
+        "n": 676,
+        "prevalence": 0.35650887573964496,
+        "mean_predicted": 0.27782804681107137,
+        "auroc": 0.7674917727858063,
+        "auprc": 0.7046584086054476,
+        "brier": 0.17681643263528643,
+        "ece": 0.0844004193877589
+      },
+      "INFLIXIMAB": {
+        "n": 714,
+        "prevalence": 0.3851540616246499,
+        "mean_predicted": 0.33361198097606237,
+        "auroc": 0.706431973493477,
+        "auprc": 0.6469920299890687,
+        "brier": 0.2036868532215848,
+        "ece": 0.06405044626629869
+      },
+      "RITUXIMAB": {
+        "n": 741,
+        "prevalence": 0.4682860998650472,
+        "mean_predicted": 0.4922348802037545,
+        "auroc": 0.6149665735309177,
+        "auprc": 0.5942475794272747,
+        "brier": 0.23411134747721812,
+        "ece": 0.042737712079691424
+      },
+      "SECUKINUMAB": {
+        "n": 723,
+        "prevalence": 0.34024896265560167,
+        "mean_predicted": 0.2942205535667487,
+        "auroc": 0.8631990250720116,
+        "auprc": 0.8009786205423765,
+        "brier": 0.13685741535902635,
+        "ece": 0.05383494245345288
+      },
+      "TOCILIZUMAB": {
+        "n": 709,
+        "prevalence": 0.4118476727785614,
+        "mean_predicted": 0.4436654514140894,
+        "auroc": 0.7915599027627214,
+        "auprc": 0.7379451143812116,
+        "brier": 0.1828120935780996,
+        "ece": 0.054653447231333675
+      },
+      "USTEKINUMAB": {
+        "n": 672,
+        "prevalence": 0.2708333333333333,
+        "mean_predicted": 0.24320183234866943,
+        "auroc": 0.7856582193316888,
+        "auprc": 0.6329581262800261,
+        "brier": 0.14803329015211308,
+        "ece": 0.029991517733169902
+      }
+    },
+    "biologic_class": {
+      "Anti-CD20": {
+        "n": 741,
+        "prevalence": 0.4682860998650472,
+        "mean_predicted": 0.4922348802037545,
+        "auroc": 0.6149665735309177,
+        "auprc": 0.5942475794272747,
+        "brier": 0.23411134747721812,
+        "ece": 0.042737712079691424
+      },
+      "Anti-IL-12/23": {
+        "n": 672,
+        "prevalence": 0.2708333333333333,
+        "mean_predicted": 0.24320183234866943,
+        "auroc": 0.7856582193316888,
+        "auprc": 0.6329581262800261,
+        "brier": 0.14803329015211308,
+        "ece": 0.029991517733169902
+      },
+      "Anti-IL-17A": {
+        "n": 723,
+        "prevalence": 0.34024896265560167,
+        "mean_predicted": 0.2942205535667487,
+        "auroc": 0.8631990250720116,
+        "auprc": 0.8009786205423765,
+        "brier": 0.13685741535902635,
+        "ece": 0.05383494245345288
+      },
+      "Anti-IL-4Ra": {
+        "n": 820,
+        "prevalence": 0.05121951219512195,
+        "mean_predicted": 0.07585497436148726,
+        "auroc": 0.6594442404211043,
+        "auprc": 0.09669778334155607,
+        "brier": 0.05025163200714989,
+        "ece": 0.027448578337394128
+      },
+      "Anti-IL-6R": {
+        "n": 709,
+        "prevalence": 0.4118476727785614,
+        "mean_predicted": 0.4436654514140894,
+        "auroc": 0.7915599027627214,
+        "auprc": 0.7379451143812116,
+        "brier": 0.1828120935780996,
+        "ece": 0.054653447231333675
+      },
+      "Anti-TNF": {
+        "n": 2148,
+        "prevalence": 0.34450651769087526,
+        "mean_predicted": 0.30712450117441215,
+        "auroc": 0.7019771191646191,
+        "auprc": 0.6104078480778259,
+        "brier": 0.19106503437569597,
+        "ece": 0.0436785928457089
+      }
+    },
+    "sex": {
+      "F": {
+        "n": 3184,
+        "prevalence": 0.3376256281407035,
+        "mean_predicted": 0.31541427488304574,
+        "auroc": 0.8185100400277878,
+        "auprc": 0.7420992975395472,
+        "brier": 0.1505770459382364,
+        "ece": 0.02372890943574442
+      },
+      "M": {
+        "n": 1468,
+        "prevalence": 0.30926430517711173,
+        "mean_predicted": 0.2959248189404402,
+        "auroc": 0.7523536132905838,
+        "auprc": 0.5315320981508233,
+        "brier": 0.18085980138086954,
+        "ece": 0.030466631428224287
+      },
+      "Missing": {
+        "n": 1161,
+        "prevalence": 0.2756244616709733,
+        "mean_predicted": 0.29170177856805285,
+        "auroc": 0.7210222205707492,
+        "auprc": 0.4820006762513682,
+        "brier": 0.17932049483607573,
+        "ece": 0.0529685564271961
+      }
+    },
+    "age_group": {
+      "18-39": {
+        "n": 580,
+        "prevalence": 0.23103448275862068,
+        "mean_predicted": 0.2233924170916184,
+        "auroc": 0.7235292149119872,
+        "auprc": 0.39362738859023555,
+        "brier": 0.15899587332739923,
+        "ece": 0.028111421324300737
+      },
+      "40-64": {
+        "n": 1764,
+        "prevalence": 0.4200680272108844,
+        "mean_predicted": 0.3959904392295082,
+        "auroc": 0.8500071895657634,
+        "auprc": 0.8211447639992628,
+        "brier": 0.1520494371308333,
+        "ece": 0.027360374997172462
+      },
+      "65+": {
+        "n": 1080,
+        "prevalence": 0.3592592592592593,
+        "mean_predicted": 0.3658406454965001,
+        "auroc": 0.7113048239079912,
+        "auprc": 0.5912728477780601,
+        "brier": 0.1966283135547866,
+        "ece": 0.02417440882973822
+      },
+      "<18": {
+        "n": 235,
+        "prevalence": 0.23829787234042554,
+        "mean_predicted": 0.23515256634751844,
+        "auroc": 0.8449221867517958,
+        "auprc": 0.6307986062653422,
+        "brier": 0.1285862196789835,
+        "ece": 0.04194151106779569
+      },
+      "Missing": {
+        "n": 2154,
+        "prevalence": 0.24605385329619314,
+        "mean_predicted": 0.23161511764522522,
+        "auroc": 0.7413822148898597,
+        "auprc": 0.47102893666561835,
+        "brier": 0.16254477405140808,
+        "ece": 0.042183256959533
+      }
+    },
+    "reporter_qualification": {
+      "Consumer/non-HCP": {
+        "n": 1839,
+        "prevalence": 0.20717781402936378,
+        "mean_predicted": 0.2277573868439476,
+        "auroc": 0.6807045209883744,
+        "auprc": 0.36742256435693244,
+        "brier": 0.15271574793905696,
+        "ece": 0.03091299319678001
+      },
+      "Missing": {
+        "n": 57,
+        "prevalence": 0.5263157894736842,
+        "mean_predicted": 0.2089469428684321,
+        "auroc": 0.741358024691358,
+        "auprc": 0.729663098693815,
+        "brier": 0.32099337950308626,
+        "ece": 0.32708573313923955
+      },
+      "Other health professional": {
+        "n": 2690,
+        "prevalence": 0.37992565055762084,
+        "mean_predicted": 0.36075865758085085,
+        "auroc": 0.8254322178265214,
+        "auprc": 0.757068359351049,
+        "brier": 0.16020688405809755,
+        "ece": 0.033188911282141555
+      },
+      "Pharmacist": {
+        "n": 206,
+        "prevalence": 0.23786407766990292,
+        "mean_predicted": 0.22538801359867575,
+        "auroc": 0.7857792798648122,
+        "auprc": 0.48598877487100717,
+        "brier": 0.15049380386074682,
+        "ece": 0.03887149438755353
+      },
+      "Physician": {
+        "n": 1019,
+        "prevalence": 0.3591756624141315,
+        "mean_predicted": 0.322964912793612,
+        "auroc": 0.7614561628130779,
+        "auprc": 0.6237710255846924,
+        "brier": 0.18805934594177198,
+        "ece": 0.05276450572499108
+      }
+    }
+  },
+  "generated_at": "2026-11-26T18:01:18+00:00",
+  "shap_global": [
+    {
+      "feature": "n_concomitant_drugs",
+      "label": "No. of concomitant drugs",
+      "mean_abs_shap": 0.5232646326734631,
+      "mean_shap": 0.20013094591285652,
+      "share": 0.24521730452335358
+    },
+    {
+      "feature": "target_biologic",
+      "label": "Target biologic",
+      "mean_abs_shap": 0.342967015716204,
+      "mean_shap": 0.0181018535971088,
+      "share": 0.16072450129995441
+    },
+    {
+      "feature": "age_years",
+      "label": "Age (years)",
+      "mean_abs_shap": 0.1942475271449224,
+      "mean_shap": 0.03355489110320681,
+      "share": 0.09103014429513245
+    },
+    {
+      "feature": "age_missing",
+      "label": "Age not reported",
+      "mean_abs_shap": 0.1586059988032391,
+      "mean_shap": 0.027765772860695863,
+      "share": 0.07432746851063256
+    },
+    {
+      "feature": "indication_group",
+      "label": "Indication group",
+      "mean_abs_shap": 0.15222976422806248,
+      "mean_shap": -0.006365111552043609,
+      "share": 0.07133937614225506
+    },
+    {
+      "feature": "sex",
+      "label": "Sex",
+      "mean_abs_shap": 0.11800001348635519,
+      "mean_shap": -0.013743883094979745,
+      "share": 0.0552983011540555
+    },
+    {
+      "feature": "biologic_class",
+      "label": "Biologic class",
+      "mean_abs_shap": 0.07947569869546114,
+      "mean_shap": 0.0027068246732967847,
+      "share": 0.03724466625928634
+    },
+    {
+      "feature": "n_target_biologics",
+      "label": "No. of cohort biologics listed",
+      "mean_abs_shap": 0.07024395037641634,
+      "mean_shap": 0.028910334216837794,
+      "share": 0.0329183955781053
+    },
+    {
+      "feature": "weight_kg",
+      "label": "Weight (kg)",
+      "mean_abs_shap": 0.07023012073986304,
+      "mean_shap": 0.013695280931022744,
+      "share": 0.0329119146008208
+    },
+    {
+      "feature": "cm_anticoagulant_antiplatelet",
+      "label": "Anticoagulant / antiplatelet",
+      "mean_abs_shap": 0.06349994156193309,
+      "mean_shap": 0.01295286955565134,
+      "share": 0.029757953308731974
+    },
+    {
+      "feature": "target_route",
+      "label": "Route",
+      "mean_abs_shap": 0.05428652036191935,
+      "mean_shap": -0.0006323384023721337,
+      "share": 0.025440271258327523
+    },
+    {
+      "feature": "oncology_context",
+      "label": "Oncology context",
+      "mean_abs_shap": 0.053677591172681643,
+      "mean_shap": -0.004470008756995498,
+      "share": 0.025154909005450702
+    },
+    {
+      "feature": "immunosuppression_burden",
+      "label": "Immunosuppression burden",
+      "mean_abs_shap": 0.05286881845425154,
+      "mean_shap": 0.018871349338484167,
+      "share": 0.024775894155981183
+    },
+    {
+      "feature": "cm_ppi",
+      "label": "Proton pump inhibitor",
+      "mean_abs_shap": 0.047780246598998606,
+      "mean_shap": 0.005171395855086747,
+      "share": 0.022391238675171718
+    },
+    {
+      "feature": "weight_missing",
+      "label": "Weight not reported",
+      "mean_abs_shap": 0.027137882127715226,
+      "mean_shap": 0.005124654967112106,
+      "share": 0.012717615314130336
+    },
+    {
+      "feature": "cm_other_biologic_targeted",
+      "label": "Other biologic / targeted agent",
+      "mean_abs_shap": 0.02530564105039649,
+      "mean_shap": 0.0070315433473952275,
+      "share": 0.011858972879380796
+    },
+    {
+      "feature": "cm_nsaid",
+      "label": "NSAID",
+      "mean_abs_shap": 0.022379901774183204,
+      "mean_shap": -0.0018028538756665042,
+      "share": 0.010487884802234103
+    },
+    {
+      "feature": "cm_systemic_corticosteroid",
+      "label": "Systemic corticosteroid",
+      "mean_abs_shap": 0.020413205738207024,
+      "mean_shap": 0.0020061577030587386,
+      "share": 0.009566232791673327
+    },
+    {
+      "feature": "cm_csdmard_immunosuppressant",
+      "label": "csDMARD / immunosuppressant",
+      "mean_abs_shap": 0.020205937070982224,
+      "mean_shap": 0.003985253857022638,
+      "share": 0.009469100555486573
+    },
+    {
+      "feature": "cm_antineoplastic",
+      "label": "Antineoplastic",
+      "mean_abs_shap": 0.013011232330543507,
+      "mean_shap": 0.0027785190061254566,
+      "share": 0.006097448826842522
+    },
+    {
+      "feature": "cm_jak_inhibitor",
+      "label": "JAK / TYK2 inhibitor",
+      "mean_abs_shap": 0.012679069337482845,
+      "mean_shap": -0.007330287844985255,
+      "share": 0.005941787410544253
+    },
+    {
+      "feature": "target_drug_role",
+      "label": "Drug role in report",
+      "mean_abs_shap": 0.007275582701667245,
+      "mean_shap": 0.002913668529071987,
+      "share": 0.0034095535366574746
+    },
+    {
+      "feature": "is_long_history_cluster",
+      "label": "Long multi-biologic history (>= 4)",
+      "mean_abs_shap": 0.004095057258879473,
+      "mean_shap": 1.672593235428501e-05,
+      "share": 0.0019190651157917312
+    }
+  ],
+  "example_explanation": {
+    "input": {
+      "target_biologic": "RITUXIMAB",
+      "target_route": "IV",
+      "target_drug_role": "suspect",
+      "indication_group": "Vasculitis / SLE / Autoimmune Cytopenias",
+      "oncology_context": 0,
+      "age_years": 71,
+      "sex": "F",
+      "weight_kg": null,
+      "n_concomitant_drugs": 6,
+      "n_target_biologics": 1,
+      "cm_systemic_corticosteroid": 1,
+      "cm_csdmard_immunosuppressant": 1,
+      "cm_ppi": 1
+    },
+    "probability_calibrated": 0.40974212034383956,
+    "probability_raw": 0.4067461327684202,
+    "risk_tier": "High",
+    "tier_thresholds": {
+      "low_moderate": 0.224932,
+      "moderate_high": 0.362319
+    },
+    "base_value_logodds": -1.4034091563618376,
+    "raw_logodds": -0.3774331755998237,
+    "top_positive": [
+      {
+        "feature": "target_biologic",
+        "label": "Target biologic",
+        "value": "RITUXIMAB",
+        "shap_logodds": 0.48783200742249894
+      },
+      {
+        "feature": "age_missing",
+        "label": "Age not reported",
+        "value": 0,
+        "shap_logodds": 0.18688403070112306
+      },
+      {
+        "feature": "age_years",
+        "label": "Age (years)",
+        "value": 71,
+        "shap_logodds": 0.18558402942018828
+      },
+      {
+        "feature": "cm_ppi",
+        "label": "Proton pump inhibitor",
+        "value": 1,
+        "shap_logodds": 0.17999430872750846
+      },
+      {
+        "feature": "biologic_class",
+        "label": "Biologic class",
+        "value": "Anti-CD20",
+        "shap_logodds": 0.1677095236693851
+      }
+    ],
+    "top_negative": [
+      {
+        "feature": "indication_group",
+        "label": "Indication group",
+        "value": "Vasculitis / SLE / Autoimmune Cytopenias",
+        "shap_logodds": -0.18836674844339374
+      },
+      {
+        "feature": "sex",
+        "label": "Sex",
+        "value": "F",
+        "shap_logodds": -0.10639953073545462
+      },
+      {
+        "feature": "cm_csdmard_immunosuppressant",
+        "label": "csDMARD / immunosuppressant",
+        "value": 1,
+        "shap_logodds": -0.059143699126128504
+      },
+      {
+        "feature": "oncology_context",
+        "label": "Oncology context",
+        "value": 0,
+        "shap_logodds": -0.05361619285254426
+      },
+      {
+        "feature": "cm_anticoagulant_antiplatelet",
+        "label": "Anticoagulant / antiplatelet",
+        "value": 0,
+        "shap_logodds": -0.018922381312719533
+      }
+    ]
+  },
+  "interpretation": [
+    "Drug identity alone reaches test AUROC 0.637; intake clinical features lift the primary LightGBM to 0.787 (regularized LR 0.759, HistGB 0.786). The two tree models are statistically indistinguishable; LightGBM is kept as primary for native TreeSHAP and val-based early stopping.",
+    "AUROC falls from val 2024 (0.807) to test 2025 (0.787): expected temporal drift, which is why the model is evaluated only forward in time.",
+    "After val-fitted calibration the mean predicted risk on test is 30.6% vs observed 31.8% (ECE 0.022); uncalibrated train-prevalence probabilities would under-call risk in 2025.",
+    "Tiers on 2025: Moderate+High catches 81.0% of severe reports while flagging 54.4%; the High tier has PPV 58.9%. Low-tier reports still carry a 13.3% severe rate, so Low means 'routine review', never 'safe to ignore'.",
+    "Top SHAP drivers: No. of concomitant drugs, Target biologic, Age (years), Age not reported, Indication group. These are reporting associations in FAERS (confounded by indication and treatment history), not causal effects of the drug.",
+    "Autoimmune-only test AUROC 0.788 vs all test 0.787: the model is not leaning on the rituximab oncology context. Excluding the CA multi-biologic long-history cluster AUROC is 0.733 (prevalence 25.4%): part of the headline discrimination comes from that easy-to-rank cluster (many concomitant drugs, high severe rate), which also explains why the concomitant-drug count is the top SHAP feature. The no-long-history figure is the more honest estimate for a typical new intake.",
+    "Caveats: FAERS has no denominator and heavy missingness (age 43%, weight 82%); sampling was capped per drug-quarter, so drug-level base rates reflect this sample. The model is a report-triage aid for pharmacovigilance work queues, not a validated bedside prognostic tool."
+  ]
+}

@@ -1,0 +1,5692 @@
+{
+  "method": {
+    "comparator": "Intra-cohort comparator: each biologic is compared with the other 7 autoimmune biologics in this BioVigil FAERS sample, not with all of FAERS. Reports are attributed to their primary target_biologic.",
+    "chi2": "Pearson chi-squared with Yates continuity correction (Evans et al., 2001).",
+    "ic": "IC = log2((a+0.5)/(E+0.5)), E=(a+b)(a+c)/N; IC025 = IC - 3.3(a+0.5)^-0.5 - 2(a+0.5)^-1.5 (Noren et al. analytical approximation, WHO-UMC shrinkage).",
+    "prr_ror_ci": "95% Wald CI on log scale; Haldane-Anscombe +0.5 on all cells if any cell is 0.",
+    "evans": "a >= 3 and PRR >= 2 and chi2_yates >= 4",
+    "ic_signal": "IC025 > 0",
+    "strong": "Evans AND IC025 > 0",
+    "unit": "report-level unique (safetyreportid, reaction_pt); report attributed to its primary target_biologic",
+    "reportable_clinical": "pt_category == clinical and the PT is not the drug's own dominant indication (confounding by indication)",
+    "cohorts": {
+      "full": "All reports",
+      "autoimmune_only": "oncology_context == 0 (controls rituximab oncology confounding)",
+      "no_long_history": "n_target_biologics < 4 (removes the CA multi-biologic long-history cluster)"
+    },
+    "label_tags": {
+      "boxed_warning": "PT matched in Boxed Warning",
+      "warnings_or_ar": "matched in Warnings & Precautions or Adverse Reactions",
+      "unmatched_review": "clinical PT not found in label - needs pharmacist review",
+      "not_clinical": "product/process or inefficacy PT"
+    }
+  },
+  "labels": {
+    "ADALIMUMAB": {
+      "selected_brand": "Humira",
+      "set_id": "4977567e-3525-44ac-9ff5-f1e74b053950",
+      "effective_time": "20251223"
+    },
+    "INFLIXIMAB": {
+      "selected_brand": "REMICADE",
+      "set_id": "a0a046c1-056d-45a9-bfd9-13b47c24f257",
+      "effective_time": "20250603"
+    },
+    "ETANERCEPT": {
+      "selected_brand": "ENBREL",
+      "set_id": "a002b40c-097d-47a5-957f-7a7b1807af7f",
+      "effective_time": "20241031"
+    },
+    "RITUXIMAB": {
+      "selected_brand": "Rituxan",
+      "set_id": "b172773b-3905-4a1c-ad95-bab4b6126563",
+      "effective_time": "20250106"
+    },
+    "TOCILIZUMAB": {
+      "selected_brand": "ACTEMRA",
+      "set_id": "2e5365ff-cb2a-4b16-b2c7-e35c6bf2de13",
+      "effective_time": "20251216"
+    },
+    "USTEKINUMAB": {
+      "selected_brand": "Stelara",
+      "set_id": "c77a9664-e3bb-4023-b400-127aa53bca2b",
+      "effective_time": "20260908"
+    },
+    "SECUKINUMAB": {
+      "selected_brand": "COSENTYX",
+      "set_id": "77c4b13e-7df3-42d4-81db-3d0cddb7f67a",
+      "effective_time": "20261015"
+    },
+    "DUPILUMAB": {
+      "selected_brand": "Dupixent",
+      "set_id": "595f437d-2729-40bb-9c62-c8ece1f82780",
+      "effective_time": "20260422"
+    }
+  },
+  "counts": {
+    "autoimmune_only": {
+      "n_reports": 28016,
+      "n_pairs": 14924,
+      "n_pairs_clinical": 13688,
+      "by_drug": {
+        "ADALIMUMAB": {
+          "evans": 121,
+          "ic025": 68,
+          "strong": 66,
+          "strong_boxed": 2,
+          "strong_warnings_or_ar": 10,
+          "strong_unmatched": 54
+        },
+        "DUPILUMAB": {
+          "evans": 74,
+          "ic025": 63,
+          "strong": 60,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 21,
+          "strong_unmatched": 39
+        },
+        "ETANERCEPT": {
+          "evans": 76,
+          "ic025": 93,
+          "strong": 42,
+          "strong_boxed": 5,
+          "strong_warnings_or_ar": 3,
+          "strong_unmatched": 34
+        },
+        "INFLIXIMAB": {
+          "evans": 222,
+          "ic025": 168,
+          "strong": 137,
+          "strong_boxed": 24,
+          "strong_warnings_or_ar": 15,
+          "strong_unmatched": 98
+        },
+        "RITUXIMAB": {
+          "evans": 266,
+          "ic025": 229,
+          "strong": 173,
+          "strong_boxed": 4,
+          "strong_warnings_or_ar": 56,
+          "strong_unmatched": 113
+        },
+        "SECUKINUMAB": {
+          "evans": 148,
+          "ic025": 181,
+          "strong": 107,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 8,
+          "strong_unmatched": 99
+        },
+        "TOCILIZUMAB": {
+          "evans": 330,
+          "ic025": 306,
+          "strong": 242,
+          "strong_boxed": 22,
+          "strong_warnings_or_ar": 44,
+          "strong_unmatched": 176
+        },
+        "USTEKINUMAB": {
+          "evans": 30,
+          "ic025": 18,
+          "strong": 13,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 2,
+          "strong_unmatched": 11
+        }
+      },
+      "pt_category_pairs": {
+        "clinical": 13939,
+        "product_process": 837,
+        "inefficacy": 148
+      }
+    },
+    "full": {
+      "n_reports": 30049,
+      "n_pairs": 15732,
+      "n_pairs_clinical": 14475,
+      "by_drug": {
+        "ADALIMUMAB": {
+          "evans": 126,
+          "ic025": 72,
+          "strong": 68,
+          "strong_boxed": 1,
+          "strong_warnings_or_ar": 10,
+          "strong_unmatched": 57
+        },
+        "DUPILUMAB": {
+          "evans": 78,
+          "ic025": 66,
+          "strong": 63,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 22,
+          "strong_unmatched": 41
+        },
+        "ETANERCEPT": {
+          "evans": 85,
+          "ic025": 112,
+          "strong": 50,
+          "strong_boxed": 5,
+          "strong_warnings_or_ar": 5,
+          "strong_unmatched": 40
+        },
+        "INFLIXIMAB": {
+          "evans": 226,
+          "ic025": 185,
+          "strong": 148,
+          "strong_boxed": 24,
+          "strong_warnings_or_ar": 14,
+          "strong_unmatched": 110
+        },
+        "RITUXIMAB": {
+          "evans": 304,
+          "ic025": 206,
+          "strong": 196,
+          "strong_boxed": 9,
+          "strong_warnings_or_ar": 78,
+          "strong_unmatched": 109
+        },
+        "SECUKINUMAB": {
+          "evans": 160,
+          "ic025": 200,
+          "strong": 115,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 8,
+          "strong_unmatched": 107
+        },
+        "TOCILIZUMAB": {
+          "evans": 328,
+          "ic025": 307,
+          "strong": 245,
+          "strong_boxed": 20,
+          "strong_warnings_or_ar": 44,
+          "strong_unmatched": 181
+        },
+        "USTEKINUMAB": {
+          "evans": 33,
+          "ic025": 24,
+          "strong": 16,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 3,
+          "strong_unmatched": 13
+        }
+      },
+      "pt_category_pairs": {
+        "clinical": 14735,
+        "product_process": 848,
+        "inefficacy": 149
+      }
+    },
+    "no_long_history": {
+      "n_reports": 27176,
+      "n_pairs": 15051,
+      "n_pairs_clinical": 13832,
+      "by_drug": {
+        "ADALIMUMAB": {
+          "evans": 133,
+          "ic025": 86,
+          "strong": 77,
+          "strong_boxed": 1,
+          "strong_warnings_or_ar": 10,
+          "strong_unmatched": 66
+        },
+        "DUPILUMAB": {
+          "evans": 84,
+          "ic025": 70,
+          "strong": 67,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 23,
+          "strong_unmatched": 44
+        },
+        "ETANERCEPT": {
+          "evans": 92,
+          "ic025": 67,
+          "strong": 58,
+          "strong_boxed": 4,
+          "strong_warnings_or_ar": 8,
+          "strong_unmatched": 46
+        },
+        "INFLIXIMAB": {
+          "evans": 246,
+          "ic025": 185,
+          "strong": 162,
+          "strong_boxed": 26,
+          "strong_warnings_or_ar": 18,
+          "strong_unmatched": 118
+        },
+        "RITUXIMAB": {
+          "evans": 309,
+          "ic025": 212,
+          "strong": 198,
+          "strong_boxed": 10,
+          "strong_warnings_or_ar": 81,
+          "strong_unmatched": 107
+        },
+        "SECUKINUMAB": {
+          "evans": 147,
+          "ic025": 120,
+          "strong": 102,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 8,
+          "strong_unmatched": 94
+        },
+        "TOCILIZUMAB": {
+          "evans": 310,
+          "ic025": 258,
+          "strong": 225,
+          "strong_boxed": 29,
+          "strong_warnings_or_ar": 35,
+          "strong_unmatched": 161
+        },
+        "USTEKINUMAB": {
+          "evans": 27,
+          "ic025": 14,
+          "strong": 12,
+          "strong_boxed": 0,
+          "strong_warnings_or_ar": 2,
+          "strong_unmatched": 10
+        }
+      },
+      "pt_category_pairs": {
+        "clinical": 14080,
+        "product_process": 829,
+        "inefficacy": 142
+      }
+    }
+  },
+  "top_signals_full": {
+    "ADALIMUMAB": [
+      {
+        "reaction_pt": "Injection site haemorrhage",
+        "a": 108,
+        "prr": 7.248478200136866,
+        "prr_lcl": 5.53783444873495,
+        "prr_ucl": 9.487541872953893,
+        "ror": 7.428194750234011,
+        "ror_lcl": 5.651015376075572,
+        "ror_ucl": 9.764276607883401,
+        "chi2_yates": 279.61612073639856,
+        "ic": 1.987114764545018,
+        "ic025": 1.6685349845754847,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "injection_site"
+      },
+      {
+        "reaction_pt": "Injection site discharge",
+        "a": 24,
+        "prr": 13.557338855811546,
+        "prr_lcl": 6.7855813361833235,
+        "prr_ucl": 27.08705824086106,
+        "ror": 13.635842667361292,
+        "ror_lcl": 6.813612747815281,
+        "ror_ucl": 27.288930576315682,
+        "chi2_yates": 88.41343527779587,
+        "ic": 2.256302084930788,
+        "ic025": 1.5731091190846602,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "injection_site"
+      },
+      {
+        "reaction_pt": "Macular degeneration",
+        "a": 25,
+        "prr": 8.919301878823386,
+        "prr_lcl": 4.9167676461120715,
+        "prr_ucl": 16.180131283708217,
+        "ror": 8.970886700858452,
+        "ror_lcl": 4.935725677696819,
+        "ror_ucl": 16.30495968673695,
+        "chi2_yates": 72.13952764292239,
+        "ic": 2.050316251150519,
+        "ic025": 1.3812871466215741,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Injection site papule",
+        "a": 11,
+        "prr": 24.855121235654497,
+        "prr_lcl": 6.93728130544676,
+        "prr_ucl": 89.05175160679151,
+        "ror": 24.923243336794737,
+        "ror_lcl": 6.950071719554831,
+        "ror_ucl": 89.37577675311685,
+        "chi2_yates": 48.28359872737511,
+        "ic": 2.322057522770891,
+        "ic025": 1.297656453485997,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "injection_site"
+      },
+      {
+        "reaction_pt": "Rotator cuff syndrome",
+        "a": 19,
+        "prr": 8.049669945638106,
+        "prr_lcl": 4.143137413159941,
+        "prr_ucl": 15.639642080876351,
+        "ror": 8.08451482830385,
+        "ror_lcl": 4.153922558159324,
+        "ror_ucl": 15.734376145429813,
+        "chi2_yates": 50.04864804241272,
+        "ic": 1.9636229670424583,
+        "ic025": 1.1930939289348284,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Obstruction",
+        "a": 12,
+        "prr": 11.62057616212418,
+        "prr_lcl": 4.57790202335939,
+        "prr_ucl": 29.497745834375518,
+        "ror": 11.653670660681827,
+        "ror_lcl": 4.585315097776862,
+        "ror_ucl": 29.618038667284065,
+        "chi2_yates": 38.56528593217561,
+        "ic": 2.0867759614273846,
+        "ic025": 1.1081401762652028,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Hidradenitis",
+        "a": 43,
+        "prr": 4.105391343661243,
+        "prr_lcl": 2.8153148630576754,
+        "prr_ucl": 5.986626329356109,
+        "ror": 4.1403473195192095,
+        "ror_lcl": 2.830701251957675,
+        "ror_ucl": 6.055911380402433,
+        "chi2_yates": 60.938547056130034,
+        "ic": 1.5211774981266117,
+        "ic025": 1.013861772871856,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Large intestinal haemorrhage",
+        "a": 7,
+        "prr": 47.450685995340415,
+        "prr_lcl": 5.83966640100595,
+        "prr_ucl": 385.56442214585,
+        "ror": 47.53501037344398,
+        "ror_lcl": 5.846856372313432,
+        "ror_ucl": 386.4601877178277,
+        "chi2_yates": 33.41273389249481,
+        "ic": 2.294817909240248,
+        "ic025": 0.9924553836168533,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Female genital tract fistula",
+        "a": 9,
+        "prr": 15.252006212787991,
+        "prr_lcl": 4.699254166117456,
+        "prr_ucl": 49.502258292855494,
+        "ror": 15.285288012454593,
+        "ror_lcl": 4.704943175343863,
+        "ror_ucl": 49.658416885473315,
+        "chi2_yates": 32.03279501875734,
+        "ic": 2.1294103159864908,
+        "ic025": 0.9904451802578739,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Coronary artery occlusion",
+        "a": 10,
+        "prr": 11.297782379842953,
+        "prr_lcl": 4.108464233317414,
+        "prr_ucl": 31.067542384134605,
+        "ror": 11.324509040574444,
+        "ror_lcl": 4.113537676255724,
+        "ror_ucl": 31.176207708102147,
+        "chi2_yates": 30.923196882558077,
+        "ic": 2.037917705813712,
+        "ic025": 0.9607333675069181,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      }
+    ],
+    "INFLIXIMAB": [
+      {
+        "reaction_pt": "Anal fissure",
+        "a": 48,
+        "prr": 34.2987259419897,
+        "prr_lcl": 17.368793171554326,
+        "prr_ucl": 67.73081984592724,
+        "ror": 34.737709420488876,
+        "ror_lcl": 17.560293110126544,
+        "ror_ucl": 68.71801331644319,
+        "chi2_yates": 261.54131733611325,
+        "ic": 2.6700391815114974,
+        "ic025": 2.190265492422819,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Drug specific antibody present",
+        "a": 59,
+        "prr": 13.599629237751293,
+        "prr_lcl": 8.816605228576357,
+        "prr_ucl": 20.977452274356185,
+        "ror": 13.804416600017772,
+        "ror_lcl": 8.924792217537608,
+        "ror_ucl": 21.351972462998482,
+        "chi2_yates": 233.00099717379643,
+        "ic": 2.3651275550868434,
+        "ic025": 1.932955425451308,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Aphthous ulcer",
+        "a": 45,
+        "prr": 14.615934350279701,
+        "prr_lcl": 8.788093663805183,
+        "prr_ucl": 24.308518445988867,
+        "ror": 14.784078435285899,
+        "ror_lcl": 8.868409650081674,
+        "ror_ucl": 24.645791500922904,
+        "chi2_yates": 182.77108964899261,
+        "ic": 2.3825846200781515,
+        "ic025": 1.8868435935727161,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Haematochezia",
+        "a": 130,
+        "prr": 8.601146551810688,
+        "prr_lcl": 6.679534846500097,
+        "prr_ucl": 11.075579917737588,
+        "ror": 8.878794501160334,
+        "ror_lcl": 6.86263615064679,
+        "ror_ucl": 11.487275452656062,
+        "chi2_yates": 395.48089463632715,
+        "ic": 2.1346242055538047,
+        "ic025": 1.8444084805128904,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Sinusitis bacterial",
+        "a": 16,
+        "prr": 114.32908647329899,
+        "prr_lcl": 15.166517270404276,
+        "prr_ucl": 861.8418969083897,
+        "ror": 114.82276068608766,
+        "ror_lcl": 15.22304210429395,
+        "ror_ucl": 866.0730411995427,
+        "chi2_yates": 98.322541109485,
+        "ic": 2.6731003876218855,
+        "ic025": 1.8308561857087542,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "boxed_warning",
+        "label_concept": "serious_infection"
+      },
+      {
+        "reaction_pt": "Poor venous access",
+        "a": 44,
+        "prr": 13.10020782506551,
+        "prr_lcl": 7.97620867084423,
+        "prr_ucl": 21.515917165911254,
+        "ror": 13.246273433927755,
+        "ror_lcl": 8.045813512416423,
+        "ror_ucl": 21.808081882037385,
+        "chi2_yates": 169.11364017134818,
+        "ic": 2.330366048912105,
+        "ic025": 1.8289377706782448,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Faecal calprotectin increased",
+        "a": 41,
+        "prr": 13.316740185810396,
+        "prr_lcl": 7.942169790060598,
+        "prr_ucl": 22.328352813397156,
+        "ror": 13.455168460925039,
+        "ror_lcl": 8.006268681627354,
+        "ror_ucl": 22.612475987387604,
+        "chi2_yates": 158.56841683385582,
+        "ic": 2.333399138207012,
+        "ic025": 1.8136588223183618,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Fistula",
+        "a": 59,
+        "prr": 10.282646496836342,
+        "prr_lcl": 6.913307545794671,
+        "prr_ucl": 15.294100295482655,
+        "ror": 10.433521467446079,
+        "ror_lcl": 6.993730403205014,
+        "ror_ucl": 15.565136763317568,
+        "chi2_yates": 199.05687384018105,
+        "ic": 2.2193840205667685,
+        "ic025": 1.7872118909312331,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Defaecation urgency",
+        "a": 27,
+        "prr": 14.840794878745545,
+        "prr_lcl": 7.664760240808507,
+        "prr_ucl": 28.735301002679154,
+        "ror": 14.942843339074907,
+        "ror_lcl": 7.703586173712632,
+        "ror_ucl": 28.985015812255735,
+        "chi2_yates": 108.34373228473457,
+        "ic": 2.345558874378999,
+        "ic025": 1.702405018724245,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Clostridium difficile infection",
+        "a": 50,
+        "prr": 8.931959880726483,
+        "prr_lcl": 5.902020161684097,
+        "prr_ucl": 13.517389830153151,
+        "ror": 9.040945314646882,
+        "ror_lcl": 5.956899234467107,
+        "ror_ucl": 13.721684548479285,
+        "chi2_yates": 152.9968603773729,
+        "ic": 2.1285212745306947,
+        "ic025": 1.6585738451494523,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "boxed_warning",
+        "label_concept": "serious_infection"
+      }
+    ],
+    "ETANERCEPT": [
+      {
+        "reaction_pt": "BRASH syndrome",
+        "a": 6,
+        "prr": 96.67518248175182,
+        "prr_lcl": 5.447346825662506,
+        "prr_ucl": 1715.7143113874222,
+        "ror": 96.85009140767825,
+        "ror_lcl": 5.454879835345765,
+        "ror_ucl": 1719.5502905301066,
+        "chi2_yates": 36.597974308825,
+        "ic": 2.424194824731607,
+        "ic025": 1.0091414804268637,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Dermatomyositis",
+        "a": 8,
+        "prr": 11.90137601797248,
+        "prr_lcl": 3.8956104842050054,
+        "prr_ucl": 36.35957745145975,
+        "ror": 11.925921756262314,
+        "ror_lcl": 3.899367471623717,
+        "ror_ucl": 36.47453356768822,
+        "chi2_yates": 26.163204075999673,
+        "ic": 2.0584809440629317,
+        "ic025": 0.8458850655847221,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Amaurosis fugax",
+        "a": 15,
+        "prr": 5.313114293737714,
+        "prr_lcl": 2.7415227960153605,
+        "prr_ucl": 10.296899058927922,
+        "ror": 5.331359278059786,
+        "ror_lcl": 2.745851148456482,
+        "ror_ucl": 10.351395693000958,
+        "chi2_yates": 27.882272695901623,
+        "ic": 1.701347186934521,
+        "ic025": 0.8303721224106339,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Haemorrhagic stroke",
+        "a": 18,
+        "prr": 4.6169131104203585,
+        "prr_lcl": 2.566782932275121,
+        "prr_ucl": 8.304514729758472,
+        "ror": 4.635288621565593,
+        "ror_lcl": 2.571629717526009,
+        "ror_ucl": 8.354974457942408,
+        "chi2_yates": 29.034618254619442,
+        "ic": 1.6078037539791956,
+        "ic025": 0.8154347136767301,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Tendon disorder",
+        "a": 9,
+        "prr": 8.3681550126369,
+        "prr_lcl": 3.2307193870639765,
+        "prr_ucl": 21.675054353500673,
+        "ror": 8.386824324324325,
+        "ror_lcl": 3.233764370659898,
+        "ror_ucl": 21.751375234777694,
+        "chi2_yates": 23.69779940664841,
+        "ic": 1.917593152265782,
+        "ic025": 0.7786280165371652,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Renal artery stenosis",
+        "a": 5,
+        "prr": 81.80207748455925,
+        "prr_lcl": 4.524265678158238,
+        "prr_ucl": 1479.042204151433,
+        "ror": 81.92703500632645,
+        "ror_lcl": 4.529260946073219,
+        "ror_ucl": 1481.9280992734687,
+        "chi2_yates": 29.236944835473526,
+        "ic": 2.3317558214189247,
+        "ic025": 0.7695760270314518,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Altered state of consciousness",
+        "a": 17,
+        "prr": 4.360417937619228,
+        "prr_lcl": 2.39863231273578,
+        "prr_ucl": 7.926702433615514,
+        "ror": 4.376537323888845,
+        "ror_lcl": 2.402572635708337,
+        "ror_ucl": 7.9723204463056945,
+        "chi2_yates": 25.44304444475348,
+        "ic": 1.5560790895346792,
+        "ic025": 0.739908696303479,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Haematemesis",
+        "a": 17,
+        "prr": 4.215070673031921,
+        "prr_lcl": 2.327285454998674,
+        "prr_ucl": 7.634139052643155,
+        "ror": 4.230492851768247,
+        "ror_lcl": 2.330990773597019,
+        "ror_ucl": 7.677880998750054,
+        "chi2_yates": 24.371197627559518,
+        "ic": 1.5276334052952123,
+        "ic025": 0.7114630120640121,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Dyslipidaemia",
+        "a": 9,
+        "prr": 6.694524010109519,
+        "prr_lcl": 2.7221671374070078,
+        "prr_ucl": 16.463592960946105,
+        "ror": 6.708952702702702,
+        "ror_lcl": 2.7243252761794787,
+        "ror_ucl": 16.521539024966497,
+        "chi2_yates": 19.683147052091133,
+        "ic": 1.7876450342959458,
+        "ic025": 0.6486798985673289,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": "lipids"
+      },
+      {
+        "reaction_pt": "Urinary tract disorder",
+        "a": 15,
+        "prr": 4.132422228462667,
+        "prr_lcl": 2.2004581083348644,
+        "prr_ucl": 7.760617395808924,
+        "ror": 4.145672745503541,
+        "ror_lcl": 2.2032295660873,
+        "ror_ucl": 7.80064083078389,
+        "chi2_yates": 20.69759863615541,
+        "ic": 1.5007391904468166,
+        "ic025": 0.6297641259229295,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      }
+    ],
+    "RITUXIMAB": [
+      {
+        "reaction_pt": "Febrile neutropenia",
+        "a": 116,
+        "prr": 66.37356020942408,
+        "prr_lcl": 36.66896818150671,
+        "prr_ucl": 120.14108150160189,
+        "ror": 68.42089632829374,
+        "ror_lcl": 37.72584515005365,
+        "ror_ucl": 124.0905017699905,
+        "chi2_yates": 696.1881052964609,
+        "ic": 2.796195665640761,
+        "ic025": 2.488866042370653,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "cytopenia"
+      },
+      {
+        "reaction_pt": "Diffuse large B-cell lymphoma",
+        "a": 54,
+        "prr": 33.70694907187054,
+        "prr_lcl": 17.641252650690546,
+        "prr_ucl": 64.40350003655784,
+        "ror": 34.17592816105827,
+        "ror_lcl": 17.854748597238352,
+        "ror_ucl": 65.41643861905023,
+        "chi2_yates": 284.3324151252898,
+        "ic": 2.6367314526526897,
+        "ic025": 2.1847521456072485,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "malignancy"
+      },
+      {
+        "reaction_pt": "Hypogammaglobulinaemia",
+        "a": 41,
+        "prr": 40.216492146596856,
+        "prr_lcl": 18.055519352375192,
+        "prr_ucl": 89.57738678198278,
+        "ror": 40.64196877480815,
+        "ror_lcl": 18.2202089061433,
+        "ror_ucl": 90.65591039055293,
+        "chi2_yates": 222.50181043054005,
+        "ic": 2.652129006007107,
+        "ic025": 2.1323886901184568,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "hypogammaglobulinaemia"
+      },
+      {
+        "reaction_pt": "Tumour lysis syndrome",
+        "a": 31,
+        "prr": 53.21328534031414,
+        "prr_lcl": 18.794653810648274,
+        "prr_ucl": 150.66272383827538,
+        "ror": 53.64047242016363,
+        "ror_lcl": 18.924509485539737,
+        "ror_ucl": 152.04094371148102,
+        "chi2_yates": 174.9397640045065,
+        "ic": 2.6700264808623255,
+        "ic025": 2.070739103494678,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "tumour_lysis"
+      },
+      {
+        "reaction_pt": "Neutropenia",
+        "a": 118,
+        "prr": 13.282216118788089,
+        "prr_lcl": 9.769027932880674,
+        "prr_ucl": 18.058835151080643,
+        "ror": 13.673707610418825,
+        "ror_lcl": 10.019028997079253,
+        "ror_ucl": 18.661516986299898,
+        "chi2_yates": 454.6369650136244,
+        "ic": 2.349243235710905,
+        "ic025": 2.044544764579704,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "cytopenia"
+      },
+      {
+        "reaction_pt": "Diffuse large B-cell lymphoma recurrent",
+        "a": 26,
+        "prr": 44.630497382198946,
+        "prr_lcl": 15.584787221842308,
+        "prr_ucl": 127.80933536203923,
+        "ror": 44.92949393779652,
+        "ror_lcl": 15.671982779553703,
+        "ror_ucl": 128.80689405428132,
+        "chi2_yates": 141.41503484452258,
+        "ic": 2.6189709158469645,
+        "ic025": 1.9632613280140794,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "malignancy"
+      },
+      {
+        "reaction_pt": "Blood lactate dehydrogenase increased",
+        "a": 29,
+        "prr": 28.445811518324607,
+        "prr_lcl": 12.469979427963983,
+        "prr_ucl": 64.88897576859625,
+        "ror": 28.65576365075178,
+        "ror_lcl": 12.544436728772691,
+        "ror_ucl": 65.45951868243716,
+        "chi2_yates": 143.44373744042775,
+        "ic": 2.538801770385339,
+        "ic025": 1.9187401548721292,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Haematotoxicity",
+        "a": 23,
+        "prr": 39.480824607329836,
+        "prr_lcl": 13.661396005586965,
+        "prr_ucl": 114.09782067932746,
+        "ror": 39.713918883328944,
+        "ror_lcl": 13.727110641456912,
+        "ror_ucl": 114.89638236821538,
+        "chi2_yates": 121.46018552471355,
+        "ic": 2.5791810634089036,
+        "ic025": 1.8808869345588013,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Malignant neoplasm progression",
+        "a": 35,
+        "prr": 17.165575916230367,
+        "prr_lcl": 9.244613378644017,
+        "prr_ucl": 31.87337149399403,
+        "ror": 17.315059445178335,
+        "ror_lcl": 9.307730769142598,
+        "ror_ucl": 32.21099653892085,
+        "chi2_yates": 147.23297759738142,
+        "ic": 2.399320900596545,
+        "ic025": 1.8360056395202038,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "malignancy"
+      },
+      {
+        "reaction_pt": "Neutropenic sepsis",
+        "a": 18,
+        "prr": 61.79607329842932,
+        "prr_lcl": 14.344452573222933,
+        "prr_ucl": 266.21822308042573,
+        "ror": 62.083903208837455,
+        "ror_lcl": 14.39988118886618,
+        "ror_ucl": 267.6696416512439,
+        "chi2_yates": 100.8768066273707,
+        "ic": 2.6041895144498697,
+        "ic025": 1.8118204741474042,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "serious_infection"
+      }
+    ],
+    "TOCILIZUMAB": [
+      {
+        "reaction_pt": "Cytokine release syndrome",
+        "a": 54,
+        "prr": 9.808902961445334,
+        "prr_lcl": 6.506843372332258,
+        "prr_ucl": 14.786674859297353,
+        "ror": 9.93876393876394,
+        "ror_lcl": 6.574013392430203,
+        "ror_ucl": 15.02568107698348,
+        "chi2_yates": 175.49494153099712,
+        "ic": 2.1827517888515047,
+        "ic025": 1.7307724818060635,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "infusion_reaction"
+      },
+      {
+        "reaction_pt": "Immune effector cell-associated neurotoxicity syndrome",
+        "a": 24,
+        "prr": 14.16841538875437,
+        "prr_lcl": 7.091627087155288,
+        "prr_ucl": 28.307184255625813,
+        "ror": 14.253994042783646,
+        "ror_lcl": 7.122294237211987,
+        "ror_ucl": 28.526811643104015,
+        "chi2_yates": 93.07845089818166,
+        "ic": 2.3063703596091587,
+        "ic025": 1.623177393763031,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Haemophagocytic lymphohistiocytosis",
+        "a": 37,
+        "prr": 9.361274453284139,
+        "prr_lcl": 5.7364929764355335,
+        "prr_ucl": 15.27648682735123,
+        "ror": 9.445341614906832,
+        "ror_lcl": 5.774058791566723,
+        "ror_ucl": 15.450912684261654,
+        "chi2_yates": 115.20446627625061,
+        "ic": 2.1345205557049223,
+        "ic025": 1.586923515429394,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Drug reaction with eosinophilia and systemic symptoms",
+        "a": 23,
+        "prr": 13.578064747556274,
+        "prr_lcl": 6.7621828917704025,
+        "prr_ucl": 27.26395385034643,
+        "ror": 13.656379714852914,
+        "ror_lcl": 6.789671328730073,
+        "ror_ucl": 27.467707623356812,
+        "chi2_yates": 87.1282337410855,
+        "ic": 2.282736346835849,
+        "ic025": 1.5844422179857465,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "eosinophilia"
+      },
+      {
+        "reaction_pt": "Blood pressure systolic abnormal",
+        "a": 37,
+        "prr": 7.942899536119874,
+        "prr_lcl": 4.974121699558763,
+        "prr_ucl": 12.683576488787915,
+        "ror": 8.012705862977603,
+        "ror_lcl": 5.005186066308084,
+        "ror_ucl": 12.827386314122244,
+        "chi2_yates": 102.39354925959013,
+        "ic": 2.0336510937983596,
+        "ic025": 1.4860540535228313,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Blood pressure diastolic abnormal",
+        "a": 42,
+        "prr": 7.084207694377186,
+        "prr_lcl": 4.6253396165223775,
+        "prr_ucl": 10.850229997771693,
+        "ror": 7.15374149659864,
+        "ror_lcl": 4.657811691935485,
+        "ror_ucl": 10.987137476760443,
+        "chi2_yates": 106.58658946233076,
+        "ic": 1.9643756080887103,
+        "ic025": 1.4509602214367645,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Bronchopulmonary aspergillosis",
+        "a": 19,
+        "prr": 9.614281870940466,
+        "prr_lcl": 4.824767246450938,
+        "prr_ucl": 19.158316074602055,
+        "ror": 9.65854129645368,
+        "ror_lcl": 4.838685806218863,
+        "ror_ucl": 19.279495241332796,
+        "chi2_yates": 58.17749006055932,
+        "ic": 2.089414470598877,
+        "ic025": 1.3188854324912467,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "boxed_warning",
+        "label_concept": "serious_infection"
+      },
+      {
+        "reaction_pt": "Disability assessment scale score increased",
+        "a": 8,
+        "prr": 120.40371167294244,
+        "prr_lcl": 6.9510347092166604,
+        "prr_ucl": 2085.596517795951,
+        "ror": 120.67731500202184,
+        "ror_lcl": 6.9639477352309855,
+        "ror_ucl": 2091.2009839508323,
+        "chi2_yates": 48.89076284811861,
+        "ic": 2.512553669448977,
+        "ic025": 1.2999577909707676,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Hypofibrinogenaemia",
+        "a": 8,
+        "prr": 120.40371167294244,
+        "prr_lcl": 6.9510347092166604,
+        "prr_ucl": 2085.596517795951,
+        "ror": 120.67731500202184,
+        "ror_lcl": 6.9639477352309855,
+        "ror_ucl": 2091.2009839508323,
+        "chi2_yates": 48.89076284811861,
+        "ic": 2.512553669448977,
+        "ic025": 1.2999577909707676,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Altered state of consciousness",
+        "a": 23,
+        "prr": 7.084207694377186,
+        "prr_lcl": 3.978589564266722,
+        "prr_ucl": 12.61401756738446,
+        "ror": 7.122089875473741,
+        "ror_lcl": 3.991688424199144,
+        "ror_ucl": 12.707445773276351,
+        "chi2_yates": 56.7572168722334,
+        "ic": 1.9246246998949827,
+        "ic025": 1.2263305710448806,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      }
+    ],
+    "USTEKINUMAB": [
+      {
+        "reaction_pt": "Injection related reaction",
+        "a": 7,
+        "prr": 26.395252984650373,
+        "prr_lcl": 5.4855123751153645,
+        "prr_ucl": 127.00898885658637,
+        "ror": 26.445884363429222,
+        "ror_lcl": 5.4917072188700615,
+        "ror_ucl": 127.35289262339288,
+        "chi2_yates": 31.893681227716783,
+        "ic": 2.2712021394554625,
+        "ic025": 0.9688396138320676,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Flat affect",
+        "a": 5,
+        "prr": 82.93606138107418,
+        "prr_lcl": 4.586993709123035,
+        "prr_ucl": 1499.5421213953105,
+        "ror": 83.06432332432048,
+        "ror_lcl": 4.592124590174922,
+        "ror_ucl": 1502.5031820977724,
+        "chi2_yates": 29.654642814670403,
+        "ic": 2.3412350876528922,
+        "ic025": 0.7790552932654193,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Ileal stenosis",
+        "a": 8,
+        "prr": 6.703556313561998,
+        "prr_lcl": 2.5880802472670177,
+        "prr_ucl": 17.36332066849572,
+        "ror": 6.716555872111428,
+        "ror_lcl": 2.5897304374268786,
+        "ror_ucl": 17.419621027436854,
+        "chi2_yates": 17.28486919364807,
+        "ic": 1.7711534066686243,
+        "ic025": 0.5585575281904147,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Ileectomy",
+        "a": 4,
+        "prr": 67.85677749360615,
+        "prr_lcl": 3.6541703092428572,
+        "prr_ucl": 1260.0787216102235,
+        "ror": 67.94238156209987,
+        "ror_lcl": 3.65723132532374,
+        "ror_ucl": 1262.202688784348,
+        "chi2_yates": 22.232093281941815,
+        "ic": 2.2163963590860214,
+        "ic025": 0.45124832012404736,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Colectomy",
+        "a": 12,
+        "prr": 3.6199204093234787,
+        "prr_lcl": 1.8203599796543408,
+        "prr_ucl": 7.198479375669906,
+        "ror": 3.6288876212207644,
+        "ror_lcl": 1.8215883295958193,
+        "ror_ucl": 7.2293092536288075,
+        "chi2_yates": 13.451329893225436,
+        "ic": 1.3712980161654442,
+        "ic025": 0.39266223100326253,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Orthostatic hypotension",
+        "a": 5,
+        "prr": 12.569168087928746,
+        "prr_lcl": 3.0051383407449626,
+        "prr_ucl": 52.57128574767801,
+        "ror": 12.58563431065566,
+        "ror_lcl": 3.0064747581959526,
+        "ror_ucl": 52.6856879705188,
+        "chi2_yates": 15.359056241274919,
+        "ic": 1.9367696354173078,
+        "ic025": 0.37458984102983495,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Abscess intestinal",
+        "a": 8,
+        "prr": 5.027667235171498,
+        "prr_lcl": 2.0565925808820587,
+        "prr_ucl": 12.290931156026879,
+        "ror": 5.03684710351377,
+        "ror_lcl": 2.057498357648104,
+        "ror_ucl": 12.33042478496796,
+        "chi2_yates": 12.879978177154053,
+        "ic": 1.5808056229498142,
+        "ic025": 0.36820974447160454,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "serious_infection"
+      },
+      {
+        "reaction_pt": "Gastrointestinal inflammation",
+        "a": 12,
+        "prr": 3.480692701272576,
+        "prr_lcl": 1.757910230364969,
+        "prr_ucl": 6.891831830443852,
+        "ror": 3.4891833779455,
+        "ror_lcl": 1.759010137518057,
+        "ror_ucl": 6.921165708634922,
+        "chi2_yates": 12.673436242205865,
+        "ic": 1.3367579627364552,
+        "ic025": 0.3581221775742735,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Rectal abscess",
+        "a": 6,
+        "prr": 6.464143588077641,
+        "prr_lcl": 2.173664545254294,
+        "prr_ucl": 19.223367477982617,
+        "ror": 6.473478685323788,
+        "ror_lcl": 2.174334227791269,
+        "ror_ucl": 19.272992051415326,
+        "chi2_yates": 11.781183648733547,
+        "ic": 1.6846704452970354,
+        "ic025": 0.26961710099229214,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "serious_infection"
+      },
+      {
+        "reaction_pt": "Intestinal stenosis",
+        "a": 9,
+        "prr": 3.572289877621855,
+        "prr_lcl": 1.6175050454711015,
+        "prr_ucl": 7.889468416491291,
+        "ror": 3.578887372320799,
+        "ror_lcl": 1.617964409452429,
+        "ror_ucl": 7.9163884872424735,
+        "chi2_yates": 9.430016807261977,
+        "ic": 1.330261884202599,
+        "ic025": 0.1912967484739822,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      }
+    ],
+    "SECUKINUMAB": [
+      {
+        "reaction_pt": "Skin plaque",
+        "a": 69,
+        "prr": 19.77005242463958,
+        "prr_lcl": 12.440281186251259,
+        "prr_ucl": 31.41849987321525,
+        "ror": 20.115790176187932,
+        "ror_lcl": 12.62619022971675,
+        "ror_ucl": 32.04806889888722,
+        "chi2_yates": 312.7662117302529,
+        "ic": 2.4975086603695296,
+        "ic025": 2.0982151084495126,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Macule",
+        "a": 12,
+        "prr": 171.87499999999997,
+        "prr_lcl": 10.178434151976266,
+        "prr_ucl": 2902.314362299456,
+        "ror": 172.43657157880898,
+        "ror_lcl": 10.207519623924464,
+        "ror_ucl": 2912.986926634173,
+        "chi2_yates": 74.85979234048303,
+        "ic": 2.626995071960596,
+        "ic025": 1.6483592867984143,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Skin lesion",
+        "a": 61,
+        "prr": 8.224881145118598,
+        "prr_lcl": 5.679334956018941,
+        "prr_ucl": 11.91137173193731,
+        "ror": 8.342280652271564,
+        "ror_lcl": 5.742434222218461,
+        "ror_ucl": 12.119189143167672,
+        "chi2_yates": 173.18165897798974,
+        "ic": 2.0628634705000914,
+        "ic025": 1.63791599946812,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Seborrhoeic keratosis",
+        "a": 10,
+        "prr": 144.37499999999997,
+        "prr_lcl": 8.4619676906744,
+        "prr_ucl": 2463.2734828297075,
+        "ror": 144.77059519117068,
+        "ror_lcl": 8.48170173653927,
+        "ror_ucl": 2471.0283246245563,
+        "chi2_yates": 61.13475383379784,
+        "ic": 2.5688998405145704,
+        "ic025": 1.4917155022077764,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Papule",
+        "a": 22,
+        "prr": 10.085591961555265,
+        "prr_lcl": 5.2367596165254,
+        "prr_ucl": 19.42406615228197,
+        "ror": 10.138289832146937,
+        "ror_lcl": 5.254855190068975,
+        "ror_ucl": 19.559991094495754,
+        "chi2_yates": 68.92590327773493,
+        "ic": 2.1140368828864706,
+        "ic025": 1.399596374478059,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Pain of skin",
+        "a": 30,
+        "prr": 7.367721400486799,
+        "prr_lcl": 4.407075845875534,
+        "prr_ucl": 12.317309829372117,
+        "ror": 7.4181921117191925,
+        "ror_lcl": 4.427304488256134,
+        "ror_ucl": 12.429588783049432,
+        "chi2_yates": 76.37030346080755,
+        "ic": 1.9555401735182936,
+        "ic025": 1.3461307091730785,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Neurologic neglect syndrome",
+        "a": 14,
+        "prr": 13.75307994757536,
+        "prr_lcl": 5.554517744724445,
+        "prr_ucl": 34.052858724602565,
+        "ror": 13.800052617732176,
+        "ror_lcl": 5.566396658689812,
+        "ror_ucl": 34.21269879408875,
+        "chi2_yates": 50.460474071785264,
+        "ic": 2.195253532124788,
+        "ic025": 1.2924086110134543,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Lentigo",
+        "a": 8,
+        "prr": 116.87499999999999,
+        "prr_lcl": 6.747287677073055,
+        "prr_ucl": 2024.4824704029136,
+        "ror": 117.13368351936967,
+        "ror_lcl": 6.759485686219587,
+        "ror_ucl": 2029.7845800290888,
+        "chi2_yates": 47.430343594066315,
+        "ic": 2.487502978339531,
+        "ic025": 1.2749070998613212,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Carotid artery thrombosis",
+        "a": 13,
+        "prr": 14.89916994320664,
+        "prr_lcl": 5.666464105519298,
+        "prr_ucl": 39.17527065605732,
+        "ror": 14.946694722076101,
+        "ror_lcl": 5.677754870271373,
+        "ror_ucl": 39.34718708704304,
+        "chi2_yates": 48.35180704383475,
+        "ic": 2.212764838578651,
+        "ic025": 1.2742977807469065,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Personality disorder",
+        "a": 13,
+        "prr": 14.89916994320664,
+        "prr_lcl": 5.666464105519298,
+        "prr_ucl": 39.17527065605732,
+        "ror": 14.946694722076101,
+        "ror_lcl": 5.677754870271373,
+        "ror_ucl": 39.34718708704304,
+        "chi2_yates": 48.35180704383475,
+        "ic": 2.212764838578651,
+        "ic025": 1.2742977807469065,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      }
+    ],
+    "DUPILUMAB": [
+      {
+        "reaction_pt": "Dry skin",
+        "a": 210,
+        "prr": 13.286782933089178,
+        "prr_lcl": 10.50393575213466,
+        "prr_ucl": 16.806900277846125,
+        "ror": 13.955928269175466,
+        "ror_lcl": 10.981061650011334,
+        "ror_ucl": 17.73671253855222,
+        "chi2_yates": 778.3319687649421,
+        "ic": 2.3055001262868604,
+        "ic025": 2.077394240645227,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Dry eye",
+        "a": 111,
+        "prr": 11.44071608777748,
+        "prr_lcl": 8.399647131370829,
+        "prr_ucl": 15.582795628674118,
+        "ror": 11.733742506423066,
+        "ror_lcl": 8.584177511176737,
+        "ror_ucl": 16.03889400327252,
+        "chi2_yates": 376.8869377424013,
+        "ic": 2.22141608905149,
+        "ic025": 1.9071983273947193,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "conjunctivitis_keratitis"
+      },
+      {
+        "reaction_pt": "Neurodermatitis",
+        "a": 17,
+        "prr": 108.63526807673391,
+        "prr_lcl": 14.461366366134406,
+        "prr_ucl": 816.0792812594007,
+        "ror": 109.08718202025192,
+        "ror_lcl": 14.513645091220676,
+        "ror_ucl": 819.9189939071817,
+        "chi2_yates": 93.97929353217523,
+        "ic": 2.5756168923858205,
+        "ic025": 1.7594464991546204,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Skin swelling",
+        "a": 28,
+        "prr": 19.880964092474176,
+        "prr_lcl": 9.38840440811815,
+        "prr_ucl": 42.10009667931139,
+        "ror": 20.01188707280832,
+        "ror_lcl": 9.436450076946084,
+        "ror_ucl": 42.43922459709963,
+        "chi2_yates": 117.01691789639402,
+        "ic": 2.3717397380080527,
+        "ic025": 1.7404480383419354,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Injection site swelling",
+        "a": 109,
+        "prr": 8.19463267845259,
+        "prr_lcl": 6.182972578190999,
+        "prr_ucl": 10.860796143852586,
+        "ror": 8.392816899314692,
+        "ror_lcl": 6.307863078689571,
+        "ror_ucl": 11.166915740989062,
+        "chi2_yates": 299.9716232617472,
+        "ic": 2.0332882155093452,
+        "ic025": 1.7161825613707153,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "injection_site"
+      },
+      {
+        "reaction_pt": "Eye irritation",
+        "a": 52,
+        "prr": 10.719229487647366,
+        "prr_lcl": 6.879396811256268,
+        "prr_ucl": 16.7023191075187,
+        "ror": 10.84513878843403,
+        "ror_lcl": 6.943027637102275,
+        "ror_ucl": 16.940309255269604,
+        "chi2_yates": 167.44411575223546,
+        "ic": 2.1620009137431677,
+        "ic025": 1.7013000022203197,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "conjunctivitis_keratitis"
+      },
+      {
+        "reaction_pt": "Skin fissures",
+        "a": 55,
+        "prr": 9.249132730991276,
+        "prr_lcl": 6.125188497507443,
+        "prr_ucl": 13.966338555998078,
+        "ror": 9.362247241139498,
+        "ror_lcl": 6.183636140471157,
+        "ror_ucl": 14.17477862750598,
+        "chi2_yates": 161.9665538974708,
+        "ic": 2.0846790283844086,
+        "ic025": 1.6368788711848532,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Skin burning sensation",
+        "a": 46,
+        "prr": 9.482395315995749,
+        "prr_lcl": 6.020651110155121,
+        "prr_ucl": 14.934567588072953,
+        "ror": 9.579457550954903,
+        "ror_lcl": 6.067631637782416,
+        "ror_ucl": 15.123859266460903,
+        "chi2_yates": 136.95240815512972,
+        "ic": 2.090383521687339,
+        "ic025": 1.600140639320256,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      },
+      {
+        "reaction_pt": "Ocular hyperaemia",
+        "a": 64,
+        "prr": 6.931861572194386,
+        "prr_lcl": 4.874101491112456,
+        "prr_ucl": 9.858371834005084,
+        "ror": 7.026723926172507,
+        "ror_lcl": 4.925458806091334,
+        "ror_ucl": 10.024416217547715,
+        "chi2_yates": 153.18663378416045,
+        "ic": 1.9116445714600525,
+        "ic025": 1.4968856026307387,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "warnings_or_ar",
+        "label_concept": "conjunctivitis_keratitis"
+      },
+      {
+        "reaction_pt": "Lacrimation increased",
+        "a": 30,
+        "prr": 10.08996297926321,
+        "prr_lcl": 5.685025557225844,
+        "prr_ucl": 17.907985091377785,
+        "ror": 10.157529602003025,
+        "ror_lcl": 5.712188237774737,
+        "ror_ucl": 18.062326261110954,
+        "chi2_yates": 91.3769921522003,
+        "ic": 2.09677378334968,
+        "ic025": 1.487364319004465,
+        "signal_evans": true,
+        "signal_ic": true,
+        "signal_strong": true,
+        "label_tag": "unmatched_review",
+        "label_concept": null
+      }
+    ]
+  },
+  "boxed_warning_recovery": [
+    {
+      "drug": "ADALIMUMAB",
+      "concept": "serious_infection",
+      "in_boxed_text": true,
+      "n_pts_reported": 150,
+      "n_reports_any_pt": 1217,
+      "n_pts_signal": 4,
+      "n_pts_strong": 1,
+      "recovered": true,
+      "top_pt": "Post procedural infection",
+      "top_pt_a": 13,
+      "top_pt_prr": 3.038713881475002,
+      "top_pt_ic025": 0.255856855821022,
+      "signal_pts": [
+        "Post procedural infection",
+        "Chronic sinusitis",
+        "Infection susceptibility increased",
+        "Staphylococcal skin infection"
+      ]
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "concept": "tuberculosis",
+      "in_boxed_text": true,
+      "n_pts_reported": 12,
+      "n_reports_any_pt": 34,
+      "n_pts_signal": 0,
+      "n_pts_strong": 0,
+      "recovered": false,
+      "top_pt": "Tuberculosis",
+      "top_pt_a": 11,
+      "top_pt_prr": 1.1835772016978332,
+      "top_pt_ic025": -0.8246696059196146,
+      "signal_pts": []
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "concept": "malignancy",
+      "in_boxed_text": true,
+      "n_pts_reported": 82,
+      "n_reports_any_pt": 197,
+      "n_pts_signal": 0,
+      "n_pts_strong": 0,
+      "recovered": false,
+      "top_pt": "Breast cancer stage III",
+      "top_pt_a": 23,
+      "top_pt_prr": 0.5883373465729538,
+      "top_pt_ic025": -1.373459566767932,
+      "signal_pts": []
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "concept": "serious_infection",
+      "in_boxed_text": true,
+      "n_pts_reported": 178,
+      "n_reports_any_pt": 2025,
+      "n_pts_signal": 32,
+      "n_pts_strong": 16,
+      "recovered": true,
+      "top_pt": "Sinusitis bacterial",
+      "top_pt_a": 16,
+      "top_pt_prr": 114.32908647329899,
+      "top_pt_ic025": 1.8308561857087542,
+      "signal_pts": [
+        "Sinusitis bacterial",
+        "Clostridium difficile infection",
+        "Abscess",
+        "Streptococcal infection",
+        "Anal abscess",
+        "Histoplasmosis"
+      ]
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "concept": "tuberculosis",
+      "in_boxed_text": true,
+      "n_pts_reported": 13,
+      "n_reports_any_pt": 56,
+      "n_pts_signal": 5,
+      "n_pts_strong": 3,
+      "recovered": true,
+      "top_pt": "Disseminated tuberculosis",
+      "top_pt_a": 10,
+      "top_pt_prr": 17.86391976145297,
+      "top_pt_ic025": 1.165401518045051,
+      "signal_pts": [
+        "Disseminated tuberculosis",
+        "Tuberculosis",
+        "Mycobacterium marinum infection",
+        "Mycobacterium chelonae infection",
+        "Pulmonary tuberculosis"
+      ]
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "concept": "malignancy",
+      "in_boxed_text": true,
+      "n_pts_reported": 97,
+      "n_reports_any_pt": 312,
+      "n_pts_signal": 7,
+      "n_pts_strong": 5,
+      "recovered": true,
+      "top_pt": "Malignant melanoma",
+      "top_pt_a": 13,
+      "top_pt_prr": 6.192825517303696,
+      "top_pt_ic025": 0.8391580489155744,
+      "signal_pts": [
+        "Malignant melanoma",
+        "Skin cancer",
+        "Epstein-Barr virus associated lymphoma",
+        "Basal cell carcinoma",
+        "Breast cancer",
+        "Squamous cell carcinoma"
+      ]
+    },
+    {
+      "drug": "ETANERCEPT",
+      "concept": "serious_infection",
+      "in_boxed_text": true,
+      "n_pts_reported": 113,
+      "n_reports_any_pt": 1600,
+      "n_pts_signal": 6,
+      "n_pts_strong": 0,
+      "recovered": true,
+      "top_pt": "Infection",
+      "top_pt_a": 214,
+      "top_pt_prr": 1.568284770841201,
+      "top_pt_ic025": 0.32762604195076717,
+      "signal_pts": [
+        "Infection",
+        "Lower respiratory tract infection",
+        "Helicobacter infection",
+        "Sinusitis",
+        "Bronchitis",
+        "Respiratory tract infection viral"
+      ]
+    },
+    {
+      "drug": "ETANERCEPT",
+      "concept": "tuberculosis",
+      "in_boxed_text": true,
+      "n_pts_reported": 10,
+      "n_reports_any_pt": 21,
+      "n_pts_signal": 0,
+      "n_pts_strong": 0,
+      "recovered": false,
+      "top_pt": "Tuberculosis",
+      "top_pt_a": 8,
+      "top_pt_prr": 0.9016193953009455,
+      "top_pt_ic025": -1.337620904568541,
+      "signal_pts": []
+    },
+    {
+      "drug": "ETANERCEPT",
+      "concept": "malignancy",
+      "in_boxed_text": true,
+      "n_pts_reported": 84,
+      "n_reports_any_pt": 313,
+      "n_pts_signal": 9,
+      "n_pts_strong": 5,
+      "recovered": true,
+      "top_pt": "Neoplasm malignant",
+      "top_pt_a": 41,
+      "top_pt_prr": 2.4594577456495545,
+      "top_pt_ic025": 0.5295124664077091,
+      "signal_pts": [
+        "Neoplasm malignant",
+        "Lung neoplasm malignant",
+        "Non-Hodgkin^s lymphoma",
+        "Extranodal marginal zone B-cell lymphoma (MALT type)",
+        "Breast cancer",
+        "Prostate cancer"
+      ]
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "concept": "serious_infection",
+      "in_boxed_text": true,
+      "n_pts_reported": 175,
+      "n_reports_any_pt": 2604,
+      "n_pts_signal": 32,
+      "n_pts_strong": 19,
+      "recovered": true,
+      "top_pt": "Bronchopulmonary aspergillosis",
+      "top_pt_a": 19,
+      "top_pt_prr": 9.614281870940466,
+      "top_pt_ic025": 1.3188854324912467,
+      "signal_pts": [
+        "Bronchopulmonary aspergillosis",
+        "Pneumonia bacterial",
+        "Helicobacter infection",
+        "Septic shock",
+        "Sinusitis",
+        "Lower respiratory tract infection"
+      ]
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "concept": "tuberculosis",
+      "in_boxed_text": true,
+      "n_pts_reported": 8,
+      "n_reports_any_pt": 19,
+      "n_pts_signal": 1,
+      "n_pts_strong": 0,
+      "recovered": true,
+      "top_pt": "Atypical mycobacterial infection",
+      "top_pt_a": 4,
+      "top_pt_prr": 5.667366155501749,
+      "top_pt_ic025": -0.2852213576902711,
+      "signal_pts": [
+        "Atypical mycobacterial infection"
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "concept": "infusion_reaction",
+      "in_boxed_text": true,
+      "n_pts_reported": 17,
+      "n_reports_any_pt": 284,
+      "n_pts_signal": 2,
+      "n_pts_strong": 2,
+      "recovered": true,
+      "top_pt": "Cytokine release syndrome",
+      "top_pt_a": 37,
+      "top_pt_prr": 4.536616492146597,
+      "top_pt_ic025": 1.0579763756678562,
+      "signal_pts": [
+        "Cytokine release syndrome",
+        "Infusion related hypersensitivity reaction"
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "concept": "mucocutaneous",
+      "in_boxed_text": true,
+      "n_pts_reported": 5,
+      "n_reports_any_pt": 164,
+      "n_pts_signal": 1,
+      "n_pts_strong": 0,
+      "recovered": true,
+      "top_pt": "Dermatitis bullous",
+      "top_pt_a": 3,
+      "top_pt_prr": 6.866230366492147,
+      "top_pt_ic025": -0.5985844978238944,
+      "signal_pts": [
+        "Dermatitis bullous"
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "concept": "hepatitis_b",
+      "in_boxed_text": true,
+      "n_pts_reported": 4,
+      "n_reports_any_pt": 27,
+      "n_pts_signal": 2,
+      "n_pts_strong": 2,
+      "recovered": true,
+      "top_pt": "Hepatitis B reactivation",
+      "top_pt_a": 16,
+      "top_pt_prr": 12.206631762652705,
+      "top_pt_ic025": 1.3231725951552844,
+      "signal_pts": [
+        "Hepatitis B reactivation",
+        "Hepatitis B"
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "concept": "pml",
+      "in_boxed_text": true,
+      "n_pts_reported": 2,
+      "n_reports_any_pt": 26,
+      "n_pts_signal": 2,
+      "n_pts_strong": 2,
+      "recovered": true,
+      "top_pt": "Progressive multifocal leukoencephalopathy",
+      "top_pt_a": 19,
+      "top_pt_prr": 13.045837696335077,
+      "top_pt_ic025": 1.4490785381539775,
+      "signal_pts": [
+        "Progressive multifocal leukoencephalopathy",
+        "JC virus infection"
+      ]
+    }
+  ],
+  "expected_signal_checks": [
+    {
+      "drug": "DUPILUMAB",
+      "check": "Conjunctivitis / keratitis",
+      "n_pts": 5,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Conjunctivitis",
+          "a": 40,
+          "prr": 7.745830165899029,
+          "ror": 7.812852820304385,
+          "ic025": 1.4381166085984274,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Conjunctivitis viral",
+          "a": 1,
+          "prr": 19.16695352839931,
+          "ror": 19.173656376829417,
+          "ic025": -2.5436762328411904,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Noninfective conjunctivitis",
+          "a": 1,
+          "prr": 19.16695352839931,
+          "ror": 19.173656376829417,
+          "ic025": -2.5436762328411904,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Vernal keratoconjunctivitis",
+          "a": 1,
+          "prr": 19.16695352839931,
+          "ror": 19.173656376829417,
+          "ic025": -2.5436762328411904,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        }
+      ]
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "check": "Infusion related reaction",
+      "n_pts": 1,
+      "any_evans": false,
+      "any_ic025": true,
+      "any_strong": false,
+      "pts": [
+        {
+          "reaction_pt": "Infusion related reaction",
+          "a": 290,
+          "prr": 1.6511670855207523,
+          "ror": 1.706724147833497,
+          "ic025": 0.4172006549811302,
+          "signal_evans": false,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        }
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "check": "Infusion related reaction",
+      "n_pts": 1,
+      "any_evans": false,
+      "any_ic025": false,
+      "any_strong": false,
+      "pts": [
+        {
+          "reaction_pt": "Infusion related reaction",
+          "a": 220,
+          "prr": 1.1400533438703941,
+          "ror": 1.1486121593291405,
+          "ic025": -0.05959623552925281,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "check": "PML",
+      "n_pts": 2,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Progressive multifocal leukoencephalopathy",
+          "a": 19,
+          "prr": 13.045837696335077,
+          "ror": 13.10605103920021,
+          "ic025": 1.4490785381539775,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "JC virus infection",
+          "a": 7,
+          "prr": 24.031806282722513,
+          "ror": 24.074088644112248,
+          "ic025": 0.8872025948910507,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "check": "Hepatitis B reactivation",
+      "n_pts": 4,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Hepatitis B reactivation",
+          "a": 16,
+          "prr": 12.206631762652705,
+          "ror": 12.253767963547144,
+          "ic025": 1.3231725951552844,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Hepatitis B",
+          "a": 9,
+          "prr": 6.866230366492146,
+          "ror": 6.880083967462609,
+          "ic025": 0.6295959857259991,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Acute hepatitis B",
+          "a": 1,
+          "prr": 20.594085317979587,
+          "ror": 20.601780337740543,
+          "ic025": -2.524964860492893,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Hepatitis B core antibody",
+          "a": 1,
+          "prr": 20.594085317979587,
+          "ror": 20.601780337740543,
+          "ic025": -2.524964860492893,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "check": "Serious infections (pneumonia / sepsis)",
+      "n_pts": 3,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Septic shock",
+          "a": 50,
+          "prr": 5.048698798891284,
+          "ror": 5.102395069433609,
+          "ic025": 1.233990307294046,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Sepsis",
+          "a": 75,
+          "prr": 2.798735203733212,
+          "ror": 2.8347579381203922,
+          "ic025": 0.792689145586113,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Pneumonia",
+          "a": 271,
+          "prr": 1.9795196056589062,
+          "ror": 2.054315270109051,
+          "ic025": 0.6130965254070949,
+          "signal_evans": false,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        }
+      ]
+    },
+    {
+      "drug": "RITUXIMAB",
+      "check": "Hypogammaglobulinaemia",
+      "n_pts": 1,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Hypogammaglobulinaemia",
+          "a": 41,
+          "prr": 40.216492146596856,
+          "ror": 40.64196877480815,
+          "ic025": 2.1323886901184568,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        }
+      ]
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "check": "Tuberculosis",
+      "n_pts": 9,
+      "any_evans": false,
+      "any_ic025": false,
+      "any_strong": false,
+      "pts": [
+        {
+          "reaction_pt": "Latent tuberculosis",
+          "a": 5,
+          "prr": 2.259556475968591,
+          "ror": 2.2611888716087782,
+          "ic025": -0.7215195502254822,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Pulmonary tuberculosis",
+          "a": 4,
+          "prr": 2.7114677711623094,
+          "ror": 2.713241772479917,
+          "ic025": -0.7967274708057835,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Tuberculosis",
+          "a": 11,
+          "prr": 1.1835772016978332,
+          "ror": 1.184101435659068,
+          "ic025": -0.8246696059196146,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Extrapulmonary tuberculosis",
+          "a": 2,
+          "prr": 13.557338855811548,
+          "ror": 13.563843563843564,
+          "ic025": -1.0959808609709902,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "check": "Tuberculosis",
+      "n_pts": 8,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Disseminated tuberculosis",
+          "a": 10,
+          "prr": 17.86391976145297,
+          "ror": 17.909758086436533,
+          "ic025": 1.165401518045051,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Tuberculosis",
+          "a": 23,
+          "prr": 3.222511015791516,
+          "ror": 3.236454756479788,
+          "ic025": 0.5955621992939634,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Pulmonary tuberculosis",
+          "a": 5,
+          "prr": 3.969759946989549,
+          "ror": 3.9737905658101096,
+          "ic025": -0.2524797421770908,
+          "signal_evans": true,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Peritoneal tuberculosis",
+          "a": 1,
+          "prr": 7.145567904581187,
+          "ror": 7.147234273318872,
+          "ic025": -2.774481082294556,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "ETANERCEPT",
+      "check": "Tuberculosis",
+      "n_pts": 8,
+      "any_evans": false,
+      "any_ic025": false,
+      "any_strong": false,
+      "pts": [
+        {
+          "reaction_pt": "Tuberculin test positive",
+          "a": 3,
+          "prr": 2.4794533370776,
+          "ror": 2.4807007682218476,
+          "ic025": -1.2046770322246585,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Tuberculosis",
+          "a": 8,
+          "prr": 0.9016193953009455,
+          "ror": 0.9013978797260531,
+          "ic025": -1.337620904568541,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Disseminated tuberculosis",
+          "a": 2,
+          "prr": 1.2397266685388,
+          "ror": 1.239861384283975,
+          "ic025": -2.3815630707609436,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Pulmonary tuberculosis",
+          "a": 2,
+          "prr": 1.2397266685388,
+          "ror": 1.239861384283975,
+          "ic025": -2.3815630707609436,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "ADALIMUMAB",
+      "check": "Serious infections",
+      "n_pts": 2,
+      "any_evans": false,
+      "any_ic025": false,
+      "any_strong": false,
+      "pts": [
+        {
+          "reaction_pt": "Pneumonia",
+          "a": 114,
+          "prr": 0.704437843920928,
+          "ror": 0.6954503577131356,
+          "ic025": -0.7579121312478497,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Sepsis",
+          "a": 28,
+          "prr": 0.821656900352215,
+          "ror": 0.8203547864564814,
+          "ic025": -0.8771900913814853,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "INFLIXIMAB",
+      "check": "Serious infections",
+      "n_pts": 2,
+      "any_evans": false,
+      "any_ic025": false,
+      "any_strong": false,
+      "pts": [
+        {
+          "reaction_pt": "Pneumonia",
+          "a": 164,
+          "prr": 1.119267560985019,
+          "ror": 1.1248164631131161,
+          "ic025": -0.11711068848473198,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Sepsis",
+          "a": 32,
+          "prr": 1.0073047266369954,
+          "ror": 1.0073686454918995,
+          "ic025": -0.5805879465678901,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "check": "IBD (Crohn's / colitis)",
+      "n_pts": 9,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Inflammatory bowel disease",
+          "a": 14,
+          "prr": 2.7506159895150724,
+          "ror": 2.7570639305445934,
+          "ic025": 0.20645894868552334,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Enterocolitis",
+          "a": 3,
+          "prr": 10.31480996068152,
+          "ror": 10.322140608604407,
+          "ic025": -0.44444429878173264,
+          "signal_evans": true,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Crohn^s disease",
+          "a": 60,
+          "prr": 0.5885768879133535,
+          "ror": 0.5820028834592393,
+          "ic025": -1.1112884093553146,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Colitis ulcerative",
+          "a": 34,
+          "prr": 0.6336107292920898,
+          "ror": 0.6303160360352612,
+          "ic025": -1.1542786292806047,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        }
+      ]
+    },
+    {
+      "drug": "SECUKINUMAB",
+      "check": "Candidiasis",
+      "n_pts": 4,
+      "any_evans": false,
+      "any_ic025": false,
+      "any_strong": false,
+      "pts": [
+        {
+          "reaction_pt": "Oral candidiasis",
+          "a": 9,
+          "prr": 2.0629619921363043,
+          "ror": 2.0654755648975303,
+          "ic025": -0.3376677641950289,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Candida infection",
+          "a": 10,
+          "prr": 1.5628499940426546,
+          "ror": 1.5643292318719388,
+          "ic025": -0.5637495992346344,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Vulvovaginal candidiasis",
+          "a": 3,
+          "prr": 5.15740498034076,
+          "ror": 5.160676810073452,
+          "ic025": -0.7357613480056812,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Oesophageal candidiasis",
+          "a": 2,
+          "prr": 1.3753079947575362,
+          "ror": 1.3755048518227118,
+          "ic025": -2.288000704264838,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        }
+      ]
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "check": "Serious infections",
+      "n_pts": 3,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Sepsis",
+          "a": 66,
+          "prr": 2.422578797040903,
+          "ror": 2.448295094111486,
+          "ic025": 0.6228788694428168,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Pneumonia",
+          "a": 214,
+          "prr": 1.5205821931762464,
+          "ror": 1.5523848164533567,
+          "ic025": 0.287192714912089,
+          "signal_evans": false,
+          "signal_ic": true,
+          "label_tag": "boxed_warning"
+        },
+        {
+          "reaction_pt": "Cellulitis",
+          "a": 26,
+          "prr": 1.4278248066186576,
+          "ror": 1.4308384736390003,
+          "ic025": -0.22594768249337618,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "boxed_warning"
+        }
+      ]
+    },
+    {
+      "drug": "TOCILIZUMAB",
+      "check": "Neutropenia / lipids",
+      "n_pts": 13,
+      "any_evans": true,
+      "any_ic025": true,
+      "any_strong": true,
+      "pts": [
+        {
+          "reaction_pt": "Blood cholesterol increased",
+          "a": 187,
+          "prr": 2.4441823594991394,
+          "ror": 2.520687204039179,
+          "ic025": 0.8063240090940351,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Hypercholesterolaemia",
+          "a": 78,
+          "prr": 2.1252623083131557,
+          "ror": 2.1493816982687552,
+          "ic025": 0.5163618927591226,
+          "signal_evans": true,
+          "signal_ic": true,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Neutropenia",
+          "a": 33,
+          "prr": 1.601225026811282,
+          "ror": 1.60661059301236,
+          "ic025": -0.01530415942188696,
+          "signal_evans": false,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        },
+        {
+          "reaction_pt": "Blood cholesterol",
+          "a": 3,
+          "prr": 7.084207694377185,
+          "ror": 7.089122240172321,
+          "ic025": -0.574893951135797,
+          "signal_evans": true,
+          "signal_ic": false,
+          "label_tag": "warnings_or_ar"
+        }
+      ]
+    }
+  ],
+  "expected_signal_checks_by_cohort": {
+    "full": [
+      {
+        "drug": "DUPILUMAB",
+        "check": "Conjunctivitis / keratitis",
+        "n_pts": 5,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Conjunctivitis",
+            "a": 40,
+            "prr": 7.745830165899029,
+            "ror": 7.812852820304385,
+            "ic025": 1.4381166085984274,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Conjunctivitis viral",
+            "a": 1,
+            "prr": 19.16695352839931,
+            "ror": 19.173656376829417,
+            "ic025": -2.5436762328411904,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Noninfective conjunctivitis",
+            "a": 1,
+            "prr": 19.16695352839931,
+            "ror": 19.173656376829417,
+            "ic025": -2.5436762328411904,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Vernal keratoconjunctivitis",
+            "a": 1,
+            "prr": 19.16695352839931,
+            "ror": 19.173656376829417,
+            "ic025": -2.5436762328411904,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Infusion related reaction",
+        "n_pts": 1,
+        "any_evans": false,
+        "any_ic025": true,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Infusion related reaction",
+            "a": 290,
+            "prr": 1.6511670855207523,
+            "ror": 1.706724147833497,
+            "ic025": 0.4172006549811302,
+            "signal_evans": false,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Infusion related reaction",
+        "n_pts": 1,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Infusion related reaction",
+            "a": 220,
+            "prr": 1.1400533438703941,
+            "ror": 1.1486121593291405,
+            "ic025": -0.05959623552925281,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "PML",
+        "n_pts": 2,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Progressive multifocal leukoencephalopathy",
+            "a": 19,
+            "prr": 13.045837696335077,
+            "ror": 13.10605103920021,
+            "ic025": 1.4490785381539775,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "JC virus infection",
+            "a": 7,
+            "prr": 24.031806282722513,
+            "ror": 24.074088644112248,
+            "ic025": 0.8872025948910507,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Hepatitis B reactivation",
+        "n_pts": 4,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Hepatitis B reactivation",
+            "a": 16,
+            "prr": 12.206631762652705,
+            "ror": 12.253767963547144,
+            "ic025": 1.3231725951552844,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Hepatitis B",
+            "a": 9,
+            "prr": 6.866230366492146,
+            "ror": 6.880083967462609,
+            "ic025": 0.6295959857259991,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Acute hepatitis B",
+            "a": 1,
+            "prr": 20.594085317979587,
+            "ror": 20.601780337740543,
+            "ic025": -2.524964860492893,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Hepatitis B core antibody",
+            "a": 1,
+            "prr": 20.594085317979587,
+            "ror": 20.601780337740543,
+            "ic025": -2.524964860492893,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Serious infections (pneumonia / sepsis)",
+        "n_pts": 3,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Septic shock",
+            "a": 50,
+            "prr": 5.048698798891284,
+            "ror": 5.102395069433609,
+            "ic025": 1.233990307294046,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Sepsis",
+            "a": 75,
+            "prr": 2.798735203733212,
+            "ror": 2.8347579381203922,
+            "ic025": 0.792689145586113,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 271,
+            "prr": 1.9795196056589062,
+            "ror": 2.054315270109051,
+            "ic025": 0.6130965254070949,
+            "signal_evans": false,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Hypogammaglobulinaemia",
+        "n_pts": 1,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Hypogammaglobulinaemia",
+            "a": 41,
+            "prr": 40.216492146596856,
+            "ror": 40.64196877480815,
+            "ic025": 2.1323886901184568,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "ADALIMUMAB",
+        "check": "Tuberculosis",
+        "n_pts": 9,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Latent tuberculosis",
+            "a": 5,
+            "prr": 2.259556475968591,
+            "ror": 2.2611888716087782,
+            "ic025": -0.7215195502254822,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 4,
+            "prr": 2.7114677711623094,
+            "ror": 2.713241772479917,
+            "ic025": -0.7967274708057835,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 11,
+            "prr": 1.1835772016978332,
+            "ror": 1.184101435659068,
+            "ic025": -0.8246696059196146,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Extrapulmonary tuberculosis",
+            "a": 2,
+            "prr": 13.557338855811548,
+            "ror": 13.563843563843564,
+            "ic025": -1.0959808609709902,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Tuberculosis",
+        "n_pts": 8,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Disseminated tuberculosis",
+            "a": 10,
+            "prr": 17.86391976145297,
+            "ror": 17.909758086436533,
+            "ic025": 1.165401518045051,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 23,
+            "prr": 3.222511015791516,
+            "ror": 3.236454756479788,
+            "ic025": 0.5955621992939634,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 5,
+            "prr": 3.969759946989549,
+            "ror": 3.9737905658101096,
+            "ic025": -0.2524797421770908,
+            "signal_evans": true,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Peritoneal tuberculosis",
+            "a": 1,
+            "prr": 7.145567904581187,
+            "ror": 7.147234273318872,
+            "ic025": -2.774481082294556,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "ETANERCEPT",
+        "check": "Tuberculosis",
+        "n_pts": 8,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Tuberculin test positive",
+            "a": 3,
+            "prr": 2.4794533370776,
+            "ror": 2.4807007682218476,
+            "ic025": -1.2046770322246585,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 8,
+            "prr": 0.9016193953009455,
+            "ror": 0.9013978797260531,
+            "ic025": -1.337620904568541,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Disseminated tuberculosis",
+            "a": 2,
+            "prr": 1.2397266685388,
+            "ror": 1.239861384283975,
+            "ic025": -2.3815630707609436,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 2,
+            "prr": 1.2397266685388,
+            "ror": 1.239861384283975,
+            "ic025": -2.3815630707609436,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "ADALIMUMAB",
+        "check": "Serious infections",
+        "n_pts": 2,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 114,
+            "prr": 0.704437843920928,
+            "ror": 0.6954503577131356,
+            "ic025": -0.7579121312478497,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Sepsis",
+            "a": 28,
+            "prr": 0.821656900352215,
+            "ror": 0.8203547864564814,
+            "ic025": -0.8771900913814853,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Serious infections",
+        "n_pts": 2,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 164,
+            "prr": 1.119267560985019,
+            "ror": 1.1248164631131161,
+            "ic025": -0.11711068848473198,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Sepsis",
+            "a": 32,
+            "prr": 1.0073047266369954,
+            "ror": 1.0073686454918995,
+            "ic025": -0.5805879465678901,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "SECUKINUMAB",
+        "check": "IBD (Crohn's / colitis)",
+        "n_pts": 9,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Inflammatory bowel disease",
+            "a": 14,
+            "prr": 2.7506159895150724,
+            "ror": 2.7570639305445934,
+            "ic025": 0.20645894868552334,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Enterocolitis",
+            "a": 3,
+            "prr": 10.31480996068152,
+            "ror": 10.322140608604407,
+            "ic025": -0.44444429878173264,
+            "signal_evans": true,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Crohn^s disease",
+            "a": 60,
+            "prr": 0.5885768879133535,
+            "ror": 0.5820028834592393,
+            "ic025": -1.1112884093553146,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Colitis ulcerative",
+            "a": 34,
+            "prr": 0.6336107292920898,
+            "ror": 0.6303160360352612,
+            "ic025": -1.1542786292806047,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "SECUKINUMAB",
+        "check": "Candidiasis",
+        "n_pts": 4,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Oral candidiasis",
+            "a": 9,
+            "prr": 2.0629619921363043,
+            "ror": 2.0654755648975303,
+            "ic025": -0.3376677641950289,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Candida infection",
+            "a": 10,
+            "prr": 1.5628499940426546,
+            "ror": 1.5643292318719388,
+            "ic025": -0.5637495992346344,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Vulvovaginal candidiasis",
+            "a": 3,
+            "prr": 5.15740498034076,
+            "ror": 5.160676810073452,
+            "ic025": -0.7357613480056812,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Oesophageal candidiasis",
+            "a": 2,
+            "prr": 1.3753079947575362,
+            "ror": 1.3755048518227118,
+            "ic025": -2.288000704264838,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "TOCILIZUMAB",
+        "check": "Serious infections",
+        "n_pts": 3,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Sepsis",
+            "a": 66,
+            "prr": 2.422578797040903,
+            "ror": 2.448295094111486,
+            "ic025": 0.6228788694428168,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 214,
+            "prr": 1.5205821931762464,
+            "ror": 1.5523848164533567,
+            "ic025": 0.287192714912089,
+            "signal_evans": false,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Cellulitis",
+            "a": 26,
+            "prr": 1.4278248066186576,
+            "ror": 1.4308384736390003,
+            "ic025": -0.22594768249337618,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "TOCILIZUMAB",
+        "check": "Neutropenia / lipids",
+        "n_pts": 13,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Blood cholesterol increased",
+            "a": 187,
+            "prr": 2.4441823594991394,
+            "ror": 2.520687204039179,
+            "ic025": 0.8063240090940351,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Hypercholesterolaemia",
+            "a": 78,
+            "prr": 2.1252623083131557,
+            "ror": 2.1493816982687552,
+            "ic025": 0.5163618927591226,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Neutropenia",
+            "a": 33,
+            "prr": 1.601225026811282,
+            "ror": 1.60661059301236,
+            "ic025": -0.01530415942188696,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Blood cholesterol",
+            "a": 3,
+            "prr": 7.084207694377185,
+            "ror": 7.089122240172321,
+            "ic025": -0.574893951135797,
+            "signal_evans": true,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      }
+    ],
+    "autoimmune_only": [
+      {
+        "drug": "DUPILUMAB",
+        "check": "Conjunctivitis / keratitis",
+        "n_pts": 5,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Conjunctivitis",
+            "a": 40,
+            "prr": 7.37136878385032,
+            "ror": 7.434733963202387,
+            "ic025": 1.3621129068754416,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Conjunctivitis viral",
+            "a": 1,
+            "prr": 17.68766920994339,
+            "ror": 17.69383232795765,
+            "ic025": -2.5654838415623784,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Noninfective conjunctivitis",
+            "a": 1,
+            "prr": 17.68766920994339,
+            "ror": 17.69383232795765,
+            "ic025": -2.5654838415623784,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Vernal keratoconjunctivitis",
+            "a": 1,
+            "prr": 17.68766920994339,
+            "ror": 17.69383232795765,
+            "ic025": -2.5654838415623784,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Infusion related reaction",
+        "n_pts": 1,
+        "any_evans": false,
+        "any_ic025": true,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Infusion related reaction",
+            "a": 288,
+            "prr": 1.573471157141993,
+            "ror": 1.6229053664376811,
+            "ic025": 0.3547206586334126,
+            "signal_evans": false,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Infusion related reaction",
+        "n_pts": 1,
+        "any_evans": false,
+        "any_ic025": true,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Infusion related reaction",
+            "a": 203,
+            "prr": 1.8666102839273657,
+            "ror": 1.9574321154385972,
+            "ic025": 0.5732706765764648,
+            "signal_evans": false,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "PML",
+        "n_pts": 2,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Progressive multifocal leukoencephalopathy",
+            "a": 9,
+            "prr": 10.882429906542056,
+            "ror": 10.92416705771938,
+            "ic025": 1.1445167703346988,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "JC virus infection",
+            "a": 5,
+            "prr": 60.45794392523364,
+            "ror": 60.59718969555035,
+            "ic025": 0.9586881922435591,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Hepatitis B reactivation",
+        "n_pts": 2,
+        "any_evans": true,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Hepatitis B",
+            "a": 4,
+            "prr": 5.374039460020769,
+            "ror": 5.382230545151893,
+            "ic025": -0.17344106600399575,
+            "signal_evans": true,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Hepatitis B reactivation",
+            "a": 1,
+            "prr": 1.5114485981308412,
+            "ror": 1.5116877045348294,
+            "ic025": -3.446022472491023,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Serious infections (pneumonia / sepsis)",
+        "n_pts": 3,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 197,
+            "prr": 2.606173950387533,
+            "ror": 2.7690232906995993,
+            "ic025": 0.974620857329215,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Septic shock",
+            "a": 15,
+            "prr": 3.022897196261682,
+            "ror": 3.037176470588235,
+            "ic025": 0.4442509641940203,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Sepsis",
+            "a": 26,
+            "prr": 1.8493018141836173,
+            "ror": 1.8597473426456674,
+            "ic025": 0.1206748345047804,
+            "signal_evans": false,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Hypogammaglobulinaemia",
+        "n_pts": 1,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Hypogammaglobulinaemia",
+            "a": 27,
+            "prr": 326.4728971962617,
+            "ror": 330.6318031235211,
+            "ic025": 2.7383359626214063,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "ADALIMUMAB",
+        "check": "Tuberculosis",
+        "n_pts": 9,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Latent tuberculosis",
+            "a": 5,
+            "prr": 2.095448634590377,
+            "ror": 2.096875,
+            "ic025": -0.800904445559129,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 4,
+            "prr": 2.5145383615084524,
+            "ror": 2.5161155948971623,
+            "ic025": -0.8710656856266581,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 11,
+            "prr": 1.1336033596964334,
+            "ror": 1.133986676586538,
+            "ic025": -0.8767816028193713,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Extrapulmonary tuberculosis",
+            "a": 2,
+            "prr": 12.572691807542263,
+            "ror": 12.57871454592766,
+            "ic025": -1.1378165756592364,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Tuberculosis",
+        "n_pts": 8,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Disseminated tuberculosis",
+            "a": 10,
+            "prr": 16.800082667401487,
+            "ror": 16.843741365017962,
+            "ic025": 1.1050786005388744,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 23,
+            "prr": 3.1543012355121163,
+            "ror": 3.168041925588871,
+            "ic025": 0.559633968830827,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 5,
+            "prr": 3.733351703866998,
+            "ror": 3.737122884473878,
+            "ic025": -0.31280265968326737,
+            "signal_evans": true,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Peritoneal tuberculosis",
+            "a": 1,
+            "prr": 6.720033066960595,
+            "ror": 6.721609702315325,
+            "ic025": -2.8004360323701043,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "ETANERCEPT",
+        "check": "Tuberculosis",
+        "n_pts": 8,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Tuberculin test positive",
+            "a": 3,
+            "prr": 2.312930953055634,
+            "ror": 2.3140480242011723,
+            "ic025": -1.2703289216074218,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 8,
+            "prr": 0.8673491073958629,
+            "ror": 0.8670477137176938,
+            "ic025": -1.3835598376608356,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Disseminated tuberculosis",
+            "a": 2,
+            "prr": 1.1564654765278173,
+            "ror": 1.1565542009261884,
+            "ic025": -2.449689978954427,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 2,
+            "prr": 1.1564654765278173,
+            "ror": 1.1565542009261884,
+            "ic025": -2.449689978954427,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "ADALIMUMAB",
+        "check": "Serious infections",
+        "n_pts": 2,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Sepsis",
+            "a": 28,
+            "prr": 1.0477243172951887,
+            "ror": 1.048074403982185,
+            "ic025": -0.5744861277440242,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 112,
+            "prr": 0.7047755167391058,
+            "ror": 0.6959179913908015,
+            "ic025": -0.7561926353876475,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Serious infections",
+        "n_pts": 2,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 160,
+            "prr": 1.130604932401362,
+            "ror": 1.1366287978335379,
+            "ic025": -0.10907516527062251,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Sepsis",
+            "a": 30,
+            "prr": 1.2144638072820353,
+            "ror": 1.21625150225799,
+            "ic025": -0.372911168796276,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "SECUKINUMAB",
+        "check": "IBD (Crohn's / colitis)",
+        "n_pts": 9,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Inflammatory bowel disease",
+            "a": 14,
+            "prr": 2.5428571428571427,
+            "ror": 2.5485503426462834,
+            "ic025": 0.1151373620628911,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Enterocolitis",
+            "a": 3,
+            "prr": 19.071428571428573,
+            "ror": 19.085676741130094,
+            "ic025": -0.32370301629912357,
+            "signal_evans": true,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Crohn^s disease",
+            "a": 60,
+            "prr": 0.545677498467198,
+            "ror": 0.5384044594885513,
+            "ic025": -1.2054366601078061,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Colitis ulcerative",
+            "a": 34,
+            "prr": 0.5987336762960032,
+            "ror": 0.5951186643707419,
+            "ic025": -1.2231111431226485,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "SECUKINUMAB",
+        "check": "Candidiasis",
+        "n_pts": 4,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Oral candidiasis",
+            "a": 9,
+            "prr": 2.1190476190476186,
+            "ror": 2.1216986926384136,
+            "ic025": -0.32218019649090485,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Candida infection",
+            "a": 10,
+            "prr": 1.869747899159664,
+            "ror": 1.872037914691943,
+            "ic025": -0.38099041491973157,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Vulvovaginal candidiasis",
+            "a": 3,
+            "prr": 4.767857142857143,
+            "ror": 4.770827858081471,
+            "ic025": -0.7995118409077685,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Oesophageal candidiasis",
+            "a": 2,
+            "prr": 1.2714285714285714,
+            "ror": 1.2715712033631108,
+            "ic025": -2.3627161888028487,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "TOCILIZUMAB",
+        "check": "Serious infections",
+        "n_pts": 3,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Sepsis",
+            "a": 56,
+            "prr": 2.805491990846682,
+            "ror": 2.8348837209302324,
+            "ic025": 0.7350123720620841,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 197,
+            "prr": 1.5117120410196836,
+            "ror": 1.5422689588980947,
+            "ic025": 0.2698078272736276,
+            "signal_evans": false,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Cellulitis",
+            "a": 25,
+            "prr": 1.4491177638670878,
+            "ror": 1.4523525504117945,
+            "ic025": -0.22301457984248876,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "TOCILIZUMAB",
+        "check": "Neutropenia / lipids",
+        "n_pts": 12,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Blood cholesterol increased",
+            "a": 187,
+            "prr": 2.4198662467173873,
+            "ror": 2.5001064969851874,
+            "ic025": 0.7937608760384216,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Neutropenia",
+            "a": 24,
+            "prr": 3.5814791372510832,
+            "ror": 3.599323463084616,
+            "ic025": 0.7050400382834876,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Hypercholesterolaemia",
+            "a": 78,
+            "prr": 2.1041189931350113,
+            "ror": 2.1293153891164422,
+            "ic025": 0.503878045875885,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Blood cholesterol",
+            "a": 3,
+            "prr": 7.0137299771167045,
+            "ror": 7.0188949327225885,
+            "ic025": -0.5824549585405318,
+            "signal_evans": true,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      }
+    ],
+    "no_long_history": [
+      {
+        "drug": "DUPILUMAB",
+        "check": "Conjunctivitis / keratitis",
+        "n_pts": 5,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Conjunctivitis",
+            "a": 40,
+            "prr": 10.340014316392269,
+            "ror": 10.432857401048256,
+            "ic025": 1.5249341870572495,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Conjunctivitis viral",
+            "a": 1,
+            "prr": 17.057564575645756,
+            "ror": 17.063492063492063,
+            "ic025": -2.5756368533407596,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Keratitis",
+            "a": 1,
+            "prr": 17.057564575645756,
+            "ror": 17.063492063492063,
+            "ic025": -2.5756368533407596,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Noninfective conjunctivitis",
+            "a": 1,
+            "prr": 17.057564575645756,
+            "ror": 17.063492063492063,
+            "ic025": -2.5756368533407596,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Infusion related reaction",
+        "n_pts": 1,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Infusion related reaction",
+            "a": 114,
+            "prr": 3.335020391397471,
+            "ror": 3.4200115550690264,
+            "ic025": 1.0626650596929008,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Infusion related reaction",
+        "n_pts": 1,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Infusion related reaction",
+            "a": 88,
+            "prr": 2.128727489867117,
+            "ror": 2.157686096021142,
+            "ic025": 0.5330780911360625,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "PML",
+        "n_pts": 2,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Progressive multifocal leukoencephalopathy",
+            "a": 19,
+            "prr": 12.777202956225127,
+            "ror": 12.841154615604458,
+            "ic025": 1.4260120161469807,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "JC virus infection",
+            "a": 7,
+            "prr": 23.53695281409892,
+            "ror": 23.58188550270578,
+            "ic025": 0.8689434011190322,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Hepatitis B reactivation",
+        "n_pts": 4,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Hepatitis B reactivation",
+            "a": 16,
+            "prr": 17.932916429789653,
+            "ror": 18.010279840091375,
+            "ic025": 1.4588701784327227,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Hepatitis B",
+            "a": 9,
+            "prr": 6.7248436611711195,
+            "ror": 6.739526930749501,
+            "ic025": 0.6080867924562737,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Acute hepatitis B",
+            "a": 1,
+            "prr": 20.169650468883205,
+            "ror": 20.17782515991471,
+            "ic025": -2.530307646023882,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Hepatitis B core antibody",
+            "a": 1,
+            "prr": 20.169650468883205,
+            "ror": 20.17782515991471,
+            "ic025": -2.530307646023882,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Serious infections (pneumonia / sepsis)",
+        "n_pts": 3,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Septic shock",
+            "a": 47,
+            "prr": 7.901691301876066,
+            "ror": 7.995145491212907,
+            "ic025": 1.528825890852822,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 226,
+            "prr": 2.8948850808089013,
+            "ror": 3.0249713591390384,
+            "ic025": 0.9929460282918443,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Sepsis",
+            "a": 74,
+            "prr": 2.8765227221194385,
+            "ror": 2.916842896752667,
+            "ic025": 0.8124837023453563,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "RITUXIMAB",
+        "check": "Hypogammaglobulinaemia",
+        "n_pts": 1,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Hypogammaglobulinaemia",
+            "a": 40,
+            "prr": 44.832291074474135,
+            "ror": 45.336400230017254,
+            "ic025": 2.1231699687377352,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "ADALIMUMAB",
+        "check": "Tuberculosis",
+        "n_pts": 9,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 4,
+            "prr": 3.2350192413413965,
+            "ror": 3.2374793615850304,
+            "ic025": -0.6700143999955535,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 11,
+            "prr": 1.2940076965365583,
+            "ror": 1.2948993658671077,
+            "ic025": -0.7235348575351686,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Latent tuberculosis",
+            "a": 5,
+            "prr": 2.1566794942275975,
+            "ror": 2.1582714010459676,
+            "ic025": -0.7705778147316897,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Extrapulmonary tuberculosis",
+            "a": 2,
+            "prr": 12.940076965365586,
+            "ror": 12.946644664466447,
+            "ic025": -1.12170597856583,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Tuberculosis",
+        "n_pts": 8,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Disseminated tuberculosis",
+            "a": 10,
+            "prr": 24.57383446292873,
+            "ror": 24.64668314791924,
+            "ic025": 1.2775630976605492,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 21,
+            "prr": 3.440336824810023,
+            "ror": 3.4562273901808784,
+            "ic025": 0.6269918337026771,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 4,
+            "prr": 3.68607516943931,
+            "ror": 3.689389265885256,
+            "ic025": -0.546306114661455,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculous pleurisy",
+            "a": 1,
+            "prr": 22.110563597166614,
+            "ror": 22.120320443691266,
+            "ic025": -2.507183223363377,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "ETANERCEPT",
+        "check": "Tuberculosis",
+        "n_pts": 6,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Tuberculosis",
+            "a": 7,
+            "prr": 0.9161027827941081,
+            "ror": 0.9159138858753427,
+            "ic025": -1.4076042628801695,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculin test positive",
+            "a": 2,
+            "prr": 2.2061250687694844,
+            "ror": 2.206899715570236,
+            "ic025": -1.8864993302893032,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Tuberculosis gastrointestinal",
+            "a": 1,
+            "prr": 3.8607188703465978,
+            "ror": 3.861637239165329,
+            "ic025": -2.9534190106052973,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pulmonary tuberculosis",
+            "a": 1,
+            "prr": 0.7019488855175633,
+            "ror": 0.7018532029767984,
+            "ic025": -4.105736574274338,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "ADALIMUMAB",
+        "check": "Serious infections",
+        "n_pts": 2,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 80,
+            "prr": 0.7713905791574119,
+            "ror": 0.766250401060895,
+            "ic025": -0.698366556942979,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Sepsis",
+            "a": 26,
+            "prr": 0.7611809979626816,
+            "ror": 0.7594619243046056,
+            "ic025": -0.9966931539906916,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "INFLIXIMAB",
+        "check": "Serious infections",
+        "n_pts": 2,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 94,
+            "prr": 1.0547673239795894,
+            "ror": 1.0564006134637522,
+            "ic025": -0.2744921998932389,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Sepsis",
+            "a": 29,
+            "prr": 0.9806988982911924,
+            "ror": 0.9805249063889372,
+            "ic025": -0.6444330263434211,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "SECUKINUMAB",
+        "check": "IBD (Crohn's / colitis)",
+        "n_pts": 8,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Inflammatory bowel disease",
+            "a": 13,
+            "prr": 2.721804776519561,
+            "ror": 2.728343912392992,
+            "ic025": 0.1574060455490659,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Enterocolitis",
+            "a": 3,
+            "prr": 10.363795110593713,
+            "ror": 10.371977861928343,
+            "ic025": -0.44110823835357815,
+            "signal_evans": true,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Colitis",
+            "a": 13,
+            "prr": 0.6508663596025037,
+            "ror": 0.6495404065422737,
+            "ic025": -1.4757501320981254,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Colitis ulcerative",
+            "a": 17,
+            "prr": 0.37052474633037463,
+            "ror": 0.3673948605999319,
+            "ic025": -2.1040418287397293,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "SECUKINUMAB",
+        "check": "Candidiasis",
+        "n_pts": 4,
+        "any_evans": false,
+        "any_ic025": false,
+        "any_strong": false,
+        "pts": [
+          {
+            "reaction_pt": "Oral candidiasis",
+            "a": 9,
+            "prr": 2.3030655801319364,
+            "ror": 2.306487695749441,
+            "ic025": -0.22779608774912002,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Candida infection",
+            "a": 10,
+            "prr": 1.6450468429513831,
+            "ror": 1.6469296416757013,
+            "ic025": -0.5075205259760422,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Vulvovaginal candidiasis",
+            "a": 3,
+            "prr": 5.181897555296857,
+            "ror": 5.185551995339353,
+            "ic025": -0.7319441986295802,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Oesophageal candidiasis",
+            "a": 2,
+            "prr": 1.3818393480791618,
+            "ror": 1.3820617355853233,
+            "ic025": -2.2835087912846452,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      },
+      {
+        "drug": "TOCILIZUMAB",
+        "check": "Serious infections",
+        "n_pts": 3,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Sepsis",
+            "a": 62,
+            "prr": 2.787124869126926,
+            "ror": 2.825934586074691,
+            "ic025": 0.7887698929838184,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Pneumonia",
+            "a": 101,
+            "prr": 1.2922438754252261,
+            "ror": 1.3027256337412587,
+            "ic025": -0.0059866109368253845,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          },
+          {
+            "reaction_pt": "Cellulitis",
+            "a": 23,
+            "prr": 1.5180768456394098,
+            "ror": 1.522194249733987,
+            "ic025": -0.18751049214804094,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "boxed_warning"
+          }
+        ]
+      },
+      {
+        "drug": "TOCILIZUMAB",
+        "check": "Neutropenia / lipids",
+        "n_pts": 12,
+        "any_evans": true,
+        "any_ic025": true,
+        "any_strong": true,
+        "pts": [
+          {
+            "reaction_pt": "Blood cholesterol increased",
+            "a": 43,
+            "prr": 6.273791265960582,
+            "ror": 6.352696284901537,
+            "ic025": 1.4458619166018412,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Hypercholesterolaemia",
+            "a": 15,
+            "prr": 5.19776311278711,
+            "ror": 5.219460716747071,
+            "ic025": 0.8548159861547803,
+            "signal_evans": true,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Neutropenia",
+            "a": 31,
+            "prr": 1.8028604922674172,
+            "ror": 1.8114844268690422,
+            "ic025": 0.11670997180496546,
+            "signal_evans": false,
+            "signal_ic": true,
+            "label_tag": "warnings_or_ar"
+          },
+          {
+            "reaction_pt": "Hyperlipidaemia",
+            "a": 3,
+            "prr": 2.4949262941378128,
+            "ror": 2.4964653397391903,
+            "ic025": -1.1845021022949782,
+            "signal_evans": false,
+            "signal_ic": false,
+            "label_tag": "warnings_or_ar"
+          }
+        ]
+      }
+    ]
+  },
+  "sensitivity_rituximab": {
+    "drug": "RITUXIMAB",
+    "table": [
+      {
+        "reaction_pt": "Febrile neutropenia",
+        "full": {
+          "a": 116,
+          "prr": 66.37356020942408,
+          "ic025": 2.488866042370653,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 5,
+          "prr": 15.11448598130841,
+          "ic025": 0.649367676002776,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 116,
+          "prr": 65.00682205798749,
+          "ic025": 2.4634725832677105,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Diffuse large B-cell lymphoma",
+        "full": {
+          "a": 54,
+          "prr": 33.70694907187054,
+          "ic025": 2.1847521456072485,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 1,
+          "prr": 1.7273698264352473,
+          "ic025": -3.350100220783272,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 54,
+          "prr": 40.34906196702672,
+          "ic025": 2.2025870463457426,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Hypogammaglobulinaemia",
+        "full": {
+          "a": 41,
+          "prr": 40.216492146596856,
+          "ic025": 2.1323886901184568,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 27,
+          "prr": 326.4728971962617,
+          "ic025": 2.7383359626214063,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 40,
+          "prr": 44.832291074474135,
+          "ic025": 2.1231699687377352,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Tumour lysis syndrome",
+        "full": {
+          "a": 31,
+          "prr": 53.21328534031414,
+          "ic025": 2.070739103494678,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 2,
+          "prr": 60.43204110228865,
+          "ic025": -0.6557859062316291,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 31,
+          "prr": 52.117538374076176,
+          "ic025": 2.0471943769768326,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Neutropenia",
+        "full": {
+          "a": 118,
+          "prr": 13.282216118788089,
+          "ic025": 2.044544764579704,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 21,
+          "prr": 5.078467289719626,
+          "ic025": 1.128098192056091,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 118,
+          "prr": 14.170206286039146,
+          "ic025": 2.058932588316224,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Diffuse large B-cell lymphoma recurrent",
+        "full": {
+          "a": 26,
+          "prr": 44.630497382198946,
+          "ic025": 1.9632613280140794,
+          "strong": true
+        },
+        "autoimmune_only": null,
+        "no_long_history": {
+          "a": 26,
+          "prr": 43.711483797612274,
+          "ic025": 1.9401033491959316,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Blood lactate dehydrogenase increased",
+        "full": {
+          "a": 29,
+          "prr": 28.445811518324607,
+          "ic025": 1.9187401548721292,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 1,
+          "prr": 2.418317757009346,
+          "ic025": -3.13670195625024,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 29,
+          "prr": 27.860066596280358,
+          "ic025": 1.89512971098441,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Haematotoxicity",
+        "full": {
+          "a": 23,
+          "prr": 39.480824607329836,
+          "ic025": 1.8808869345588013,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 3,
+          "prr": 36.27476635514019,
+          "ic025": 0.049961723955104564,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 23,
+          "prr": 38.66785105173393,
+          "ic025": 1.858021086082859,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Malignant neoplasm progression",
+        "full": {
+          "a": 35,
+          "prr": 17.165575916230367,
+          "ic025": 1.8360056395202038,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 3,
+          "prr": 18.137383177570094,
+          "ic025": -0.08073794081273433,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 35,
+          "prr": 16.8121091529278,
+          "ic025": 1.811766977053516,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Neutropenic sepsis",
+        "full": {
+          "a": 18,
+          "prr": 61.79607329842932,
+          "ic025": 1.8118204741474042,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 1,
+          "prr": 12.09158878504673,
+          "ic025": -2.582784644024895,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 18,
+          "prr": 60.52359295054008,
+          "ic025": 1.7899214942438129,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Neutrophil count decreased",
+        "full": {
+          "a": 36,
+          "prr": 15.44901832460733,
+          "ic025": 1.8045766777248557,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 3,
+          "prr": 4.030529595015576,
+          "ic025": -0.7644625673520024,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 35,
+          "prr": 14.710595508811824,
+          "ic025": 1.7581911894514872,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Post transplant lymphoproliferative disorder",
+        "full": {
+          "a": 19,
+          "prr": 43.48612565445026,
+          "ic025": 1.7938220042623865,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 2,
+          "prr": 60.43204110228865,
+          "ic025": -0.6557859062316291,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 19,
+          "prr": 42.59067652075043,
+          "ic025": 1.7715934417420187,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Myelosuppression",
+        "full": {
+          "a": 28,
+          "prr": 17.477677296525464,
+          "ic025": 1.7532517994858592,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 7,
+          "prr": 9.404569055036346,
+          "ic025": 0.8203099185586542,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 26,
+          "prr": 19.427326132272125,
+          "ic025": 1.7414126975748776,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Lymphopenia",
+        "full": {
+          "a": 23,
+          "prr": 19.740412303664918,
+          "ic025": 1.7054437631485642,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 10,
+          "prr": 17.27369826435247,
+          "ic025": 1.4683038793493508,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 23,
+          "prr": 19.333925525866967,
+          "ic025": 1.6821995689379414,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Mucosal inflammation",
+        "full": {
+          "a": 28,
+          "prr": 13.732460732984293,
+          "ic025": 1.655808026121975,
+          "strong": true
+        },
+        "autoimmune_only": null,
+        "no_long_history": {
+          "a": 28,
+          "prr": 18.82956225127914,
+          "ic025": 1.7635201780185945,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Progressive multifocal leukoencephalopathy",
+        "full": {
+          "a": 19,
+          "prr": 13.045837696335077,
+          "ic025": 1.4490785381539775,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 9,
+          "prr": 10.882429906542056,
+          "ic025": 1.1445167703346988,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 19,
+          "prr": 12.777202956225127,
+          "ic025": 1.4260120161469807,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Hepatitis B reactivation",
+        "full": {
+          "a": 16,
+          "prr": 12.206631762652705,
+          "ic025": 1.3231725951552844,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 1,
+          "prr": 1.5114485981308412,
+          "ic025": -3.446022472491023,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 16,
+          "prr": 17.932916429789653,
+          "ic025": 1.4588701784327227,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Infusion related reaction",
+        "full": {
+          "a": 220,
+          "prr": 1.1400533438703941,
+          "ic025": -0.05959623552925281,
+          "strong": false
+        },
+        "autoimmune_only": {
+          "a": 203,
+          "prr": 1.8666102839273657,
+          "ic025": 0.5732706765764648,
+          "strong": false
+        },
+        "no_long_history": {
+          "a": 88,
+          "prr": 2.128727489867117,
+          "ic025": 0.5330780911360625,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "Pneumonia",
+        "full": {
+          "a": 271,
+          "prr": 1.9795196056589062,
+          "ic025": 0.6130965254070949,
+          "strong": false
+        },
+        "autoimmune_only": {
+          "a": 197,
+          "prr": 2.606173950387533,
+          "ic025": 0.974620857329215,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 226,
+          "prr": 2.8948850808089013,
+          "ic025": 0.9929460282918443,
+          "strong": true
+        }
+      },
+      {
+        "reaction_pt": "COVID-19",
+        "full": {
+          "a": 269,
+          "prr": 2.0729696617131173,
+          "ic025": 0.6635515842696669,
+          "strong": true
+        },
+        "autoimmune_only": {
+          "a": 155,
+          "prr": 2.139493449408953,
+          "ic025": 0.706712450784399,
+          "strong": true
+        },
+        "no_long_history": {
+          "a": 268,
+          "prr": 2.0480205695384774,
+          "ic025": 0.6466849281800888,
+          "strong": true
+        }
+      }
+    ],
+    "overlap_vs_full": {
+      "ADALIMUMAB": {
+        "autoimmune_only": {
+          "n_full": 68,
+          "n_subset": 66,
+          "n_shared": 63,
+          "jaccard": 0.8873239436619719,
+          "lost": [
+            "Dementia",
+            "Iridocyclitis",
+            "Neck surgery",
+            "Polyp",
+            "SARS-CoV-2 test positive"
+          ],
+          "gained": [
+            "Anaemia",
+            "Radiculopathy",
+            "Staphylococcal infection"
+          ]
+        },
+        "no_long_history": {
+          "n_full": 68,
+          "n_subset": 77,
+          "n_shared": 61,
+          "jaccard": 0.7261904761904762,
+          "lost": [
+            "Chronic kidney disease",
+            "Dehydration",
+            "Dementia",
+            "Head injury",
+            "Polyp",
+            "SARS-CoV-2 test positive",
+            "Shoulder arthroplasty"
+          ],
+          "gained": [
+            "Deafness",
+            "Disability",
+            "Foot deformity",
+            "General symptom",
+            "Glaucoma",
+            "Hip arthroplasty",
+            "Immunodeficiency",
+            "Joint effusion"
+          ]
+        }
+      },
+      "INFLIXIMAB": {
+        "autoimmune_only": {
+          "n_full": 148,
+          "n_subset": 137,
+          "n_shared": 133,
+          "jaccard": 0.875,
+          "lost": [
+            "Anal incontinence",
+            "Dengue fever",
+            "Diarrhoea haemorrhagic",
+            "Epstein-Barr virus associated lymphoma",
+            "Fistula discharge",
+            "Gastrointestinal inflammation",
+            "Influenza",
+            "Loss of consciousness"
+          ],
+          "gained": [
+            "Acute kidney injury",
+            "Chills",
+            "Cytomegalovirus infection",
+            "Lymphoma"
+          ]
+        },
+        "no_long_history": {
+          "n_full": 148,
+          "n_subset": 162,
+          "n_shared": 141,
+          "jaccard": 0.834319526627219,
+          "lost": [
+            "Dengue fever",
+            "Haemoglobin decreased",
+            "Herpes zoster",
+            "Infusion site reaction",
+            "Iron deficiency",
+            "Sensory disturbance",
+            "Sputum discoloured"
+          ],
+          "gained": [
+            "Abdominal distension",
+            "Abortion spontaneous",
+            "Blood pressure systolic increased",
+            "Chest pain",
+            "Chills",
+            "Decreased appetite",
+            "Ear infection",
+            "Henoch-Schonlein purpura"
+          ]
+        }
+      },
+      "ETANERCEPT": {
+        "autoimmune_only": {
+          "n_full": 50,
+          "n_subset": 42,
+          "n_shared": 42,
+          "jaccard": 0.84,
+          "lost": [
+            "Disability",
+            "Drug abuse",
+            "Femur fracture",
+            "Gastric disorder",
+            "Inflammatory pain",
+            "Injection site rash",
+            "Joint arthroplasty",
+            "Pulmonary pain"
+          ],
+          "gained": []
+        },
+        "no_long_history": {
+          "n_full": 50,
+          "n_subset": 58,
+          "n_shared": 40,
+          "jaccard": 0.5882352941176471,
+          "lost": [
+            "Anti-cyclic citrullinated peptide antibody",
+            "Disability",
+            "Femur fracture",
+            "Foetal death",
+            "Food allergy",
+            "Gastric disorder",
+            "Inflammatory pain",
+            "Iridocyclitis"
+          ],
+          "gained": [
+            "Bronchiectasis",
+            "Demyelination",
+            "Drug hypersensitivity",
+            "Ear pain",
+            "Eye pain",
+            "Finger deformity",
+            "Gait inability",
+            "Glycosylated haemoglobin increased"
+          ]
+        }
+      },
+      "RITUXIMAB": {
+        "autoimmune_only": {
+          "n_full": 196,
+          "n_subset": 173,
+          "n_shared": 112,
+          "jaccard": 0.4357976653696498,
+          "lost": [
+            "Acute myeloid leukaemia",
+            "Anaemia",
+            "Aspergillus infection",
+            "Bacteraemia",
+            "Blood lactate dehydrogenase increased",
+            "Bradycardia",
+            "Bronchopulmonary aspergillosis",
+            "Candida infection"
+          ],
+          "gained": [
+            "Adrenal insufficiency",
+            "Affect lability",
+            "Anaphylactic reaction",
+            "Antinuclear antibody positive",
+            "Arterial occlusive disease",
+            "Atrophy",
+            "Basal cell carcinoma",
+            "Blood cholesterol abnormal"
+          ]
+        },
+        "no_long_history": {
+          "n_full": 196,
+          "n_subset": 198,
+          "n_shared": 188,
+          "jaccard": 0.912621359223301,
+          "lost": [
+            "Allergy to chemicals",
+            "Crepitations",
+            "Gastrointestinal toxicity",
+            "Hypercalcaemia",
+            "Monocyte count increased",
+            "Panniculitis",
+            "Pleuritic pain",
+            "Rash maculo-papular"
+          ],
+          "gained": [
+            "Delirium",
+            "Dry mouth",
+            "Epilepsy",
+            "Herpes zoster",
+            "Hypocalcaemia",
+            "Infusion related reaction",
+            "Oedema",
+            "Pneumonia"
+          ]
+        }
+      },
+      "TOCILIZUMAB": {
+        "autoimmune_only": {
+          "n_full": 245,
+          "n_subset": 242,
+          "n_shared": 229,
+          "jaccard": 0.8875968992248062,
+          "lost": [
+            "Cerebral infarction",
+            "Cytokine release syndrome",
+            "Epstein-Barr viraemia",
+            "Finger deformity",
+            "Hyperbilirubinaemia",
+            "Immune effector cell-associated neurotoxicity syndrome",
+            "Infected skin ulcer",
+            "Klebsiella infection"
+          ],
+          "gained": [
+            "Acute respiratory distress syndrome",
+            "COVID-19 pneumonia",
+            "Candida infection",
+            "Chromaturia",
+            "Electrocardiogram QT prolonged",
+            "Haematological infection",
+            "Hepatic failure",
+            "Leukopenia"
+          ]
+        },
+        "no_long_history": {
+          "n_full": 245,
+          "n_subset": 225,
+          "n_shared": 189,
+          "jaccard": 0.6725978647686833,
+          "lost": [
+            "Abdominal discomfort",
+            "Amnesia",
+            "Ankle arthroplasty",
+            "Back injury",
+            "Blepharospasm",
+            "Blood parathyroid hormone decreased",
+            "Bone density decreased",
+            "Congenital anomaly"
+          ],
+          "gained": [
+            "Aortic aneurysm",
+            "Balance disorder",
+            "Bronchial hyperreactivity",
+            "COVID-19 pneumonia",
+            "Candida infection",
+            "Chromaturia",
+            "Decreased appetite",
+            "Diabetes mellitus inadequate control"
+          ]
+        }
+      },
+      "USTEKINUMAB": {
+        "autoimmune_only": {
+          "n_full": 16,
+          "n_subset": 13,
+          "n_shared": 12,
+          "jaccard": 0.7058823529411765,
+          "lost": [
+            "Intestinal anastomosis",
+            "Invasive ductal breast carcinoma",
+            "Large intestinal ulcer",
+            "Therapeutic response changed"
+          ],
+          "gained": [
+            "Intestinal obstruction"
+          ]
+        },
+        "no_long_history": {
+          "n_full": 16,
+          "n_subset": 12,
+          "n_shared": 12,
+          "jaccard": 0.75,
+          "lost": [
+            "Diarrhoea haemorrhagic",
+            "Invasive ductal breast carcinoma",
+            "Large intestinal ulcer",
+            "Therapeutic response changed"
+          ],
+          "gained": []
+        }
+      },
+      "SECUKINUMAB": {
+        "autoimmune_only": {
+          "n_full": 115,
+          "n_subset": 107,
+          "n_shared": 106,
+          "jaccard": 0.9137931034482759,
+          "lost": [
+            "Ageusia",
+            "Anosmia",
+            "Burning sensation",
+            "Cardiac disorder",
+            "Gait disturbance",
+            "General symptom",
+            "Memory impairment",
+            "Pain in extremity"
+          ],
+          "gained": [
+            "Muscle atrophy"
+          ]
+        },
+        "no_long_history": {
+          "n_full": 115,
+          "n_subset": 102,
+          "n_shared": 93,
+          "jaccard": 0.75,
+          "lost": [
+            "Adjustment disorder with depressed mood",
+            "Adverse reaction",
+            "Amnesia",
+            "Back disorder",
+            "Bone lesion",
+            "Breast cancer stage II",
+            "Congenital anomaly",
+            "Delirium"
+          ],
+          "gained": [
+            "Blood loss anaemia",
+            "Discomfort",
+            "Drug eruption",
+            "Groin pain",
+            "Hiatus hernia",
+            "Inflammation",
+            "Mobility decreased",
+            "Musculoskeletal stiffness"
+          ]
+        }
+      },
+      "DUPILUMAB": {
+        "autoimmune_only": {
+          "n_full": 63,
+          "n_subset": 60,
+          "n_shared": 60,
+          "jaccard": 0.9523809523809523,
+          "lost": [
+            "Eye pain",
+            "Injection site warmth",
+            "Sunburn"
+          ],
+          "gained": []
+        },
+        "no_long_history": {
+          "n_full": 63,
+          "n_subset": 67,
+          "n_shared": 58,
+          "jaccard": 0.8055555555555556,
+          "lost": [
+            "Injection site vesicles",
+            "Injection site warmth",
+            "Mood altered",
+            "Oral herpes",
+            "Sunburn"
+          ],
+          "gained": [
+            "Discomfort",
+            "Erythema",
+            "Fear of injection",
+            "Food allergy",
+            "Injection site reaction",
+            "Rash",
+            "Rash pruritic",
+            "Skin warm"
+          ]
+        }
+      }
+    }
+  },
+  "sensitivity_comparison_all_drugs": {
+    "ADALIMUMAB": {
+      "autoimmune_only": {
+        "n_full": 68,
+        "n_subset": 66,
+        "n_shared": 63,
+        "jaccard": 0.8873239436619719,
+        "lost": [
+          "Dementia",
+          "Iridocyclitis",
+          "Neck surgery",
+          "Polyp",
+          "SARS-CoV-2 test positive"
+        ],
+        "gained": [
+          "Anaemia",
+          "Radiculopathy",
+          "Staphylococcal infection"
+        ]
+      },
+      "no_long_history": {
+        "n_full": 68,
+        "n_subset": 77,
+        "n_shared": 61,
+        "jaccard": 0.7261904761904762,
+        "lost": [
+          "Chronic kidney disease",
+          "Dehydration",
+          "Dementia",
+          "Head injury",
+          "Polyp",
+          "SARS-CoV-2 test positive",
+          "Shoulder arthroplasty"
+        ],
+        "gained": [
+          "Deafness",
+          "Disability",
+          "Foot deformity",
+          "General symptom",
+          "Glaucoma",
+          "Hip arthroplasty",
+          "Immunodeficiency",
+          "Joint effusion"
+        ]
+      }
+    },
+    "INFLIXIMAB": {
+      "autoimmune_only": {
+        "n_full": 148,
+        "n_subset": 137,
+        "n_shared": 133,
+        "jaccard": 0.875,
+        "lost": [
+          "Anal incontinence",
+          "Dengue fever",
+          "Diarrhoea haemorrhagic",
+          "Epstein-Barr virus associated lymphoma",
+          "Fistula discharge",
+          "Gastrointestinal inflammation",
+          "Influenza",
+          "Loss of consciousness"
+        ],
+        "gained": [
+          "Acute kidney injury",
+          "Chills",
+          "Cytomegalovirus infection",
+          "Lymphoma"
+        ]
+      },
+      "no_long_history": {
+        "n_full": 148,
+        "n_subset": 162,
+        "n_shared": 141,
+        "jaccard": 0.834319526627219,
+        "lost": [
+          "Dengue fever",
+          "Haemoglobin decreased",
+          "Herpes zoster",
+          "Infusion site reaction",
+          "Iron deficiency",
+          "Sensory disturbance",
+          "Sputum discoloured"
+        ],
+        "gained": [
+          "Abdominal distension",
+          "Abortion spontaneous",
+          "Blood pressure systolic increased",
+          "Chest pain",
+          "Chills",
+          "Decreased appetite",
+          "Ear infection",
+          "Henoch-Schonlein purpura"
+        ]
+      }
+    },
+    "ETANERCEPT": {
+      "autoimmune_only": {
+        "n_full": 50,
+        "n_subset": 42,
+        "n_shared": 42,
+        "jaccard": 0.84,
+        "lost": [
+          "Disability",
+          "Drug abuse",
+          "Femur fracture",
+          "Gastric disorder",
+          "Inflammatory pain",
+          "Injection site rash",
+          "Joint arthroplasty",
+          "Pulmonary pain"
+        ],
+        "gained": []
+      },
+      "no_long_history": {
+        "n_full": 50,
+        "n_subset": 58,
+        "n_shared": 40,
+        "jaccard": 0.5882352941176471,
+        "lost": [
+          "Anti-cyclic citrullinated peptide antibody",
+          "Disability",
+          "Femur fracture",
+          "Foetal death",
+          "Food allergy",
+          "Gastric disorder",
+          "Inflammatory pain",
+          "Iridocyclitis"
+        ],
+        "gained": [
+          "Bronchiectasis",
+          "Demyelination",
+          "Drug hypersensitivity",
+          "Ear pain",
+          "Eye pain",
+          "Finger deformity",
+          "Gait inability",
+          "Glycosylated haemoglobin increased"
+        ]
+      }
+    },
+    "RITUXIMAB": {
+      "autoimmune_only": {
+        "n_full": 196,
+        "n_subset": 173,
+        "n_shared": 112,
+        "jaccard": 0.4357976653696498,
+        "lost": [
+          "Acute myeloid leukaemia",
+          "Anaemia",
+          "Aspergillus infection",
+          "Bacteraemia",
+          "Blood lactate dehydrogenase increased",
+          "Bradycardia",
+          "Bronchopulmonary aspergillosis",
+          "Candida infection"
+        ],
+        "gained": [
+          "Adrenal insufficiency",
+          "Affect lability",
+          "Anaphylactic reaction",
+          "Antinuclear antibody positive",
+          "Arterial occlusive disease",
+          "Atrophy",
+          "Basal cell carcinoma",
+          "Blood cholesterol abnormal"
+        ]
+      },
+      "no_long_history": {
+        "n_full": 196,
+        "n_subset": 198,
+        "n_shared": 188,
+        "jaccard": 0.912621359223301,
+        "lost": [
+          "Allergy to chemicals",
+          "Crepitations",
+          "Gastrointestinal toxicity",
+          "Hypercalcaemia",
+          "Monocyte count increased",
+          "Panniculitis",
+          "Pleuritic pain",
+          "Rash maculo-papular"
+        ],
+        "gained": [
+          "Delirium",
+          "Dry mouth",
+          "Epilepsy",
+          "Herpes zoster",
+          "Hypocalcaemia",
+          "Infusion related reaction",
+          "Oedema",
+          "Pneumonia"
+        ]
+      }
+    },
+    "TOCILIZUMAB": {
+      "autoimmune_only": {
+        "n_full": 245,
+        "n_subset": 242,
+        "n_shared": 229,
+        "jaccard": 0.8875968992248062,
+        "lost": [
+          "Cerebral infarction",
+          "Cytokine release syndrome",
+          "Epstein-Barr viraemia",
+          "Finger deformity",
+          "Hyperbilirubinaemia",
+          "Immune effector cell-associated neurotoxicity syndrome",
+          "Infected skin ulcer",
+          "Klebsiella infection"
+        ],
+        "gained": [
+          "Acute respiratory distress syndrome",
+          "COVID-19 pneumonia",
+          "Candida infection",
+          "Chromaturia",
+          "Electrocardiogram QT prolonged",
+          "Haematological infection",
+          "Hepatic failure",
+          "Leukopenia"
+        ]
+      },
+      "no_long_history": {
+        "n_full": 245,
+        "n_subset": 225,
+        "n_shared": 189,
+        "jaccard": 0.6725978647686833,
+        "lost": [
+          "Abdominal discomfort",
+          "Amnesia",
+          "Ankle arthroplasty",
+          "Back injury",
+          "Blepharospasm",
+          "Blood parathyroid hormone decreased",
+          "Bone density decreased",
+          "Congenital anomaly"
+        ],
+        "gained": [
+          "Aortic aneurysm",
+          "Balance disorder",
+          "Bronchial hyperreactivity",
+          "COVID-19 pneumonia",
+          "Candida infection",
+          "Chromaturia",
+          "Decreased appetite",
+          "Diabetes mellitus inadequate control"
+        ]
+      }
+    },
+    "USTEKINUMAB": {
+      "autoimmune_only": {
+        "n_full": 16,
+        "n_subset": 13,
+        "n_shared": 12,
+        "jaccard": 0.7058823529411765,
+        "lost": [
+          "Intestinal anastomosis",
+          "Invasive ductal breast carcinoma",
+          "Large intestinal ulcer",
+          "Therapeutic response changed"
+        ],
+        "gained": [
+          "Intestinal obstruction"
+        ]
+      },
+      "no_long_history": {
+        "n_full": 16,
+        "n_subset": 12,
+        "n_shared": 12,
+        "jaccard": 0.75,
+        "lost": [
+          "Diarrhoea haemorrhagic",
+          "Invasive ductal breast carcinoma",
+          "Large intestinal ulcer",
+          "Therapeutic response changed"
+        ],
+        "gained": []
+      }
+    },
+    "SECUKINUMAB": {
+      "autoimmune_only": {
+        "n_full": 115,
+        "n_subset": 107,
+        "n_shared": 106,
+        "jaccard": 0.9137931034482759,
+        "lost": [
+          "Ageusia",
+          "Anosmia",
+          "Burning sensation",
+          "Cardiac disorder",
+          "Gait disturbance",
+          "General symptom",
+          "Memory impairment",
+          "Pain in extremity"
+        ],
+        "gained": [
+          "Muscle atrophy"
+        ]
+      },
+      "no_long_history": {
+        "n_full": 115,
+        "n_subset": 102,
+        "n_shared": 93,
+        "jaccard": 0.75,
+        "lost": [
+          "Adjustment disorder with depressed mood",
+          "Adverse reaction",
+          "Amnesia",
+          "Back disorder",
+          "Bone lesion",
+          "Breast cancer stage II",
+          "Congenital anomaly",
+          "Delirium"
+        ],
+        "gained": [
+          "Blood loss anaemia",
+          "Discomfort",
+          "Drug eruption",
+          "Groin pain",
+          "Hiatus hernia",
+          "Inflammation",
+          "Mobility decreased",
+          "Musculoskeletal stiffness"
+        ]
+      }
+    },
+    "DUPILUMAB": {
+      "autoimmune_only": {
+        "n_full": 63,
+        "n_subset": 60,
+        "n_shared": 60,
+        "jaccard": 0.9523809523809523,
+        "lost": [
+          "Eye pain",
+          "Injection site warmth",
+          "Sunburn"
+        ],
+        "gained": []
+      },
+      "no_long_history": {
+        "n_full": 63,
+        "n_subset": 67,
+        "n_shared": 58,
+        "jaccard": 0.8055555555555556,
+        "lost": [
+          "Injection site vesicles",
+          "Injection site warmth",
+          "Mood altered",
+          "Oral herpes",
+          "Sunburn"
+        ],
+        "gained": [
+          "Discomfort",
+          "Erythema",
+          "Fear of injection",
+          "Food allergy",
+          "Injection site reaction",
+          "Rash",
+          "Rash pruritic",
+          "Skin warm"
+        ]
+      }
+    }
+  },
+  "generated_at": "2026-11-26T18:01:25+00:00"
+}
