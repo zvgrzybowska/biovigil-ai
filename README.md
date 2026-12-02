@@ -2,6 +2,8 @@
 
 **Clinical Pharmacist Triage & Pharmacovigilance Signal Monitor for autoimmune biologics**
 
+**Live demo:** https://biovigil-ai.streamlit.app/ (no install needed; the first load can take a minute while the app wakes up)
+
 BioVigil AI is an open-source project for the *AI for Medicine* student hackathon. It uses only free,
 public openFDA data (FAERS adverse event reports and FDA SPL drug labels) to help clinical pharmacists:
 
