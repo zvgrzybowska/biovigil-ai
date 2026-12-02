@@ -2,16 +2,29 @@
 
 **Clinical Pharmacist Triage & Pharmacovigilance Signal Monitor for autoimmune biologics**
 
-**Live demo:** https://biovigil-ai.streamlit.app/ (no install needed; the first load can take a minute while the app wakes up)
+- **Live demo (no install):** https://biovigil-ai.streamlit.app/ *(free Streamlit Community Cloud instance; first load after inactivity can take ~1 minute while it wakes up)*
+- **Hackathon write-up (all 6 required sections):** [`SUBMISSION.md`](SUBMISSION.md)
+- **License:** [MIT](LICENSE)
 
 BioVigil AI is an open-source project for the *AI for Medicine* student hackathon. It uses only free,
-public openFDA data (FAERS adverse event reports and FDA SPL drug labels) to help clinical pharmacists:
+public openFDA data (30,049 deduplicated FAERS adverse-event reports from 2021–2025 and 8 official FDA
+SPL drug labels) to help clinical pharmacists:
 
-1. **Triage** incoming adverse-event reports. The goal is to estimate, from intake-time information
-   only, how likely a report is to involve a *severe outcome* (hospitalization, life-threatening event
-   or death).
-2. **Monitor pharmacovigilance signals**, using disproportionality statistics (PRR / ROR / IC) of
-   MedDRA reaction terms across the cohort, with the official label warnings as reference.
+1. **Triage** incoming adverse-event reports from intake-time facts only—estimating how likely a report
+   describes a *severe outcome* (hospitalization, life-threatening event or death), assigning a Low /
+   Moderate / High review tier, explaining the score with grouped TreeSHAP factors, and generating an
+   FDA label-based review checklist with verbatim Boxed Warnings.
+2. **Monitor pharmacovigilance signals**, using report-level disproportionality statistics (PRR / ROR /
+   Yates χ² / IC025) of MedDRA reaction terms across three sensitivity cohorts, cross-checked against
+   official FDA labels.
+
+**Headline held-out 2025 evaluation at a glance:** LightGBM (`clinical_core`) achieves **AUROC 0.787**
+(vs. **0.637** drug-only baseline), **Brier 0.164**, **ECE 0.022** (isotonic calibration fitted on 2024
+val). Per **100 severe reports**, Moderate+High captures **81** while flagging **54%** of the queue; in
+the High tier, **59 of 100** reports are severe (13 of 100 in Low—so Low means *routine review*, never
+*skip*). Module 2 recovers **12 of 15** headline FDA Boxed Warning concepts.
+
+![BioVigil AI — Triage report workbench showing a synthetic rituximab vasculitis teaching case in the High review tier](assets/screenshot_triage.png)
 
 Everything is free, runs locally and is reproducible. There are no paid APIs and no API keys.
 
@@ -73,6 +86,65 @@ uv run streamlit run app.py      # opens http://localhost:8501
 The app reads the committed pipeline artifacts (`models/`, `data/processed/`, `reports/`), so it runs
 offline without re-fetching or re-training. If they are missing, run `scripts/fetch_data.py`,
 `scripts/train_models.py` and `scripts/compute_signals.py` first.
+
+## Evaluation & reproducing the evaluation
+
+The processed datasets (`data/processed/faers_reports.parquet`, `data/processed/faers_reactions.parquet`,
+`data/processed/drug_labels.json`, `data/processed/dataset_manifest.json`) are committed in this
+repository so anyone can reproduce the full modeling and signal-detection evaluation **offline, with no
+API calls or credentials**:
+
+```bash
+uv sync                                  # install locked dependencies (Python 3.12 via uv.lock)
+uv run pytest                            # 202 offline unit, leakage-guard & Streamlit AppTest checks
+uv run python scripts/train_models.py    # ~35–60 s: retrains all models, calibrates, ablates, runs SHAP
+uv run python scripts/compute_signals.py # ~10 s: recomputes PRR / ROR / IC across all 3 cohorts
+```
+
+- **Fixed random seed:** `RANDOM_STATE = 42` in [`src/biovigil/models/train.py`](src/biovigil/models/train.py)
+  (controls LightGBM, HistGradientBoosting, Logistic Regression, 5-fold calibration CV, and 1,000-sample
+  bootstrap CIs).
+- **Strict temporal evaluation (no random splitting):** `train` 2021–2023 (`n = 18,322`), `val` 2024
+  (`n = 5,914`, early stopping, calibration selection, and tier cutoffs), held-out `test` 2025
+  (`n = 5,813`, touched once). `TriagePreprocessor.fit` raises `LeakageError` if fit on any split other
+  than `train`.
+- **Where the evaluation outputs are written:**
+  - [`reports/modeling_summary.md`](reports/modeling_summary.md) & [`reports/modeling_metrics.json`](reports/modeling_metrics.json) — baselines, calibration, operating tiers, net benefit, ablations, subgroup audit, and global TreeSHAP
+  - [`reports/signals_summary.md`](reports/signals_summary.md) & [`reports/signals_metrics.json`](reports/signals_metrics.json) — PRR / ROR / IC025 across `full`, `autoimmune_only`, and `no_long_history` cohorts plus Boxed Warning recovery
+  - [`reports/eda_summary.md`](reports/eda_summary.md) & [`reports/eda_metrics.json`](reports/eda_metrics.json) — dataset overview, missingness, temporal drift, and sampling coverage
+  - `models/triage_bundle.joblib`, `models/model_metadata.json`, `models/test_predictions.parquet`
+- **Reproducibility check:** Running `compute_signals.py` on a fresh clone produces **0 numeric
+  differences** against the committed `reports/signals_metrics.json`. Running `train_models.py` reproduces
+  the primary LightGBM test metrics identically (`AUROC 0.787`, `AUPRC 0.656`, `Brier 0.1640`,
+  `ECE 0.0219`, `isotonic`); logistic-regression bootstrap CIs vary by `< 0.001` across BLAS/solver
+  environments.
+- **Optional full raw re-fetch from openFDA:** Run `uv run python scripts/fetch_data.py --per-quarter-limit 200`
+  and `uv run python scripts/run_eda.py` (note: live openFDA results advance as FDA publishes newer
+  FAERS quarters after our `2026-10-28` snapshot).
+
+### Summary of held-out 2025 triage results
+
+| Model | Test 2025 AUROC (95% CI) | AUPRC | Brier | ECE |
+|---|---:|---:|---:|---:|
+| Baseline 1: LR, drug only | 0.637 (0.621–0.649) | 0.408 | 0.204 | 0.032 |
+| Baseline 2: Regularized LR, `clinical_core` | 0.759 (0.747–0.773) | 0.613 | 0.174 | 0.031 |
+| Baseline 3: HistGB, `clinical_core` | 0.786 (0.776–0.799) | 0.659 | 0.165 | 0.021 |
+| **Primary: LightGBM, `clinical_core` (isotonic)** | **0.787 (0.775–0.798)** | **0.656** | **0.164** | **0.022** |
+
+- **Clinical workflow units (2025 test, 1,849 severe / 5,813 reports):** Moderate+High (`p >= 0.225`)
+  catches **81 of every 100 severe reports** (sensitivity 81.0%) while flagging **54.4%** of the queue
+  (net benefit `+0.1745` vs. treat-all `+0.1202`). High only (`p >= 0.362`) flags **32.2%** of reports,
+  with **59 of every 100** escalated reports being severe (PPV 58.9%). Low-tier reports (`< 22.5%`) still
+  have a **13.3%** severe rate—Low means *routine review*, never *safe to ignore*.
+- **Key ablations & sensitivity subsets:** Excluding the Canadian multi-biologic long-history cluster
+  (`n_target_biologics >= 4`) gives AUROC **0.733** (more honest estimate for routine single-biologic
+  intake); autoimmune-only AUROC is **0.788**. Adding `reporter_qualification/country` (+0.026 AUROC
+  shortcut) or `cm_anti_infective` (+0.001 AUROC, AUPRC 0.656 → 0.680, protopathic bias) is intentionally
+  excluded from the primary model.
+- **Signal benchmark:** **12 of 15** headline FDA Boxed Warning concepts are recovered (`reports/signals_summary.md`);
+  the 3 misses are anti-TNF TB/malignancy for adalimumab and etanercept, diluted by peer immunosuppressants
+  in the intra-cohort comparator. See [`SUBMISSION.md`](SUBMISSION.md) for the full subgroup audit and
+  harm analysis.
 
 ## Setup
 
@@ -176,7 +248,7 @@ define the contract, and the tests enforce it.
 ```bash
 uv run python scripts/train_models.py    # ~35 s: models/, reports/modeling_summary.md
 uv run python scripts/compute_signals.py # ~10 s: data/processed/pv_signals.parquet, reports/signals_summary.md
-uv run pytest                            # 197 tests (incl. M4 app tests)
+uv run pytest                            # 202 tests (incl. M4 app tests)
 ```
 
 **Triage model (Part A).** Primary model is LightGBM on `clinical_core`: intake-time patient and regimen
@@ -289,31 +361,61 @@ biovigil-ai/
 │                            #    presets.py, charts.py, data_loader.py
 ├── .streamlit/config.toml   # theme tokens, self-hosted font, static serving
 ├── static/fonts/            # Geist (WOFF2)
-├── assets/                  # biovigil_icon.png, biovigil_logo.png
-├── tests/                   # test_ingestion.py, test_models.py, test_signals.py, test_app.py (offline)
+├── assets/                  # biovigil_icon.png, biovigil_logo.png, screenshot_triage.png
+├── tests/                   # test_ingestion.py, test_models.py, test_signals.py, test_app.py (202 offline tests)
 ├── models/                  # generated triage bundle, metadata, test predictions
-├── data/{raw,processed}/    # generated (raw cache is git-ignored)
-└── reports/                 # generated EDA report
+├── data/{raw,processed}/    # processed parquets & manifest committed; raw cache git-ignored
+├── reports/                 # generated EDA, modeling & signal evaluation summaries + JSON metrics
+├── SUBMISSION.md            # full hackathon write-up (all 6 required sections)
+└── LICENSE                  # MIT license
 ```
 
-## Data sources & license
+## Attribution, data sources & license
 
-- [openFDA Drug Adverse Event API](https://open.fda.gov/apis/drug/event/) (`/drug/event.json`)
-- [openFDA Drug Label API](https://open.fda.gov/apis/drug/label/) (`/drug/label.json`)
+### Data sources
+- **U.S. FDA / openFDA Drug Adverse Event API (FAERS):** https://open.fda.gov/apis/drug/event/ (`/drug/event.json`)
+- **U.S. FDA / openFDA Drug Label API (SPL):** https://open.fda.gov/apis/drug/label/ (`/drug/label.json`)
+- openFDA data is public domain ([openFDA terms](https://open.fda.gov/terms/)). MedDRA Preferred Terms
+  and FDA label sections (Boxed Warnings, Warnings & Precautions, Adverse Reactions) are used verbatim as
+  returned by openFDA.
 
-openFDA data is public domain ([terms](https://open.fda.gov/terms/)). Project code: MIT.
+### Open-source software, methods & assets
+- **Modeling & explainability:**
+  - [LightGBM](https://github.com/microsoft/LightGBM) (Microsoft, MIT License)
+  - [scikit-learn](https://scikit-learn.org/) (BSD-3-Clause License)
+  - [SHAP](https://github.com/shap/shap) (Scott Lundberg & contributors, MIT License)
+- **Data processing & HTTP:**
+  - [pandas](https://pandas.pydata.org/) (BSD-3-Clause), [NumPy](https://numpy.org/) (BSD-3-Clause),
+    [PyArrow](https://arrow.apache.org/) (Apache-2.0), [httpx](https://www.python-httpx.org/) (BSD-3-Clause),
+    [pytest](https://pytest.org/) (MIT)
+- **Interface & design assets:**
+  - [Streamlit](https://streamlit.io/) (Apache-2.0 License)
+  - [Plotly](https://plotly.com/python/) (MIT License)
+  - [Geist](https://vercel.com/font) typeface (Vercel, SIL Open Font License 1.1; self-hosted in `static/fonts/`)
+  - [Lucide](https://lucide.dev) icon paths (Lucide Contributors, ISC License; inlined in `src/biovigil/app/icons.py`)
+- **Statistical pharmacovigilance methods:**
+  - Evans SJW, Waller PC, Davis S. *Use of proportional reporting ratios (PRRs) for signal generation from
+    spontaneous adverse drug reaction reports.* Pharmacoepidemiol Drug Saf. 2001;10(6):483–486.
+  - Norén GN, Hopstadius J, Bate A. *Shrinkage observed-to-expected ratios for robust and transparent
+    large-scale pattern discovery* (WHO-UMC BCPNN IC / IC025 analytical approximation). Stat Methods Med
+    Res. 2013;22(1):57–69.
+
+### Project license
+Project code is released under the **MIT License** — see [`LICENSE`](LICENSE).
 
 ## AI-assistance disclosure
 
-In line with the hackathon rules, we disclose that this project was developed with AI coding
-assistants (Anthropic Claude via Claude Code). The AI helped:
+In line with the hackathon rules, I disclose that this solo project was developed with AI coding
+assistants (Anthropic Claude via Claude Code, and Google Gemini via T3 Code). The AI assistants helped:
 
-- scaffold the project structure
-- draft the openFDA client, preprocessing, EDA and test code
+- scaffold the project structure and Streamlit workbench UI
+- draft the openFDA client, preprocessing, modeling, signal-detection, EDA and test code
 - compile the first versions of the pharmacy drug-class dictionaries and indication rules
+- edit documentation and hackathon submission write-ups
 
-The team directs the clinical scope and design decisions: the cohort, the severe-outcome
-definition, the leakage rules and the temporal split. The team also reviews the generated code and
-the curated dictionaries. Every reported number comes from scripts in this repository run on public
-openFDA data; none was produced by an AI model. The pharmacy dictionaries should still be reviewed
+The author directs all clinical scope and methodological design decisions: the 8-biologic cohort, the
+severe-outcome definition, the leakage / protopathic-bias / shortcut guards, the temporal split, and the
+sensitivity cohorts. The author also reviews the generated code and curated dictionaries. Every reported
+number is generated by scripts in this repository running on public openFDA data (fixed seed
+`RANDOM_STATE = 42`); none was produced by an AI model. The pharmacy dictionaries should still be reviewed
 by a clinical pharmacist before any clinical use.

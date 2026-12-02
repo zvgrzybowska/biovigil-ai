@@ -79,8 +79,9 @@ with st.container(key="page"):
 - A Low tier never means "safe to ignore"; every report still needs review.
 - Vignettes are synthetic teaching cases. Checklists summarize label class warnings and do not replace
   the full prescribing information.
-- Built with AI coding assistants (Anthropic Claude via Claude Code) under team direction; every
-  reported number comes from scripts in this repository run on public openFDA data.
+- Built solo with AI coding assistants (Anthropic Claude via Claude Code, and Google Gemini via T3 Code)
+  under author direction; every reported number comes from scripts in this repository run on public
+  openFDA data.
 """)
 
     footer()
