@@ -4,9 +4,9 @@ Every function takes plain data (dicts, DataFrames, numbers) and returns a
 ``plotly.graph_objects.Figure``. Nothing here imports Streamlit, so the charts
 are unit-testable and reusable in notebooks or static reports.
 
-Styling follows the "Clinical Precision Workbench" theme: white plot
-surfaces, slate grid lines, navy text and one teal accent; risk is shown with
-the semantic Low / Moderate / High tier palette only.
+Styling follows the app's stylesheet (``theme.py``): white plot surfaces,
+hairline grid, ink text, cobalt for the primary series and the semantic
+Low / Moderate / High palette for risk only.
 """
 
 from __future__ import annotations
@@ -22,68 +22,83 @@ from sklearn.metrics import precision_recall_curve, roc_auc_score, roc_curve, av
 # Design tokens
 # ---------------------------------------------------------------------------
 
-TEAL = "#0891B2"  # logo cyan-teal, primary accent
-COBALT = "#1E3A8A"  # logo cobalt indigo, secondary accent
-NAVY = "#0F172A"
-SLATE = "#475569"
-MUTED = "#94A3B8"
-GRID = "#E2E8F0"
-CANVAS = "#F8FAFC"
+PRIMARY = "#1E3A8A"  # primary series: the app's cobalt accent
+FILL = "#3557B7"  # the same hue one step lighter, for filled bars
+PRIMARY_LIGHT = "#6C87D3"  # secondary series: cobalt two steps lighter; charts stay on the cobalt-and-ink ramp
+NAVY = "#14171C"
+SLATE = "#4A525E"
+MUTED = "#9AA1AC"
+GRID = "#E3E6EB"
+CANVAS = "#F7F8FA"
 WHITE = "#FFFFFF"
 
 TIER_COLORS: dict[str, dict[str, str]] = {
-    "Low": {"fg": "#0F766E", "bg": "#CCFBF1"},
-    "Moderate": {"fg": "#B45309", "bg": "#FEF3C7"},
-    "High": {"fg": "#B91C1C", "bg": "#FEE2E2"},
+    "Low": {"fg": "#0E6B62", "bg": "#E7F4F1"},
+    "Moderate": {"fg": "#8F4C00", "bg": "#FCF1DD"},
+    "High": {"fg": "#B42318", "bg": "#FCEBE9"},
 }
-RISK_UP = "#B91C1C"  # SHAP contribution pushing risk up
-RISK_DOWN = "#0F766E"  # SHAP contribution pushing risk down
+RISK_UP = "#B42318"  # SHAP contribution pushing risk up
+RISK_DOWN = "#0E6B62"  # SHAP contribution pushing risk down
 
+#: Label status on the signal charts: cobalt marks what needs review, ink what the label already covers.
+#: Tier colours stay out of reference charts; shape separates the categories as well as colour.
 LABEL_TAG_COLORS: dict[str, str] = {
-    "boxed_warning": "#B91C1C",
-    "warnings_or_ar": "#B45309",
-    "unmatched_review": "#2563EB",
-    "not_clinical": MUTED,
+    "boxed_warning": NAVY,
+    "warnings_or_ar": "#8B929D",
+    "unmatched_review": PRIMARY,
+    "not_clinical": "#C4C9D1",
+}
+LABEL_TAG_SYMBOLS: dict[str, str] = {
+    "boxed_warning": "diamond",
+    "warnings_or_ar": "circle",
+    "unmatched_review": "circle",
+    "not_clinical": "circle-open",
 }
 LABEL_TAG_SHORT: dict[str, str] = {
     "boxed_warning": "Boxed warning",
-    "warnings_or_ar": "Warnings",
-    "unmatched_review": "Not in label",
-    "not_clinical": "Product or process",
+    "warnings_or_ar": "Warnings or adverse reactions",
+    "unmatched_review": "No label match",
+    "not_clinical": "Product, process or lack of efficacy",
 }
 LABEL_TAG_NAMES: dict[str, str] = {
     "boxed_warning": "In boxed warning",
     "warnings_or_ar": "In warnings or adverse reactions",
-    "unmatched_review": "Not in label, needs review",
-    "not_clinical": "Product or process term",
+    "unmatched_review": "No automated match in the screened label sections",
+    "not_clinical": "Product, process or lack-of-efficacy term",
 }
 
 #: Comparison models: display name, test_predictions column, colour.
 MODEL_SPECS: dict[str, dict[str, str]] = {
     "lr_drug_only": {"name": "Drug-only LR", "col": "p_lr_drug_only", "color": MUTED},
-    "lr_clinical_core": {"name": "Clinical LR", "col": "p_lr_clinical_core", "color": COBALT},
-    "hgb_clinical_core": {"name": "HistGB", "col": "p_hgb_clinical_core", "color": "#7C3AED"},
-    "lgbm_clinical_core": {"name": "LightGBM (primary)", "col": "p_calibrated", "color": TEAL},
+    "lr_clinical_core": {"name": "Clinical LR", "col": "p_lr_clinical_core", "color": PRIMARY_LIGHT},
+    "hgb_clinical_core": {"name": "HistGB", "col": "p_hgb_clinical_core", "color": SLATE},
+    "lgbm_clinical_core": {"name": "LightGBM (primary)", "col": "p_calibrated", "color": PRIMARY},
 }
 
-FONT_FAMILY = "'Public Sans', 'Segoe UI', system-ui, -apple-system, sans-serif"
+FONT_FAMILY = "Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
 
 
 def _layout(fig: go.Figure, title: str | None = None, height: int = 380, **kw: Any) -> go.Figure:
     settings: dict[str, Any] = dict(
-        title=dict(text=title, font=dict(size=15, color=NAVY, weight=600), x=0, xanchor="left") if title else None,
+        title=dict(text=title, font=dict(size=14, color=NAVY, weight=600), x=0, xanchor="left") if title else None,
         font=dict(family=FONT_FAMILY, size=12, color=NAVY),
         paper_bgcolor="rgba(0,0,0,0)",  # sits directly on the page canvas
         plot_bgcolor=WHITE,
         height=height,
-        margin=dict(l=12, r=24, t=84 if title else 16, b=12),
+        margin=dict(l=12, r=24, t=56 if title else 16, b=12),
         hoverlabel=dict(bgcolor=WHITE, bordercolor=GRID, font=dict(family=FONT_FAMILY, size=12, color=NAVY)),
     )
-    if fig.layout.legend.orientation is None:  # keep legends a builder already placed
-        settings["legend"] = dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0,
-                                  bgcolor="rgba(0,0,0,0)", font=dict(size=11))
+    if fig.layout.legend.orientation is None and kw.get("showlegend", True):  # keep legends a builder placed
+        # below the plot area: a wrapped title on a narrow screen can never run into it
+        settings["legend"] = dict(orientation="h", yref="container", yanchor="bottom", y=0, xanchor="left", x=0,
+                                  bgcolor="rgba(0,0,0,0)", font=dict(size=12))
+        settings["margin"] = dict(l=12, r=24, t=56 if title else 16, b=96)
+    if "margin" in kw and "legend" in settings and kw["margin"].get("b", 0) < 96:
+        kw = {**kw, "margin": {**kw["margin"], "b": 96}}
     settings.update(kw)
     fig.update_layout(**settings)
+    # legends are keys, not controls: a pointer-only series toggle would hide data from keyboard users
+    fig.update_layout(legend_itemclick=False, legend_itemdoubleclick=False)
     fig.update_xaxes(automargin=True, gridcolor=GRID, zerolinecolor=GRID, linecolor=GRID, tickfont=dict(color=SLATE),
                      title_font=dict(color=SLATE, size=12))
     fig.update_yaxes(automargin=True, gridcolor=GRID, zerolinecolor=GRID, linecolor=GRID, tickfont=dict(color=SLATE),
@@ -164,8 +179,25 @@ def shap_waterfall(explanation: Mapping[str, Any], top_n: int = 9) -> go.Figure:
 # ---------------------------------------------------------------------------
 
 
-def signal_landscape(signals: pd.DataFrame, title: str | None = None) -> go.Figure:
-    """Bubble plot: log2(PRR) vs IC025, size = report count ``a``, colour = label tag."""
+def landscape_ranges(signals: pd.DataFrame, pad: float = 0.06) -> tuple[list[float], list[float]] | None:
+    """Axis ranges that cover every row given (e.g. all cohort views of one drug), so related views share a scale."""
+    if signals.empty:
+        return None
+    x = np.log2(signals["prr"].clip(lower=1e-3))
+    y = signals["ic025"]
+    x0, x1 = float(min(x.min(), 0.0)), float(max(x.max(), 1.5))
+    y0, y1 = float(min(y.min(), -0.5)), float(max(y.max(), 0.5))
+    dx, dy = (x1 - x0) * pad, (y1 - y0) * pad
+    return [x0 - dx, x1 + dx], [y0 - dy, y1 + dy]
+
+
+def signal_landscape(signals: pd.DataFrame, title: str | None = None,
+                     ranges: tuple[list[float], list[float]] | None = None, size_max: float | None = None) -> go.Figure:
+    """Bubble plot: log2(PRR) vs IC025, size = report count ``a``, colour and shape = label tag.
+
+    ``ranges`` fixes both axes (see :func:`landscape_ranges`); without it the axes fit the rows shown. ``size_max``
+    is the report count drawn at full bubble size, so one size means one count across cohort views and filters.
+    """
     fig = go.Figure()
     if signals.empty:
         fig.add_annotation(text="No signals match the current filters", showarrow=False,
@@ -173,12 +205,12 @@ def signal_landscape(signals: pd.DataFrame, title: str | None = None) -> go.Figu
     df = signals.copy()
     if not df.empty:
         df["log2_prr"] = np.log2(df["prr"].clip(lower=1e-3))
-        a_max = max(float(df["a"].max()), 1.0)
+        a_max = max(float(size_max if size_max else df["a"].max()), 1.0)
         df["size"] = 6 + 34 * np.sqrt(df["a"] / a_max)
         for tag in ("unmatched_review", "warnings_or_ar", "boxed_warning", "not_clinical"):
             sub = df[df["label_tag"] == tag]
             if sub.empty:
-                continue
+                continue  # its legend entry is drawn below, so the legend never changes size
             concept = sub["label_concept"].fillna("-") if "label_concept" in sub else pd.Series("-", index=sub.index)
             custom = np.column_stack([
                 sub["reaction_pt"], sub["a"], sub["prr"], sub["prr_lcl"], sub["prr_ucl"],
@@ -187,8 +219,8 @@ def signal_landscape(signals: pd.DataFrame, title: str | None = None) -> go.Figu
             ])
             fig.add_trace(go.Scatter(
                 x=sub["log2_prr"], y=sub["ic025"], mode="markers", name=LABEL_TAG_NAMES[tag],
-                marker=dict(size=sub["size"], color=LABEL_TAG_COLORS[tag], opacity=0.62,
-                            line=dict(color=WHITE, width=0.8)),
+                marker=dict(size=sub["size"], color=LABEL_TAG_COLORS[tag], symbol=LABEL_TAG_SYMBOLS[tag],
+                            opacity=0.6, line=dict(color=WHITE if tag != "not_clinical" else MUTED, width=0.8)),
                 customdata=custom,
                 hovertemplate=(
                     "<b>%{customdata[0]}</b><br>reports a = %{customdata[1]}<br>"
@@ -198,23 +230,35 @@ def signal_landscape(signals: pd.DataFrame, title: str | None = None) -> go.Figu
                     "label concept: %{customdata[10]}<br>%{customdata[11]}<extra></extra>"
                 ),
             ))
+    # the legend always lists all four label states (empty ones as plain keys), and the margins are fixed, so the plot
+    # area keeps its size whatever the filters leave
+    shown = {t.name for t in fig.data}
+    for tag in ("unmatched_review", "warnings_or_ar", "boxed_warning", "not_clinical"):
+        if LABEL_TAG_NAMES[tag] not in shown:
+            fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=LABEL_TAG_NAMES[tag], hoverinfo="skip",
+                                     marker=dict(size=10, color=LABEL_TAG_COLORS[tag], symbol=LABEL_TAG_SYMBOLS[tag])))
+    order = {LABEL_TAG_NAMES[t]: k for k, t in enumerate(("unmatched_review", "warnings_or_ar", "boxed_warning",
+                                                           "not_clinical"))}
+    fig.data = tuple(sorted(fig.data, key=lambda t: order.get(t.name, 9)))
     fig.add_vline(x=1.0, line=dict(color=SLATE, dash="dash", width=1),
                   annotation_text="PRR = 2 (Evans)", annotation_position="top right",
                   annotation_font=dict(size=10, color=SLATE))
     fig.add_hline(y=0.0, line=dict(color=SLATE, dash="dash", width=1),
                   annotation_text="IC025 = 0", annotation_position="bottom right",
                   annotation_font=dict(size=10, color=SLATE))
-    fig.update_xaxes(title_text="log2(PRR) vs other 7 cohort biologics")
-    fig.update_yaxes(title_text="IC025 (BCPNN lower 95% bound)")
-    return _layout(fig, title, height=470)
+    fig.update_xaxes(title_text="log2(PRR) vs other 7 cohort biologics", range=ranges[0] if ranges else None)
+    fig.update_yaxes(title_text="IC025 (BCPNN lower 95% bound)", range=ranges[1] if ranges else None)
+    fig = _layout(fig, title, height=470, margin=dict(l=64, r=24, t=16, b=120))
+    fig.update_xaxes(automargin=False)
+    fig.update_yaxes(automargin=False)
+    return fig
 
 
-def cohort_shift(signals: pd.DataFrame, biologic: str, top_n: int = 12) -> go.Figure:
-    """Dot plot of IC025 for the top PTs across the three cohort views.
+def cohort_shift_frame(signals: pd.DataFrame, biologic: str, top_n: int = 12) -> pd.DataFrame:
+    """IC025 per cohort view (columns) for the terms the cohort chart shows (rows, top first).
 
-    Makes confounding visible: e.g. rituximab oncology PTs collapse in
-    ``autoimmune_only`` while infusion-reaction PTs strengthen in
-    ``no_long_history``.
+    Terms with at least 5 full-cohort reports, ranked by how much their IC025 changes between views plus their
+    full-cohort IC025 (floored at 0). The chart and its table both use this frame, so they always agree.
     """
     sub = signals[(signals["target_biologic"] == biologic) & signals["is_reportable_clinical"]]
     piv = sub.pivot_table(index="reaction_pt", columns="cohort", values="ic025", aggfunc="first")
@@ -225,24 +269,38 @@ def cohort_shift(signals: pd.DataFrame, biologic: str, top_n: int = 12) -> go.Fi
         keep = (a_full.reindex(piv.index).fillna(0) >= 5)
         top = score[keep].sort_values(ascending=False).head(top_n).index
         piv = piv.loc[top]
+    return piv
+
+
+def cohort_shift(signals: pd.DataFrame, biologic: str, top_n: int = 12) -> go.Figure:
+    """Dot plot of IC025 for the top PTs across the three cohort views (see :func:`cohort_shift_frame`)."""
+    piv = cohort_shift_frame(signals, biologic, top_n)
     fig = go.Figure()
-    styles = {"full": (NAVY, "circle"), "autoimmune_only": ("#7C3AED", "diamond"),
-              "no_long_history": (TEAL, "square")}
-    names = {"full": "Full cohort", "autoimmune_only": "Autoimmune only", "no_long_history": "No long history"}
+    styles = {"full": (NAVY, "circle"), "autoimmune_only": (PRIMARY_LIGHT, "diamond"),
+              "no_long_history": (PRIMARY, "square")}
+    names = {"full": "Full cohort", "autoimmune_only": "No oncology context", "no_long_history": "No long history"}
     order = list(piv.index[::-1])
+    # long MedDRA terms are shortened on the axis (full term on hover), so the label column fits a phone
+    short = {pt: (pt if len(pt) <= 26 else pt[:25].rstrip() + "…") for pt in order}
     for coh, (color, symbol) in styles.items():
         if coh not in piv:
             continue
         vals = piv[coh].reindex(order)
         fig.add_trace(go.Scatter(
-            x=vals, y=order, mode="markers", name=names[coh],
+            x=vals, y=[short[pt] for pt in order], mode="markers", name=names[coh], customdata=order,
             marker=dict(color=color, symbol=symbol, size=10, line=dict(color=WHITE, width=1)),
-            hovertemplate="%{y}<br>" + names[coh] + ": IC025 %{x:.2f}<extra></extra>",
+            hovertemplate="%{customdata}<br>" + names[coh] + ": IC025 %{x:.2f}<extra></extra>",
         ))
     fig.add_vline(x=0, line=dict(color=SLATE, dash="dash", width=1))
-    fig.update_xaxes(title_text="IC025 (missing marker = PT absent from that cohort view)")
-    fig.update_yaxes(automargin=True)
-    return _layout(fig, None, height=max(300, 28 * len(order) + 90))
+    # no axis title: the measure is named in the heading above the chart, and a title squeezed into fixed margins
+    # collides with the tick labels on narrow screens
+    fig.update_xaxes(title_text=None, tickangle=0)
+    # top-anchored rows and fixed margins: the plot keeps its geometry for every biologic
+    fig.update_yaxes(automargin=False, range=[-0.6, top_n - 0.4])
+    fig = _layout(fig, None, height=28 * top_n + 140, margin=dict(l=176, r=16, t=16, b=96))
+    fig.update_xaxes(automargin=False)
+    fig.update_yaxes(automargin=False)
+    return fig
 
 
 # ---------------------------------------------------------------------------
@@ -250,43 +308,41 @@ def cohort_shift(signals: pd.DataFrame, biologic: str, top_n: int = 12) -> go.Fi
 # ---------------------------------------------------------------------------
 
 
-def model_comparison(modeling: Mapping[str, Any]) -> go.Figure:
-    """Grouped bars: held-out 2025 AUROC (with bootstrap 95% CI) and AUPRC per model."""
-    names, auroc, auprc, lo, hi = [], [], [], [], []
+def model_comparison(modeling: Mapping[str, Any], metric: str = "auroc") -> go.Figure:
+    """One held-out 2025 metric per chart (AUROC with its bootstrap 95% CI, or AUPRC against chance), one bar per model.
+
+    One measure per axis: the two metrics are drawn as two charts side by side, never on one shared axis.
+    """
+    names, vals, lo, hi = [], [], [], []
     for key, spec in MODEL_SPECS.items():
         m = modeling["models"][key]["test_calibrated"]
-        ci = modeling.get("test_auroc_ci", {}).get(key, {})
         names.append(spec["name"])
-        auroc.append(m["auroc"])
-        auprc.append(m["auprc"])
-        lo.append(m["auroc"] - ci.get("ci_low", m["auroc"]))
-        hi.append(ci.get("ci_high", m["auroc"]) - m["auroc"])
-    fig = go.Figure()
-    fig.add_trace(go.Bar(
-        x=names, y=auroc, name="AUROC", showlegend=False, marker_color=[s["color"] for s in MODEL_SPECS.values()],
-        error_y=dict(type="data", array=hi, arrayminus=lo, color=SLATE, thickness=1.2, width=5),
-        text=[f"{v:.3f}" for v in auroc], textposition="outside", cliponaxis=False,
-        hovertemplate="%{x}<br>AUROC %{y:.3f}<extra></extra>",
+        vals.append(m[metric])
+        ci = modeling.get("test_auroc_ci", {}).get(key, {}) if metric == "auroc" else {}
+        lo.append(m[metric] - ci.get("ci_low", m[metric]))
+        hi.append(ci.get("ci_high", m[metric]) - m[metric])
+    fig = go.Figure(go.Bar(
+        x=names, y=vals, name=metric.upper(), showlegend=False, marker_color=[s["color"] for s in MODEL_SPECS.values()],
+        error_y=dict(type="data", array=hi, arrayminus=lo, color=SLATE, thickness=1.2, width=5) if metric == "auroc"
+        else None,
+        text=[f"{v:.3f}" for v in vals], textposition="outside", cliponaxis=False,
+        hovertemplate="%{x}<br>" + metric.upper() + " %{y:.3f}<extra></extra>",
     ))
-    fig.add_trace(go.Bar(
-        x=names, y=auprc, name="AUPRC", showlegend=False, marker_color=[s["color"] for s in MODEL_SPECS.values()],
-        marker_pattern=dict(shape="/", fgcolor=WHITE, size=6), opacity=0.75,
-        text=[f"{v:.3f}" for v in auprc], textposition="outside", cliponaxis=False,
-        hovertemplate="%{x}<br>AUPRC %{y:.3f}<extra></extra>",
-    ))
-    prev = modeling["protocol"]["split_prevalence"]["test"]
-    fig.add_hline(y=prev, line=dict(color=SLATE, dash="dot", width=1))
-    # neutral legend keys: bar colours identify the model, fill style identifies the metric,
-    # and the chance line is named here instead of an annotation sitting on the bars
-    # (scatter keys take no bar slot in the grouped layout)
-    for key_name, symbol in (("AUROC", "square"), ("AUPRC (hatched)", "square-open")):
-        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=key_name, hoverinfo="skip",
-                                 marker=dict(symbol=symbol, size=11, color=SLATE, line=dict(color=SLATE, width=1.5))))
-    fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name=f"Chance AUPRC {prev:.1%}", hoverinfo="skip",
-                             line=dict(color=SLATE, dash="dot", width=1)))
-    fig.update_yaxes(range=[0, 1.0], title_text="held-out 2025 test score")
-    return _layout(fig, "Model comparison: AUROC with 95% CI, and AUPRC", barmode="group",
-                   bargap=0.25)
+    if metric == "auprc":
+        prev = modeling["protocol"]["split_prevalence"]["test"]
+        # the chance line is named in the legend: a label on the line would sit under the bars
+        fig.add_hline(y=prev, line=dict(color=SLATE, dash="dot", width=1))
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name=f"Chance (share severe) {prev:.3f}",
+                                 hoverinfo="skip", line=dict(color=SLATE, dash="dot", width=1)))
+    fig.update_yaxes(range=[0, 1.0], title_text="AUROC (95% CI)" if metric == "auroc" else "AUPRC")
+    fig.update_xaxes(tickangle=0, ticktext=[n.replace(" (", "<br>(").replace("Drug-only LR", "Drug-only<br>LR")
+                                            .replace("Clinical LR", "Clinical<br>LR") for n in names], tickvals=names)
+    title = "AUROC by model, 2025" if metric == "auroc" else "AUPRC by model, 2025"
+    # both charts reserve the legend row, so they keep one height side by side
+    if metric == "auroc":
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name="Bootstrap 95% CI", hoverinfo="skip",
+                                 line=dict(color=SLATE, width=1.2)))
+    return _layout(fig, title, height=380, margin=dict(l=12, r=24, t=48, b=12))
 
 
 def _curve_frame(preds: pd.DataFrame) -> dict[str, np.ndarray]:
@@ -305,12 +361,12 @@ def roc_curves(preds: pd.DataFrame) -> go.Figure:
         spec = MODEL_SPECS[key]
         fig.add_trace(go.Scatter(
             x=fpr, y=tpr, mode="lines", name=f"{spec['name']} ({roc_auc_score(y, p):.3f})",
-            line=dict(color=spec["color"], width=3 if key == "lgbm_clinical_core" else 1.6),
+            line=dict(color=spec["color"], width=3 if key == "lgbm_clinical_core" else 1.6,
+                      dash="dot" if key == "hgb_clinical_core" else "solid"),
             hovertemplate="FPR %{x:.2f}<br>TPR %{y:.2f}<extra>" + spec["name"] + "</extra>",
         ))
     fig.update_xaxes(title_text="1 - specificity", range=[0, 1])
     fig.update_yaxes(title_text="sensitivity", range=[0, 1.02])
-    fig.update_layout(legend=dict(orientation="v", yanchor="bottom", y=0.02, xanchor="right", x=0.98))
     return _layout(fig, "ROC curve on 2025 reports", height=400)
 
 
@@ -332,8 +388,7 @@ def pr_curves(preds: pd.DataFrame) -> go.Figure:
         ))
     fig.update_xaxes(title_text="recall (sensitivity)", range=[0, 1])
     fig.update_yaxes(title_text="precision (PPV)", range=[0, 1.02])
-    fig.update_layout(legend=dict(orientation="v", yanchor="top", y=0.98, xanchor="right", x=0.98))
-    return _layout(fig, "Precision and recall on 2025 reports", height=400)
+    return _layout(fig, "Precision and recall, 2025", height=400)
 
 
 def calibration_bins(y: np.ndarray, p: np.ndarray, n_bins: int = 10) -> pd.DataFrame:
@@ -351,7 +406,7 @@ def calibration_curve(preds: pd.DataFrame, n_bins: int = 10) -> go.Figure:
     fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name="Perfect calibration",
                              line=dict(color=GRID, dash="dash"), hoverinfo="skip"))
     for col, name, color, dash in (("p_raw", "Raw LightGBM (train prevalence)", MUTED, "dot"),
-                                   ("p_calibrated", "Isotonic-calibrated on 2024 val", TEAL, "solid")):
+                                   ("p_calibrated", "Isotonic-calibrated on 2024 val", PRIMARY, "solid")):
         b = calibration_bins(y, preds[col].to_numpy(), n_bins)
         fig.add_trace(go.Scatter(
             x=b["mean_predicted"], y=b["observed"], mode="lines+markers", name=name,
@@ -361,8 +416,7 @@ def calibration_curve(preds: pd.DataFrame, n_bins: int = 10) -> go.Figure:
         ))
     fig.update_xaxes(title_text="mean predicted risk (decile)", range=[0, 1], tickformat=".0%")
     fig.update_yaxes(title_text="observed severe-report rate", range=[0, 1], tickformat=".0%")
-    fig.update_layout(legend=dict(orientation="v", yanchor="top", y=0.98, xanchor="left", x=0.02))
-    return _layout(fig, "Predicted vs observed risk, by decile", height=400)
+    return _layout(fig, "Predicted vs observed, by decile", height=400)
 
 
 def net_benefit(y: np.ndarray, p: np.ndarray, thresholds: np.ndarray) -> np.ndarray:
@@ -402,10 +456,8 @@ def decision_curve(preds: pd.DataFrame, low_moderate: float, moderate_high: floa
         fig.add_vline(x=t, line=dict(color=TIER_COLORS[tier]["fg"], dash="dot", width=1.4),
                       annotation_text=f"{lbl} ≥{t:.1%}", annotation_position=pos,
                       annotation_font=dict(size=10, color=TIER_COLORS[tier]["fg"]))
-    fig.update_xaxes(title_text="threshold probability for pharmacist escalation", tickformat=".0%")
+    fig.update_xaxes(title_text="Threshold probability", tickformat=".0%")
     fig.update_yaxes(title_text="net benefit", range=[-0.05, max(0.35, prev + 0.02)])
-    fig.update_layout(legend=dict(orientation="v", yanchor="top", y=0.86, xanchor="right", x=0.99,
-                                  bgcolor="rgba(255,255,255,0.85)"))
     return _layout(fig, "Net benefit of model-guided review", height=400)
 
 
@@ -413,11 +465,10 @@ def ablation_chart(modeling: Mapping[str, Any]) -> go.Figure:
     """Paired-bootstrap delta-AUROC (95% CI) for shortcut ablations and model upgrades."""
     ab = modeling["ablations"]
     spec = [
-        ("reporter_geo_shortcut", "Adding reporter type and country<br><i>excluded as a reporting shortcut</i>", RISK_UP),
-        ("protopathic_bias_anti_infective", "Adding anti-infectives<br><i>excluded for protopathic bias</i>",
-         TIER_COLORS["Moderate"]["fg"]),
-        ("primary_vs_lr_clinical_core", "LightGBM vs clinical LR", COBALT),
-        ("primary_vs_drug_only", "LightGBM vs drug-only LR", TEAL),
+        ("reporter_geo_shortcut", "Adding reporter type and country<br><i>excluded as a reporting shortcut</i>", SLATE),
+        ("protopathic_bias_anti_infective", "Adding anti-infectives<br><i>excluded for protopathic bias</i>", MUTED),
+        ("primary_vs_lr_clinical_core", "LightGBM vs clinical LR", PRIMARY_LIGHT),
+        ("primary_vs_drug_only", "LightGBM vs drug-only LR", PRIMARY),
     ]
     fig = go.Figure()
     for key, label, color in spec:
@@ -434,15 +485,20 @@ def ablation_chart(modeling: Mapping[str, Any]) -> go.Figure:
                            f"paired bootstrap, n_boot = {d.get('n_boot', 'n/a')}<extra></extra>"),
         ))
     fig.add_vline(x=0, line=dict(color=SLATE, dash="dash", width=1))
-    fig.update_xaxes(title_text="Δ AUROC, 2025 test (bootstrap 95% CI)")
+    fig.update_xaxes(title_text="Δ AUROC (95% CI)")
     fig.update_yaxes(automargin=True, autorange="reversed")
     return _layout(fig, "What excluded shortcuts would add", height=340)
 
 
 SENSITIVITY_LABELS = {
-    "all_test": "All 2025 test",
-    "autoimmune_only": "Autoimmune only (no oncology)",
-    "excluding_long_history": "Excluding long-history cluster",
+    "all_test": "All 2025 reports",
+    "autoimmune_only": "No oncology context",
+    "excluding_long_history": "No long history",
+}
+#: Short display names for subgroup levels, so every breakdown fits one fixed label column.
+LEVEL_LABELS = {
+    "F": "Female", "M": "Male", "Missing": "Not reported",
+    "Consumer/non-HCP": "Consumer", "Other health professional": "Other professional",
 }
 
 
@@ -452,52 +508,72 @@ def subgroup_table(modeling: Mapping[str, Any], dimension: str) -> pd.DataFrame:
         rows = [{"level": SENSITIVITY_LABELS.get(k, k), **v["primary"]}
                 for k, v in modeling["sensitivity_subsets"].items()]
     else:
-        rows = [{"level": k.title() if dimension == "target_biologic" else k, **v}
+        rows = [{"level": k.title() if dimension == "target_biologic" else LEVEL_LABELS.get(k, k), **v}
                 for k, v in modeling["subgroups"][dimension].items()]
     df = pd.DataFrame(rows)
     cols = ["level", "n", "prevalence", "mean_predicted", "auroc", "auprc", "brier", "ece"]
     return df[[c for c in cols if c in df]]
 
 
-def subgroup_chart(modeling: Mapping[str, Any], dimension: str) -> go.Figure:
-    """AUROC per subgroup (bar) with observed vs predicted prevalence markers."""
+#: Rows reserved by the subgroup chart: the largest breakdown (eight biologics), so every breakdown draws at one size.
+SUBGROUP_ROWS = 8
+
+
+def subgroup_chart(modeling: Mapping[str, Any], dimension: str, panel: str = "auroc") -> go.Figure:
+    """One panel per chart, on shared rows: ``"auroc"`` (AUROC per subgroup) or ``"rates"`` (observed severe rate and
+    mean predicted rate per subgroup). Each axis carries one measure.
+
+    Both keep the height of the largest breakdown, with top-anchored rows and fixed margins, so switching the breakdown
+    never changes the plot's geometry. Two separate charts stack on a phone instead of squeezing side by side.
+    """
     df = subgroup_table(modeling, dimension)
     overall = modeling["models"]["lgbm_clinical_core"]["test_calibrated"]["auroc"]
+    levels = [str(v) for v in df["level"]]
     fig = go.Figure()
-    fig.add_trace(go.Bar(
-        x=df["level"], y=df["auroc"], name="AUROC", marker_color=TEAL, opacity=0.9,
-        customdata=np.column_stack([df["n"], df["prevalence"], df["ece"]]),
-        text=[f"{v:.2f}" if pd.notna(v) else "" for v in df["auroc"]], textposition="outside", cliponaxis=False,
-        hovertemplate="%{x}<br>AUROC %{y:.3f}<br>n = %{customdata[0]}<br>prevalence %{customdata[1]:.1%}"
-                      "<br>ECE %{customdata[2]:.3f}<extra></extra>",
-    ))
-    fig.add_trace(go.Scatter(x=df["level"], y=df["prevalence"], mode="markers", name="Observed severe rate",
-                             marker=dict(symbol="diamond", size=11, color=NAVY),
-                             hovertemplate="%{x}<br>observed %{y:.1%}<extra></extra>"))
-    fig.add_trace(go.Scatter(x=df["level"], y=df["mean_predicted"], mode="markers", name="Mean predicted",
-                             marker=dict(symbol="line-ew-open", size=18, color=TIER_COLORS["Moderate"]["fg"],
-                                         line=dict(width=3)),
-                             hovertemplate="%{x}<br>predicted %{y:.1%}<extra></extra>"))
-    fig.add_hline(y=overall, line=dict(color=SLATE, dash="dash", width=1),
-                  annotation_text=f"overall AUROC {overall:.3f}", annotation_position="top left",
-                  annotation_font=dict(size=10, color=SLATE))
-    fig.update_yaxes(range=[0, 1.05], title_text="AUROC / rate")
-    return _layout(fig, None, height=380)
+    if panel == "auroc":
+        fig.add_trace(go.Bar(
+            y=levels, x=df["auroc"], name="AUROC", orientation="h", marker_color=FILL, width=0.56, showlegend=False,
+            customdata=np.column_stack([df["n"], df["prevalence"], df["ece"]]),
+            text=[f"{v:.2f}" if pd.notna(v) else "" for v in df["auroc"]], textposition="inside",
+            insidetextanchor="end", textfont=dict(color=WHITE, size=11),
+            hovertemplate="%{y}<br>AUROC %{x:.3f}<br>n = %{customdata[0]}<br>prevalence %{customdata[1]:.1%}"
+                          "<br>ECE %{customdata[2]:.3f}<extra></extra>",
+        ))
+        fig.add_vline(x=overall, line=dict(color=NAVY, dash="dash", width=1))
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name=f"Overall AUROC {overall:.3f}",
+                                 hoverinfo="skip", line=dict(color=NAVY, dash="dash", width=1)))
+        fig.update_xaxes(range=[0, 1], tickformat=".1f", title_text="AUROC")
+        title = "AUROC by subgroup"
+    else:
+        fig.add_trace(go.Scatter(y=levels, x=df["prevalence"], mode="markers", name="Observed severe rate",
+                                 marker=dict(symbol="diamond", size=10, color=NAVY),
+                                 hovertemplate="%{y}<br>observed %{x:.1%}<extra></extra>"))
+        fig.add_trace(go.Scatter(y=levels, x=df["mean_predicted"], mode="markers", name="Mean predicted",
+                                 marker=dict(symbol="line-ns-open", size=16, color=PRIMARY, line=dict(width=3)),
+                                 hovertemplate="%{y}<br>predicted %{x:.1%}<extra></extra>"))
+        fig.update_xaxes(range=[0, 0.8], tickformat=".0%", title_text="Severe rate")
+        title = "Observed and predicted severe rate"
+    # categories from the top, padded to the largest breakdown: fewer groups leave space below, never a resize
+    fig.update_yaxes(automargin=False, categoryorder="array", categoryarray=levels, range=[SUBGROUP_ROWS - 0.5, -0.5])
+    fig = _layout(fig, title, height=32 * SUBGROUP_ROWS + 200, margin=dict(l=124, r=24, t=48, b=12))
+    fig.update_xaxes(automargin=False)
+    fig.update_yaxes(automargin=False)  # _layout turns automargin on; the label column must stay fixed
+    return fig
 
 
 def global_shap(shap_rows: Sequence[Mapping[str, Any]], top_n: int = 15) -> go.Figure:
     """Mean |TreeSHAP| per clinical feature (one-hot groups merged), top ``top_n``."""
     df = pd.DataFrame(shap_rows).sort_values("mean_abs_shap", ascending=False).head(top_n).iloc[::-1]
     fig = go.Figure(go.Bar(
-        x=df["mean_abs_shap"], y=df["label"], orientation="h", marker_color=TEAL,
+        x=df["mean_abs_shap"], y=df["label"], orientation="h", marker_color=FILL,
         customdata=np.column_stack([df["share"], df["mean_shap"]]),
         text=[f"{s:.0%}" for s in df["share"]], textposition="outside", cliponaxis=False,
         hovertemplate="%{y}<br>mean |SHAP| %{x:.3f} log-odds<br>share %{customdata[0]:.1%}"
                       "<br>mean signed %{customdata[1]:+.3f}<extra></extra>",
     ))
-    fig.update_xaxes(title_text="mean |SHAP| in log-odds (labels show share of total)")
+    fig.update_xaxes(title_text="Mean |SHAP| (log-odds)")
     fig.update_yaxes(automargin=True)
-    return _layout(fig, "Which inputs drive the score overall", height=max(380, 26 * len(df) + 90),
+    return _layout(fig, "What drives the score overall", height=max(380, 26 * len(df) + 90),
                    showlegend=False, margin=dict(l=12, r=48, t=56, b=12))
 
 

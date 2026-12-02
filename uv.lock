@@ -82,7 +82,7 @@ requires-dist = [
     { name = "pyarrow", specifier = ">=16" },
     { name = "scikit-learn", specifier = ">=1.5" },
     { name = "shap", specifier = ">=0.46" },
-    { name = "streamlit", specifier = ">=1.38" },
+    { name = "streamlit", specifier = ">=1.67" },
 ]
 
 [package.metadata.requires-dev]

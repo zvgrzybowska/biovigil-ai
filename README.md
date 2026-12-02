@@ -167,15 +167,14 @@ define the contract, and the tests enforce it.
   leak-free preprocessing, EDA report, unit tests.
 - ✅ **Milestone 2:** leak-free severe-outcome triage model and classical
   disproportionality engine (see below).
-- ✅ **Milestone 4 (this release):** Streamlit + Plotly *Clinical Precision Workbench* for
-  pharmacists (see below).
+- ✅ **Milestone 4 (this release):** Streamlit + Plotly triage app for pharmacists (see below).
 
 ### Milestone 2 at a glance
 
 ```bash
 uv run python scripts/train_models.py    # ~35 s: models/, reports/modeling_summary.md
 uv run python scripts/compute_signals.py # ~10 s: data/processed/pv_signals.parquet, reports/signals_summary.md
-uv run pytest                            # 182 tests (incl. M4 app tests)
+uv run pytest                            # 197 tests (incl. M4 app tests)
 ```
 
 **Triage model (Part A).** Primary model is LightGBM on `clinical_core`: intake-time patient and regimen
@@ -204,30 +203,41 @@ inefficacy, and each one is cross-checked against the openFDA label (`boxed_warn
 `unmatched_review`). 12/15 headline Boxed Warning concepts are recovered. The misses are anti-TNF
 TB/malignancy for adalimumab and etanercept: these risks are shared by the comparator drugs.
 
-### Milestone 4: Clinical Precision Workbench (Streamlit)
+### Milestone 4: the triage app (Streamlit)
 
-`uv run streamlit run app.py` opens a light clinical-theme app (`.streamlit/config.toml`, accent
-`#0891B2` matched to the logo in `assets/`). A persistent banner states the intended use: a
-pharmacovigilance report-triage and signal-monitoring aid on FAERS spontaneous reports, not a
+`uv run streamlit run app.py` opens the app. The triage report is the product; safety signals, model
+evidence and data & methods are reference pages in the sidebar. The intended use is stated at the end of
+every page: a pharmacovigilance report-triage and signal-monitoring aid on FAERS spontaneous reports, not a
 diagnostic or bedside prognostic tool, with no causal or incidence claims.
 
-| Tab | What it does |
+| Page | What it does |
 |---|---|
-| **Patient Intake Triage & SHAP** | 4 synthetic vignettes (71F rituximab vasculitis → High, 29M dupilumab AD → Low, 48F infliximab Crohn's + AZA → Moderate, 64M tocilizumab RA polypharmacy → High). The intake form covers the `clinical_core` inputs. Live `explain_patient` places the calibrated risk on a lab-style reference-range ruler with the Low/Moderate/High tiers (<22.5% / 22.5–36.2% / ≥36.2%), a local TreeSHAP waterfall, the FDA Boxed Warning highlights and a prioritized pharmacist checklist tailored to the biologic and concomitant risks |
-| **Signal Explorer** | Biologic × cohort view (`full` / `autoimmune_only` / `no_long_history`), label-status, strong-only, min-report and PT search filters. Shows a log2(PRR) vs IC025 bubble landscape, a PRR/ROR (95% CI) table, the openFDA label panel with Boxed Warning recovery badges, a cross-cohort IC025 shift plot and the intra-cohort comparator caveat |
-| **Model Evaluation & Bias Audits** | 2025 KPI strip, model comparison, paired-bootstrap ablations, ROC / PR, calibration reliability (raw vs isotonic), decision-curve analysis with both cutoffs, tier outcomes, global TreeSHAP and subgroup/fairness breakdowns |
-| **Methods & Ethics** | Data provenance, the 6 methodological safeguards, FAERS limitations, responsible use and AI disclosure |
+| **Triage report** | Left, one compact form with every `clinical_core` input; the four required facts are marked and nothing is assumed. Right, the report follows the form live: the Low / Moderate / High review tier (<22.5% / 22.5–36.2% / ≥36.2%) with the calibrated estimate, how similar 2025 reports turned out, and the estimate on the tier scale. Tabs hold the label-based checklist with the FDA Boxed Warning, the TreeSHAP factors behind the score, and the 2025 reference rates. The top bar tracks progress (details, tier, checklist) and exports the report as Markdown or printable HTML |
+| **Safety signals** | Biologic × cohort view (`full` / `autoimmune_only` / `no_long_history`) with label-status, strong-only, min-report and PT search filters. Tabs: a log2(PRR) vs IC025 bubble landscape beside the openFDA label panel with Boxed Warning recovery, the PRR (95% CI) / IC025 table, and the cross-cohort IC025 comparison |
+| **Model evidence** | Five headline figures on the 2025 test set, then tabs: tier outcomes and calibration, comparison with baselines, the subgroup and fairness audit, and further diagnostics (PR, decision curve, ablations, global TreeSHAP) |
+| **Data & methods** | Data provenance, the 6 methodological safeguards, FAERS limitations, responsible use and AI disclosure |
 
-Code lives in `src/biovigil/app/`:
+The sidebar holds New report, the four pages, the four synthetic teaching cases (71F rituximab vasculitis →
+High, 29M dupilumab AD → Low, 48F infliximab Crohn's + AZA → Moderate, 64M tocilizumab RA polypharmacy →
+High) and a short how-it-works. It collapses to a rail of icons and starts collapsed on windows narrower
+than 1200px.
 
-- `data_loader.py`: cached artifact loaders and `filter_signals`
-- `charts.py`: pure Plotly builders, unit-testable without Streamlit
+Code lives in `src/biovigil/app/` and `views/`:
+
+- `app.py`: entry point; draws the shell (sidebar, top bar) once so it stays put when the page changes
+- `views/`: `triage.py`, `signals.py`, `model.py`, `methods.py`
+- `intake.py`: form state and the pipeline rules the form mirrors (oncology context, a second cohort biologic)
+- `components.py`: HTML builders for the result panel, checklist, factors and evidence table
+- `triage_report.py`: 2025 reference numbers for a score, factor phrases, and the exported report
 - `presets.py`: vignettes, label extraction and the checklist engine
-- `components.py`: HTML builders for the risk ruler, boxed warning and checklist
-- Type: Public Sans for the interface, Source Serif 4 for quoted FDA label text
+- `charts.py`: pure Plotly builders, unit-testable without Streamlit
+- `data_loader.py`: cached artifact loaders and `filter_signals`
+- `theme.py`, `icons.py`: the stylesheet and the one icon set (Lucide outlines)
+- Type: Geist, self-hosted in `static/fonts/`, so the app stays offline after setup
 
-`tests/test_app.py` covers the loaders, every chart builder and every vignette's tier, and includes a
-headless `AppTest` smoke test.
+`tests/test_app.py` covers the loaders, every chart builder, every vignette's tier, the HTML builders and
+the form rules, and drives the app headlessly with `AppTest`: live rescoring, required facts, contradicting
+drug counts, undo, export and navigation.
 
 Milestone 1 dataset snapshot: openFDA data last updated 2026-10-28; built with
 `--per-quarter-limit 200`.
@@ -272,8 +282,11 @@ biovigil-ai/
 ├── scripts/train_models.py  # CLI: M2 triage models, calibration, tiers, ablations, SHAP
 ├── scripts/compute_signals.py # CLI: M2 disproportionality signals + label cross-check
 ├── app.py                   # M4 Streamlit entry point (uv run streamlit run app.py)
-├── src/biovigil/app/        # M4 data_loader.py, charts.py, presets.py, components.py
-├── .streamlit/config.toml   # clinical light theme
+├── views/                   # M4 pages: triage.py, signals.py, model.py, methods.py
+├── src/biovigil/app/        # M4 shell.py, theme.py, icons.py, intake.py, components.py, triage_report.py,
+│                            #    presets.py, charts.py, data_loader.py
+├── .streamlit/config.toml   # theme tokens, self-hosted font, static serving
+├── static/fonts/            # Geist (WOFF2)
 ├── assets/                  # biovigil_icon.png, biovigil_logo.png
 ├── tests/                   # test_ingestion.py, test_models.py, test_signals.py, test_app.py (offline)
 ├── models/                  # generated triage bundle, metadata, test predictions

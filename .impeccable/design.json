@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T22:47:19+00:00",
+  "title": "Design System: BioVigil AI",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#1E3A8A",
+        "tonalRamp": [
+          "#0F1E4A",
+          "#162C6B",
+          "#1E3A8A",
+          "#3557B7",
+          "#6C87D3",
+          "#A5B6E6",
+          "#D3DCF4",
+          "#EEF2FB"
+        ]
+      },
+      "accent-tint": {
+        "role": "primary",
+        "displayName": "Cobalt Tint",
+        "canonical": "#EEF2FB"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14171C",
+        "tonalRamp": [
+          "#14171C",
+          "#2A3039",
+          "#4A525E",
+          "#646C78",
+          "#8B929D",
+          "#C4C9D1",
+          "#E3E6EB",
+          "#F7F8FA"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#4A525E"
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "#646C78"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#FFFFFF"
+      },
+      "surface-subtle": {
+        "role": "neutral",
+        "displayName": "Surface Subtle",
+        "canonical": "#F7F8FA"
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Surface Muted",
+        "canonical": "#F0F2F5"
+      },
+      "surface-active": {
+        "role": "neutral",
+        "displayName": "Surface Active",
+        "canonical": "#E6E9EF"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E3E6EB"
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "#8B929D"
+      },
+      "tier-low": {
+        "role": "tertiary",
+        "displayName": "Tier Low",
+        "canonical": "#0E6B62",
+        "tonalRamp": [
+          "#063530",
+          "#0A5049",
+          "#0E6B62",
+          "#2F8D83",
+          "#6BB5AB",
+          "#A6D6CE",
+          "#CFE9E4",
+          "#E7F4F1"
+        ]
+      },
+      "tier-moderate": {
+        "role": "tertiary",
+        "displayName": "Tier Moderate",
+        "canonical": "#8F4C00",
+        "tonalRamp": [
+          "#472600",
+          "#6B3900",
+          "#8F4C00",
+          "#B8731F",
+          "#DBA254",
+          "#EDCB93",
+          "#F7E2BF",
+          "#FCF1DD"
+        ]
+      },
+      "tier-high": {
+        "role": "tertiary",
+        "displayName": "Tier High",
+        "canonical": "#B42318",
+        "tonalRamp": [
+          "#5A110C",
+          "#871A12",
+          "#B42318",
+          "#D0493F",
+          "#E27C74",
+          "#EDADA6",
+          "#F6D2CE",
+          "#FCEBE9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The tier word in the result panel, and nothing else."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The report's drug name; a reference page's title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings inside a page; the queue action beside the tier."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, inputs, checklist items, tables."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, buttons, sidebar rows, progress steps."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Hints, sources, counts, table headers, tags."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "0 8px 24px rgba(20,23,28,.10), 0 1px 2px rgba(20,23,28,.06)",
+        "purpose": "Popovers and select lists."
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 24px rgba(20,23,28,.12), 0 1px 2px rgba(20,23,28,.06)",
+        "purpose": "Toasts, bottom right."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Press feedback and the marker's travel."
+      },
+      {
+        "name": "press",
+        "value": "transform 140ms ease-out to scale(0.97)",
+        "purpose": "Buttons in the page answer the press; sidebar rows do not scale."
+      },
+      {
+        "name": "marker-travel",
+        "value": "260ms ease-out",
+        "purpose": "The estimate marker moves from the previous estimate to the new one after an edit."
+      },
+      {
+        "name": "hover",
+        "value": "background-color, color 120ms ease",
+        "purpose": "Rows, segments, tabs and buttons."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "767px"
+      },
+      {
+        "name": "steps-compact",
+        "value": "1180px"
+      },
+      {
+        "name": "rail-by-default",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Outlined 32px button for actions in the page, such as Export.",
+      "html": "<button class=\"ds-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/></svg>Export</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid #8B929D; border-radius: 6px; background: #fff; color: #14171C; font: 500 13px Geist, system-ui, sans-serif; cursor: pointer; transition: transform 140ms cubic-bezier(0.23,1,0.32,1), background-color 120ms ease, border-color 120ms ease; } .ds-btn:hover { background: #F0F2F5; border-color: #646C78; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid #1E3A8A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above a 32px control; a required field carries a red asterisk.",
+      "html": "<label class=\"ds-field\"><span>Concomitant drugs <i>*</i></span><input value=\"6\"><small>Every other medicine on the report.</small></label>",
+      "css": ".ds-field { display: grid; gap: 4px; width: 240px; font-family: Geist, system-ui, sans-serif; } .ds-field span { font-size: 13px; font-weight: 500; color: #4A525E; } .ds-field i { font-style: normal; color: #B42318; } .ds-field input { height: 32px; padding: 0 10px; border: 1px solid #8B929D; border-radius: 6px; font: 400 14px Geist, system-ui, sans-serif; color: #14171C; } .ds-field input:focus { outline: none; border-color: #1E3A8A; box-shadow: 0 0 0 1px #1E3A8A; } .ds-field small { font-size: 12px; color: #646C78; }"
+    },
+    {
+      "name": "Segmented control",
+      "kind": "custom",
+      "refersTo": "segment-selected",
+      "description": "One choice among two or three; the selected segment is cobalt-tinted.",
+      "html": "<div class=\"ds-seg\"><button class=\"on\">Suspect</button><button>Concomitant</button><button>Interacting</button></div>",
+      "css": ".ds-seg { display: inline-flex; } .ds-seg button { height: 32px; padding: 0 12px; margin-left: -1px; border: 1px solid #8B929D; background: #fff; color: #4A525E; font: 500 13px Geist, system-ui, sans-serif; cursor: pointer; } .ds-seg button:first-child { margin-left: 0; border-radius: 6px 0 0 6px; } .ds-seg button:last-child { border-radius: 0 6px 6px 0; } .ds-seg button:hover { background: #F0F2F5; color: #14171C; } .ds-seg button.on { position: relative; background: #EEF2FB; color: #1E3A8A; border-color: #1E3A8A; }"
+    },
+    {
+      "name": "Sidebar row",
+      "kind": "nav",
+      "refersTo": "nav-row",
+      "description": "32px row: icon cell and label. Active rows fill; collapsed, only the icon stays.",
+      "html": "<nav class=\"ds-nav\"><a class=\"on\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/></svg>Triage report</a><a href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/></svg>Model evidence</a></nav>",
+      "css": ".ds-nav { display: grid; gap: 2px; width: 244px; padding: 10px; background: #F7F8FA; } .ds-nav a { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 6px; color: #4A525E; text-decoration: none; font: 500 13px Geist, system-ui, sans-serif; transition: background-color 120ms ease, color 120ms ease; } .ds-nav a:hover, .ds-nav a.on { background: #E6E9EF; color: #14171C; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "States a fact about the thing beside it. Never clickable.",
+      "html": "<span class=\"ds-tag\">Synthetic case</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: #F0F2F5; color: #4A525E; font: 500 12px Geist, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Result panel",
+      "kind": "custom",
+      "refersTo": "result-panel-high",
+      "description": "The one tinted surface: tier, one sentence of evidence, the tier scale with its marker.",
+      "html": "<section class=\"ds-result\"><div class=\"ds-tier\">High tier<span>Expedited pharmacist review</span></div><p>Model estimate <b>41%</b> that this report describes a severe outcome. In the 2025 test sample, <b>42 in 100</b> reports with similar scores were severe.</p><div class=\"ds-ruler\"><div class=\"ds-track\"><i style=\"width:22.5%;background:#A6D6CE\"></i><i style=\"width:13.7%;background:#EDCB93\"></i><i style=\"flex:1;background:#B42318\"></i></div><span class=\"ds-pin\" style=\"left:41%\"><b>41%</b></span></div></section>",
+      "css": ".ds-result { width: 560px; padding: 20px 24px 22px; border-radius: 10px; background: #FCEBE9; color: #14171C; font: 400 14px/1.55 Geist, system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-tier { display: flex; align-items: baseline; gap: 12px; font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: #B42318; } .ds-tier span { font-size: 16px; font-weight: 500; letter-spacing: 0; color: #14171C; } .ds-result p { margin: 10px 0 0; } .ds-result b { font-weight: 600; } .ds-ruler { position: relative; margin-top: 40px; } .ds-track { display: flex; gap: 2px; height: 8px; } .ds-track i { border-radius: 2px; } .ds-pin { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; background: #14171C; box-shadow: 0 0 0 2px #FCEBE9; } .ds-pin b { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 0 7px; border-radius: 5px; background: #14171C; color: #fff; font-size: 13px; line-height: 22px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Desk",
+    "overview": "A pharmacist's working surface: the report on the left, the answer on the right, nothing else asking for attention. The interface is neutral so that one thing can be loud, the review tier. Everything a reviewer does not need at this moment sits one step away in a sidebar that folds to a rail of icons.\n\nThe system is built on Streamlit, so it is a small vocabulary restated over stock widgets rather than a component library: one family, three weights, six sizes; 32px controls with a 6px radius; a hairline only where two regions meet; one outline icon set. The shell (sidebar and top bar) is drawn once by the entry point and never moves; pages change underneath it.",
+    "keyCharacteristics": [
+      "Flat panes, no cards: a pane is a region of the page, separated from its neighbour by one hairline.",
+      "One tinted surface per screen, and its tint is the tier's colour.",
+      "Text carries hierarchy by size and weight inside one family; no uppercase labels, no eyebrows.",
+      "Nothing moves on rerun: validation, status and progress have fixed slots.",
+      "Every number sits in a sentence or a row that names its reference population."
+    ],
+    "rules": [
+      {
+        "name": "The One Tint Rule",
+        "body": "A screen has at most one tinted surface, and its colour is a tier. Any other emphasis is weight or position.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tier-Only Rule",
+        "body": "Teal, amber and red never decorate. If something is one of those colours it is a tier, a direction of effect, or an error, and a word says so beside it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Weights Rule",
+        "body": "400 to read, 500 to label, 600 to head. Nothing bolder, nothing lighter, no uppercase, no letter-spaced captions.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Nothing resting on the page has a shadow or a border of its own. A box appears only when it carries a quotation (the boxed warning) or a tier (the result panel).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put a new piece of status in an existing fixed slot (field hint, top bar, toast) before inventing a banner.",
+      "Do give every figure its reference group in the same sentence or row.",
+      "Do use tabs or a popover for secondary detail.",
+      "Do take icons from `src/biovigil/app/icons.py` and mask them over Streamlit's icon slots through `KEY_ICONS` in `theme.py`.",
+      "Do keep control borders at `control-border` and dividers at `hairline`; they are different jobs."
+    ],
+    "donts": [
+      "Don't wrap a region in a bordered or shadowed card.",
+      "Don't add an eyebrow, an uppercase label, small caps or a second typeface.",
+      "Don't use a tier colour for anything that is not a tier, a direction of effect or an error.",
+      "Don't use an expander that pushes content, or any element whose presence shifts the form or the result.",
+      "Don't fill a placeholder late in the script; compute first, then draw each region once."
+    ]
+  }
+}

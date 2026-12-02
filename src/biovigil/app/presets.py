@@ -55,7 +55,7 @@ CONCOMITANT_SHORT: dict[str, str] = {
     "cm_jak_inhibitor": "JAK / TYK2 inhibitor",
     "cm_nsaid": "NSAID",
     "cm_ppi": "PPI",
-    "cm_anticoagulant_antiplatelet": "Anticoag. / antiplatelet",
+    "cm_anticoagulant_antiplatelet": "Antithrombotic",
     "cm_other_biologic_targeted": "Other biologic",
     "cm_antineoplastic": "Antineoplastic",
 }
@@ -109,7 +109,7 @@ VIGNETTES: tuple[Vignette, ...] = (
     Vignette(
         key="ifx_crohns",
         title="Infliximab, Crohn's disease",
-        short="Woman, 48, with azathioprine",
+        short="Woman, 48, on azathioprine",
         expected_tier="Moderate",
         narrative=(
             "48-year-old woman with ileocolonic Crohn's disease on IV infliximab maintenance with "
@@ -124,7 +124,7 @@ VIGNETTES: tuple[Vignette, ...] = (
     Vignette(
         key="tcz_ra_poly",
         title="Tocilizumab, rheumatoid arthritis",
-        short="Man, 64, nine medicines incl. apixaban",
+        short="Man, 64, on nine medicines",
         expected_tier="High",
         narrative=(
             "64-year-old man with seropositive RA on SC tocilizumab plus methotrexate and low-dose "
@@ -217,6 +217,20 @@ class ChecklistItem:
     text: str
     priority: str = "important"  # critical / important / routine
     source: str = "Clinical pharmacy practice"
+    #: Stable identity for an item whose wording carries live values (a count, the missing fields), so a reviewer's
+    #: tick survives an edit that only changes those values. Empty: the text itself is the identity.
+    rule: str = ""
+
+    @property
+    def ident(self) -> str:
+        return self.rule or self.text
+
+    @property
+    def conditional(self) -> bool:
+        """True for an item the report's own details add (co-medication, age, history, missing fields): it comes and
+        goes with an edit, so the app lists these after the checks that hold for every report of this biologic."""
+        return self.category == "Concomitant therapy" or self.text.startswith(
+            ("Age >= 65", "Long multi-biologic", "Request follow-up"))
 
 
 _ANTI_TNF = {"ADALIMUMAB", "INFLIXIMAB", "ETANERCEPT"}
@@ -248,14 +262,17 @@ def _biologic_items(drug: str, patient: Mapping[str, Any]) -> list[ChecklistItem
             f"{lbl} Warnings & Precautions"))
     if drug == "RITUXIMAB":
         items += [
-            ChecklistItem(c, "HBV screening (HBsAg and anti-HBc) BEFORE every course; prophylactic antiviral "
-                             "for HBsAg+ or anti-HBc+ per hepatology; monitor up to 24 months after.",
-                          "critical", f"{lbl} Boxed Warning"),
-            ChecklistItem(c, "Infusion-reaction premedication (acetaminophen, antihistamine, IV "
-                             "glucocorticoid) and close monitoring, highest risk with the first infusion.",
-                          "critical", f"{lbl} Boxed Warning"),
-            ChecklistItem(c, "PML vigilance: new neurologic, cognitive or visual deficits need urgent "
-                             "evaluation (MRI, CSF JC virus).", "critical", f"{lbl} Boxed Warning"),
+            ChecklistItem(c, "Hepatitis B (HBV): was HBsAg and anti-HBc screening done before rituximab was started? "
+                             "Positive results need hepatitis-specialist input on monitoring and antiviral therapy; "
+                             "reactivation has been reported up to 24 months after the last dose.",
+                          "critical", f"{lbl} Boxed Warning, W&P 5.3"),
+            ChecklistItem(c, "Infusion reactions: does the event fall within 24 hours of an infusion? The label calls "
+                             "for premedication (acetaminophen, antihistamine; IV methylprednisolone in RA and GPA/MPA) "
+                             "and close monitoring, highest risk with the first infusion.",
+                          "critical", f"{lbl} Boxed Warning, W&P 5.1"),
+            ChecklistItem(c, "PML: does the report describe new neurologic, cognitive or visual deficits? These need "
+                             "urgent evaluation and the label says to stop rituximab if PML is confirmed.", "critical",
+                          f"{lbl} Boxed Warning, W&P 5.4"),
             ChecklistItem(c, "Baseline and periodic IgG levels (hypogammaglobulinaemia) and CBC with "
                              "differential (late-onset neutropenia).", "important", f"{lbl} Warnings & Precautions"),
             ChecklistItem(c, "PJP prophylaxis per label for GPA/MPA during and 6 months after treatment.",
@@ -268,8 +285,9 @@ def _biologic_items(drug: str, patient: Mapping[str, Any]) -> list[ChecklistItem
             ChecklistItem(c, "Latent TB screening before start; serious-infection counselling (IL-6 blockade "
                              "blunts fever and CRP, so infection can be clinically silent).", "critical",
                           f"{lbl} Boxed Warning"),
-            ChecklistItem(c, "ALT/AST, ANC and platelets before start and every 4-8 weeks; lipids 4-8 weeks "
-                             "after initiation.", "important", f"{lbl} Warnings & Precautions"),
+            ChecklistItem(c, "Laboratory monitoring: ANC, platelets and ALT/AST 4 to 8 weeks after starting, then about "
+                             "every 3 months; lipids 4 to 8 weeks after starting (label schedule).", "important",
+                          f"{lbl} Warnings & Precautions"),
             ChecklistItem(c, "GI perforation risk: history of diverticulitis? Combined with corticosteroids or "
                              "NSAIDs increases risk; new abdominal pain needs prompt review.", "important",
                           f"{lbl} Warnings & Precautions"),
@@ -326,7 +344,7 @@ def build_checklist(patient: Mapping[str, Any], label: Mapping[str, Any] | None 
     if burden >= 2:
         items.append(ChecklistItem(c, f"Immunosuppression burden = {burden} classes on top of the biologic: "
                                    "review need for each agent and infection-prophylaxis (e.g. PJP).",
-                                   "critical", "Clinical pharmacy practice"))
+                                   "critical", "Clinical pharmacy practice", rule="immunosuppression-burden"))
     if on("cm_systemic_corticosteroid"):
         items.append(ChecklistItem(c, "Corticosteroid taper review: current dose and duration, steroid-sparing "
                                    "plan, bone protection, glucose and BP; consider PJP prophylaxis if prolonged "
@@ -366,7 +384,8 @@ def build_checklist(patient: Mapping[str, Any], label: Mapping[str, Any] | None 
                                    "important", "Pharmacovigilance practice"))
     if n_conc >= 5:
         items.append(ChecklistItem(c, f"Polypharmacy ({n_conc} concomitant medicines): full medication "
-                                   "reconciliation and interaction check.", "important", "Clinical pharmacy practice"))
+                                   "reconciliation and interaction check.", "important", "Clinical pharmacy practice",
+                                   rule="polypharmacy"))
 
     p = "Patient & report"
     if age is not None and float(age) >= 65:
@@ -382,8 +401,13 @@ def build_checklist(patient: Mapping[str, Any], label: Mapping[str, Any] | None 
                                    "BioVigil EDA"))
     missing = [n for n, k in (("age", "age_years"), ("weight", "weight_kg")) if patient.get(k) is None]
     if missing:
-        items.append(ChecklistItem(p, f"Request follow-up for missing {' and '.join(missing)}: dose-per-kg and "
-                                   "age-related risk cannot be assessed.", "routine", "Report quality"))
+        # the reason follows the fields that are actually missing
+        why = {"age": "age-related risk", "weight": "dose per kg"}
+        lost = " and ".join(why[m] for m in missing)
+        items.append(ChecklistItem(p, f"Request follow-up for the missing {' and '.join(missing)}: {lost} cannot be "
+                                   "assessed without it." if len(missing) == 1 else
+                                   f"Request follow-up for the missing {' and '.join(missing)}: {lost} cannot be "
+                                   "assessed without them.", "routine", "Report quality", rule="missing-follow-up"))
     items.append(ChecklistItem(p, "Complete the causality assessment (temporality, dechallenge/rechallenge, "
                                "alternative causes) and submit / update the FAERS report.", "routine",
                                "Pharmacovigilance practice"))
