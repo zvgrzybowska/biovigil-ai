@@ -3,6 +3,7 @@
 **Clinical Pharmacist Triage & Pharmacovigilance Signal Monitor for autoimmune biologics**
 
 - **Live demo (no install):** https://biovigil-ai.streamlit.app/ *(free Streamlit Community Cloud instance; first load after inactivity can take ~1 minute while it wakes up)*
+- **Demo video (3 min walkthrough):** https://youtu.be/XUbZmQ4wpiA
 - **Hackathon write-up (all 6 required sections):** [`SUBMISSION.md`](SUBMISSION.md)
 - **License:** [MIT](LICENSE)
 

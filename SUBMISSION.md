@@ -4,7 +4,7 @@
 
 - **Live demo (no install):** https://biovigil-ai.streamlit.app/ *(free Streamlit Community Cloud instance; first load after inactivity can take ~1 minute while it wakes up)*
 - **Source repository:** https://github.com/zvgrzybowska/biovigil-ai
-- **Demo video:** _[add YouTube URL before Devpost submission]_
+- **Demo video:** https://youtu.be/XUbZmQ4wpiA
 
 ---
 
